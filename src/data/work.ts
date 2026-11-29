@@ -120,7 +120,7 @@ export const workItems: WorkItem[] = [
     description:
       'An anonymous note-sharing app that turns an NYC subway commute into a trail of small, unexpected messages — carried by a pigeon named Palo.',
     tags: ['Anonymous Note-Sharing', 'Mobile App'],
-    tools: ['Figma', 'Premiere Pro'],
+    tools: ['Figma'],
     image: '/images/paloma/paloma-cover.jpg',
     cardImage: '/images/herogallery/paloma-reply.gif',
     // Like SoMo: the page turns dark from this section on.

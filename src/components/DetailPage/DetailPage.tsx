@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import type { HomeLocationState } from '../../store/spatialStore'
 import {
@@ -11,7 +12,15 @@ import './DetailPage.css'
 
 export type DetailSectionBlock =
   | { type: 'text'; text: string }
-  | { type: 'image'; src: string; caption?: string; fullBleed?: boolean; scale?: number }
+  | {
+      type: 'image'
+      src: string
+      caption?: string
+      fullBleed?: boolean
+      scale?: number
+      /** Click opens the image at full size in an overlay (for dense diagrams) */
+      zoom?: boolean
+    }
   | { type: 'code'; code: string; label?: string }
   | {
       type: 'imageGrid'
@@ -152,6 +161,75 @@ interface DetailPageProps {
 type TimelineBlock =
   | { type: 'step'; step: DetailTimelineStep; index: number }
   | { type: 'loop'; steps: { step: DetailTimelineStep; index: number }[] }
+
+/**
+ * Image that opens at its natural size in a full-screen overlay.
+ * Portaled to <body> because full-bleed figures use transform, which would
+ * trap position: fixed inside the figure.
+ */
+function ZoomableImage({ src, alt }: { src: string; alt: string }) {
+  const [open, setOpen] = useState(false)
+  const closeRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    closeRef.current?.focus()
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  return (
+    <>
+      <button
+        type="button"
+        className="detail-zoom__trigger"
+        onClick={() => setOpen(true)}
+        aria-label={`Open full-size image${alt ? `: ${alt}` : ''}`}
+      >
+        <img src={src} alt={alt} className="detail-section__image" />
+        <span className="detail-zoom__hint" aria-hidden="true">
+          Click to enlarge
+        </span>
+      </button>
+      {open &&
+        createPortal(
+          <div
+            className="detail-zoom__overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label={alt || 'Full-size image'}
+            onClick={() => setOpen(false)}
+          >
+            <button
+              ref={closeRef}
+              type="button"
+              className="detail-zoom__close"
+              onClick={() => setOpen(false)}
+            >
+              Close ✕
+            </button>
+            <div className="detail-zoom__scroller">
+              <img
+                src={src}
+                alt={alt}
+                className="detail-zoom__image"
+                onClick={(e) => e.stopPropagation()}
+              />
+            </div>
+          </div>,
+          document.body,
+        )}
+    </>
+  )
+}
 
 function isVideoHref(href: string) {
   return /(?:youtu\.be|youtube\.com|vimeo\.com)/i.test(href)
@@ -550,11 +628,15 @@ function DetailSectionView({ section }: { section: DetailSection }) {
                 : undefined
             }
           >
-            <img
-              src={block.src}
-              alt={block.caption ?? ''}
-              className="detail-section__image"
-            />
+            {block.zoom ? (
+              <ZoomableImage src={block.src} alt={block.caption ?? ''} />
+            ) : (
+              <img
+                src={block.src}
+                alt={block.caption ?? ''}
+                className="detail-section__image"
+              />
+            )}
             {block.caption && (
               <figcaption className="detail-section__caption">
                 {block.caption}

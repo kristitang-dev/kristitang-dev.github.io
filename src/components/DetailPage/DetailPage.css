@@ -531,6 +531,86 @@
   margin-right: auto;
 }
 
+/* Click-to-zoom images */
+.detail-zoom__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.detail-zoom__hint {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(26, 26, 31, 0.78);
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.detail-zoom__trigger:hover .detail-zoom__hint,
+.detail-zoom__trigger:focus-visible .detail-zoom__hint {
+  opacity: 1;
+}
+
+.detail-zoom__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+  cursor: zoom-out;
+}
+
+.detail-zoom__close {
+  align-self: flex-end;
+  margin: 1rem 1.25rem 0.5rem;
+  padding: 0.4rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(26, 26, 31, 0.85);
+  border: 0;
+  cursor: pointer;
+}
+
+/* Fit to screen height (never upscaled); pan sideways when wider */
+.detail-zoom__scroller {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 1.25rem 1.25rem;
+  /* Block layout + inline-block image: centers when narrow, starts at the
+     left edge (not clipped) when wider than the screen. */
+  text-align: center;
+  white-space: nowrap;
+  line-height: 0;
+}
+
+.detail-zoom__image {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: none;
+  width: auto;
+  height: auto;
+  /* screen minus close bar, padding and the horizontal scrollbar */
+  max-height: calc(100vh - 6rem);
+  background: #fff;
+  cursor: default;
+}
+
 .detail-section__caption {
   margin-top: 0.5rem;
   font-family: var(--font-mono);

@@ -189,7 +189,7 @@ export const researchItems: ResearchItem[] = [
     description: 'Li, R., Tang, L., & Feng, H. (2026). Energy and Buildings, 117785.',
     doi: 'https://doi.org/10.1016/j.enbuild.2026.117785',
     contribution:
-      'Developed a custom Unreal Engine pipeline generating indoor environmental and thermal datasets for HVAC and building performance research.',
+      'Built the Unreal Engine 5 pipeline that turns SMPL-X motion data into rendered occupant videos with frame-by-frame 3D coordinates: 2,010 clips and 603,000 frames for HVAC and building performance research.',
     lead:
       'A Vision-to-Physics generative framework that synthesizes digital occupants with 3D spatial thermal data for indoor environments.',
     tags: ['Energy and Buildings', 'HVAC', 'Unreal Engine'],
@@ -199,14 +199,186 @@ export const researchItems: ResearchItem[] = [
       'Indoor thermal comfort depends on more than air temperature. Occupant activity (Met) and clothing insulation (Clo) shape how people experience a room — yet gathering large, well-annotated datasets that jointly capture motion, clothing, and environmental conditions is expensive and hard to scale in real buildings. Typical vision pipelines also stay in 2D, while many building-energy models still lean on a well-mixed air assumption that flattens how heat actually sits in space.',
       'This paper introduces a Vision-to-Physics (V2P) generative framework built in Unreal Engine 5. Instead of only extracting 2D labels, the pipeline synthesizes digital occupants inside a virtual chamber and pairs synchronized video with explicit 3D spatial coordinates — (x, y) for position and (z₁, z₂) for vertical stratification — alongside ASHRAE Standard 55–compliant Clo and Met ground truth. The result is a 3D spatial data architecture that maps thermal parameters to specific locations in a room, linking what cameras see to the physics buildings need to model.',
       'Together, the work offers a scalable path from visual occupant cues to physics-ready indoor data for comfort research and energy-control studies — closing a gap between computer vision outputs and building simulation inputs.',
-      'My contribution focused on helping establish the Unreal Engine 5 platform and video rendering pipelines that make that virtual-to-data workflow possible.',
+      'I built the Unreal Engine 5 side of the project: the virtual chamber, the asset and material library, and a batch Python script that runs inside the UE editor. For each row of a dataset spreadsheet, the script assembles a scene, records where the occupant is on every frame, and queues the scene for rendering.',
     ],
     sections: [
       {
         heading: 'Simulation pipeline',
-        image: '/images/actwear_pipeline.jpg',
-        caption:
-          'Data preparation → Unreal Engine virtual chamber → synthetic video clips with ground-truth spatial data.',
+        blocks: [
+          {
+            type: 'image',
+            src: '/images/v2p/pipeline.webp',
+            fullBleed: true,
+            zoom: true,
+            caption:
+              'Data preparation → Unreal Engine virtual chamber → synthetic video clips with ground-truth spatial data.',
+          },
+        ],
+      },
+      {
+        heading: 'A room you can measure',
+        blocks: [
+          {
+            type: 'text',
+            text: 'Every pixel in the video should map back to a real place in a real room.',
+          },
+          {
+            type: 'text',
+            text: 'The virtual chamber is a 1:1 copy of a real test chamber, 5.5 m × 5.5 m with a 2.5 m ceiling, from a published dataset that pairs chamber experiments with CFD simulations (Li et al., 2024, Building and Environment). Because the geometry matches, any coordinate in Unreal is also a coordinate in that chamber, and it can go straight into CFD or energy-modeling software without a conversion step.',
+          },
+          {
+            type: 'text',
+            text: 'The origin sits at the center of the floor. The camera never moves: it is at x = 2.2 m, y = −2.2 m, 1.75 m above the floor, pitched down 20° and turned 135° toward the room, with a 90° field of view. With a fixed camera, the camera position is never a variable, so any change in a clip comes from the occupant.',
+          },
+          {
+            type: 'text',
+            text: 'Where an occupant starts depends on what they do. Sitting tasks start at the desk at the origin (Zone A). Straight-line walks start at one of four points 2 m from the center (Zones B–E) and move along the edge of the room. Circular walks stay in the middle (Zone F), and low-movement tasks use the ring around it (Zone G), away from the furniture. Each starting direction is random, so the same motion produces a different path every time it is placed.',
+          },
+          {
+            type: 'image',
+            src: '/images/v2p/spawn_zones.webp',
+            scale: 0.75,
+            zoom: true,
+            caption:
+              'Top-down plan of the 5.5 m × 5.5 m chamber. Zone coordinates are in cm from the origin at the center of the floor.',
+          },
+        ],
+      },
+      {
+        heading: 'From motion capture to Unreal',
+        blocks: [
+          {
+            type: 'text',
+            text: 'Motion data. The occupants are SMPL-X body models driven by motion clips from the AMASS archive, labeled with BABEL activity tags. Following the BEDLAM workflow, we narrowed these to 18 indoor activities, from sitting and drinking to walking, lifting, dancing and jogging. Each activity maps to an ASHRAE 55 metabolic rate, from 1.0 met for sitting to 3.8 met for jogging.',
+          },
+          {
+            type: 'text',
+            text: 'Alembic export. Unreal cannot import an SMPL-X body with its full parametric rig. So a batch Blender 4.3 script, running six processes in parallel, bakes every body animation and every clothing simulation into Alembic (.abc) files. These keep the full mesh deformation, so wrinkles, sleeves and trouser legs move the way they did in the simulation.',
+          },
+          {
+            type: 'text',
+            text: 'One spreadsheet runs everything. Each row describes one occupant: name, gender, height, motion label, and the file paths of the body Alembic, the clothing Alembic and the source NPZ motion file. Before a batch runs, a validator checks every path on disk and removes rows with missing or broken files, so a long render never stops halfway on a bad file.',
+          },
+          {
+            type: 'text',
+            text: 'Material library. Two more editor scripts import the BEDLAM skin textures (male and female, with a shared eye texture) and every clothing texture, then create a material instance for each one from two master materials. Clothing materials are filed by outfit, so the generator can always find textures that fit the garment it just loaded.',
+          },
+          {
+            type: 'text',
+            text: 'At full scale, the library holds 34 body shapes, 50 skin tones and up to 11 outfits per body. Combined with the indoor motions, that comes to more than 450,800 possible scenes.',
+          },
+        ],
+      },
+      {
+        heading: 'One scene, start to finish',
+        timelineSteps: [
+          {
+            title: 'Import',
+            text: 'The script imports the body and clothing Alembic files as Geometry Cache assets. It scales them ×100, because Alembic uses meters and Unreal uses centimeters, and trims the first 100 frames of the clothing cache. Assets that were already imported are reused, so a re-run skips this step.',
+          },
+          {
+            title: 'Spawn and dress',
+            text: 'The body and clothing are spawned as two actors at the same transform. The body gets a random skin material that matches the occupant’s gender. The clothing gets a random texture from that outfit’s own folder.',
+          },
+          {
+            title: 'Give it its own sequence',
+            text: 'The script duplicates a master Level Sequence into one named Scene_{avatar}_{motion}. It sets the sequence to 30 fps and 300 frames (10 seconds), then binds both geometry caches to it.',
+          },
+          {
+            title: 'Record the coordinates',
+            text: 'For every frame, the script writes the occupant’s floor position (x, y), pelvis height, the two vertical centroids z₁ and z₂, and yaw to a JSON file next to the render.',
+          },
+          {
+            title: 'Queue the render',
+            text: 'A Movie Render Queue job is created from a high-quality PNG preset: 1920 × 1080 frames, each scene in its own output folder.',
+          },
+        ],
+      },
+      /* Hidden for now: engineering details of the UE batch script.
+      {
+        heading: 'Problems I had to solve',
+        blocks: [
+          {
+            type: 'text',
+            text: 'Hundreds of people in one room. Movie Render Queue only renders actors that exist in the level when the queue runs. So I couldn’t delete each occupant after setting up its scene. Every occupant from the batch stays in the same level, overlapping at the origin. To keep each video showing only one person, the script adds a visibility track for every occupant in the level to each new sequence. It turns that scene’s own body and clothing on and everyone else off. It then goes back through every earlier sequence and hides the newcomer there too. Matching is done by strict actor names (Scene_…_Body, Scene_…_Clothing), so a duplicate Unreal makes with a number at the end still matches.',
+          },
+          {
+            type: 'text',
+            text: 'Two coordinate systems. SMPL-X stores motion in meters with Y pointing up. Unreal works in centimeters with Z pointing up. Every frame’s root translation is remapped (SMPL-X forward → Unreal X, right → Y, up → Z) and scaled by 100. That way the JSON matches what the camera actually sees.',
+          },
+          {
+            type: 'text',
+            text: 'NumPy wouldn’t load inside Unreal’s Python. So I moved the NPZ reading into a separate script that runs in system Python ahead of time. It exports each motion’s per-frame root positions to JSON. The Unreal script only has to read plain JSON, and it falls back to a static position (with a log warning) if a file is missing.',
+          },
+          {
+            type: 'text',
+            text: 'Long batches. The generator works through a range of spreadsheet rows (for example rows 1–20, then 21–40). Each scene runs inside its own try/except and logs its own errors, so a failed scene doesn’t stop the batch. At the end, it reports how many scenes succeeded and failed.',
+          },
+        ],
+      },
+      */
+      {
+        heading: 'Where the numbers come from',
+        blocks: [
+          {
+            type: 'text',
+            text: 'A floor position alone doesn’t tell a CFD model where heat comes off a body, so each frame also carries two heights. The upper centroid z₁ sits halfway between the pelvis and the top of the head and anchors torso clothing and the upper-body thermal plume. The lower centroid z₂ sits halfway between the floor and the pelvis and anchors leg clothing and ankle-level draft checks.',
+          },
+          {
+            type: 'image',
+            src: '/images/v2p/dual_centroids.webp',
+            zoom: true,
+            caption:
+              'The floor projection (x, y) places the occupant in the room. The upper and lower centroids (z₁, z₂) split the body into two thermal zones.',
+          },
+          {
+            type: 'code',
+            label: 'The centroid formula, and frame 120 of a real seated scene (H = 174 cm)',
+            code: `# z  = pelvis height from the motion file (cm)
+# H  = occupant height from the spreadsheet (cm)
+z1_upper_body = 0.5 * H + 0.5 * z   # midpoint of pelvis → head
+z2_lower_body = 0.5 * z             # midpoint of floor → pelvis
+
+# Scene_rp_ashley_posed_002_1080_sit_coordinates.json
+{ "frame": 120, "time": 4.0,
+  "x": -0.23, "y": -0.1, "z": 103.44,
+  "z1_upper_body": 138.72, "z2_lower_body": 51.72,
+  "rotation_yaw": -0.82 }`,
+          },
+          {
+            type: 'text',
+            text: 'A final script joins each scene’s PNG frames with its coordinate JSON to make the video clips. Any clip where the occupant walked through a wall or left the frame was dropped, and the rest were padded to exactly 10 seconds so the neural networks get a fixed input length. The renders ran on a laptop workstation (Intel i9-14900HX, RTX 4080 Laptop GPU). The final dataset has 2,010 valid video–coordinate pairs, or 603,000 frames at 30 fps.',
+          },
+        ],
+      },
+      {
+        heading: 'Putting the dataset to the test',
+        blocks: [
+          {
+            type: 'text',
+            text: 'To check that the clips carry real, learnable information, we compared two ways of reading MET and CLO from video. One is a SlowFast CNN trained on the dataset. It has two heads: one picks the activity, the other lists every garment, and both answers are converted to MET and CLO with the ASHRAE tables. The other uses Gemini 2.5 Flash and Gemini 3 Pro with no training at all. They get the frames plus a step-by-step prompt that includes the same ASHRAE tables.',
+          },
+          {
+            type: 'image',
+            src: '/images/v2p/slowfast_pathway.webp',
+            scale: 0.85,
+            zoom: true,
+            caption:
+              'Supervised: a SlowFast network with an activity head and a clothing head, each mapped to MET or CLO.',
+          },
+          {
+            type: 'image',
+            src: '/images/v2p/vlm_pathway.webp',
+            scale: 0.85,
+            zoom: true,
+            caption:
+              'Zero-shot: video frames and the prompt go into a vision-language model, which returns activity, MET, clothing and CLO.',
+          },
+          {
+            type: 'text',
+            text: 'Gemini 3 Pro was the most accurate, with a mean absolute error of 0.17 met and 0.023 clo. That is smaller than the 0.2 met difference between sitting and standing. The CNN was about ten times faster, at 6.35 s per clip versus 60.21 s. That points to using both: the CNN for frequent tracking and the large model for occasional checks.',
+          },
+        ],
       },
     ],
   },
