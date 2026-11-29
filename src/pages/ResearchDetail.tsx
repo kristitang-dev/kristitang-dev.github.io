@@ -26,7 +26,13 @@ export function ResearchDetail() {
       eyebrow={researchKindLabels[item.kind]}
       title={item.title}
       lead={item.lead ?? item.contribution ?? item.description}
-      meta={[item.period, ...item.tags].filter(Boolean) as string[]}
+      meta={
+        [
+          item.status === 'in-progress' ? 'In progress' : undefined,
+          item.period,
+          ...item.tags,
+        ].filter(Boolean) as string[]
+      }
       image={item.image}
       imageAlt={item.title}
       body={item.body}
@@ -35,7 +41,11 @@ export function ResearchDetail() {
       galleryTitle={item.galleryTitle ?? 'Project gallery'}
       tags={item.tags}
       externalLink={
-        item.doi ? { href: item.doi, label: 'View publication (DOI)' } : undefined
+        item.doi
+          ? { href: item.doi, label: 'View publication (DOI)' }
+          : item.link
+            ? { href: item.link, label: item.linkLabel ?? 'Open link' }
+            : undefined
       }
     />
   )

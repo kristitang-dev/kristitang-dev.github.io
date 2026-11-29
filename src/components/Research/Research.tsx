@@ -32,6 +32,11 @@ export function Research() {
                   {item.status === 'placeholder' && (
                     <span className="research__status">Coming soon</span>
                   )}
+                  {item.status === 'in-progress' && (
+                    <span className="research__status research__status--live">
+                      In progress
+                    </span>
+                  )}
                 </div>
 
                 <h3 className="research__item-title">

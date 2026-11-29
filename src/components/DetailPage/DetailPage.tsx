@@ -18,6 +18,8 @@ export type DetailSectionBlock =
       images: { src: string; caption?: string }[]
       /** height = equal crop height; width = full image, equal column width */
       fit?: 'height' | 'width'
+      /** Force a column count, e.g. 2 for a 2x2 grid of four images */
+      columns?: 2 | 3
     }
   | {
       type: 'historyTimeline'
@@ -35,6 +37,8 @@ export type DetailSectionBlock =
   | { type: 'palomaFlip' }
   /** One larger line that carries the section's main point */
   | { type: 'statement'; text: string }
+  /** External link inside a section (opens in a new tab) */
+  | { type: 'link'; href: string; label: string }
 
 export interface DetailSection {
   heading: string
@@ -438,7 +442,8 @@ function DetailSectionView({ section }: { section: DetailSection }) {
         }
 
         if (block.type === 'imageGrid') {
-          const count = Math.min(Math.max(block.images.length, 1), 3)
+          const count =
+            block.columns ?? Math.min(Math.max(block.images.length, 1), 3)
           const fit = block.fit ?? 'height'
           return (
             <div
@@ -460,6 +465,16 @@ function DetailSectionView({ section }: { section: DetailSection }) {
                 </figure>
               ))}
             </div>
+          )
+        }
+
+        if (block.type === 'link') {
+          return (
+            <p key={`link-${index}`} className="detail__external">
+              <a href={block.href} target="_blank" rel="noopener noreferrer">
+                {block.label} ↗
+              </a>
+            </p>
           )
         }
 

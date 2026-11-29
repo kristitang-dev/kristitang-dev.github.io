@@ -323,6 +323,7 @@ function ArchiveLayer() {
                   <small>
                     {researchKindLabels[item.kind]}
                     {item.period ? ` · ${item.period}` : ''}
+                    {item.status === 'in-progress' ? ' · In progress' : ''}
                   </small>
                 </span>
                 {item.image && (

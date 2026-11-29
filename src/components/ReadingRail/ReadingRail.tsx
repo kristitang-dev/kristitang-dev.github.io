@@ -2,21 +2,8 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import './ReadingRail.css'
 
-/** at: where the section starts in reading progress (0–1); pos: where its tick is drawn. */
-type Tick = { id: number; label: string; at: number; pos: number; el: HTMLElement }
-
-const MIN_TICK_GAP = 10 // px between ticks, so close headings stay distinct
-
-/** Nudge crowded ticks apart, keeping their order and staying inside the rail. */
-function spreadTicks(ats: number[], height: number) {
-  if (height <= 0 || ats.length === 0) return ats
-  const gap = Math.min(MIN_TICK_GAP, height / Math.max(ats.length - 1, 1))
-  const px = ats.map((at) => at * height)
-  for (let i = 1; i < px.length; i += 1) px[i] = Math.max(px[i], px[i - 1] + gap)
-  px[px.length - 1] = Math.min(px[px.length - 1], height)
-  for (let i = px.length - 2; i >= 0; i -= 1) px[i] = Math.min(px[i], px[i + 1] - gap)
-  return px.map((value) => Math.max(0, value) / height)
-}
+/** pos: where the tick is drawn on the rail (0–1). Ticks are evenly spaced. */
+type Tick = { id: number; label: string; pos: number; el: HTMLElement }
 
 type ReadingRailProps = {
   /** The article being read. Progress runs from its top to its bottom. */
@@ -71,18 +58,9 @@ export function ReadingRail({ targetRef, headingSelector, back, darkSelector }: 
     const found = Array.from(article.querySelectorAll<HTMLElement>(headingSelector))
       .map((el, id) => ({ el, id, label: (el.textContent ?? '').trim() }))
       .filter((tick) => tick.label.length > 0)
-      .map((tick) => {
-        // The point where this heading reaches the top is where its tick sits.
-        const y = tick.el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET
-        const at = Math.min(1, Math.max(0, (y - span.start) / (span.end - span.start)))
-        return { ...tick, at }
-      })
-    const railHeight = railRef.current?.querySelector('.reading-rail__track')?.clientHeight ?? 0
-    const spread = spreadTicks(
-      found.map((tick) => tick.at),
-      railHeight,
-    )
-    setTicks(found.map((tick, index) => ({ ...tick, pos: spread[index] })))
+    // Same gap between every tick, whatever the section lengths.
+    const last = Math.max(found.length - 1, 1)
+    setTicks(found.map((tick, index) => ({ ...tick, pos: index / last })))
   }, [targetRef, headingSelector, range])
 
   const update = useCallback(() => {

@@ -31,16 +31,8 @@ export const notebooks: CatalogEntry[] = [
       '',
     ],
   },
-  {
-    // Posts go in src/content/research-methods/ as Markdown files.
-    id: 'research-methods',
-    title: 'Research Methods in Creative Practice',
-    kinds: ['writing'],
-    description: 'Notes for Research Methods in Creative Practice — documented as I go.',
-    blog: true,
-    courseLabel: 'Research Methods in Creative Practice',
-    body: [],
-  },
+  // Research Methods in Creative Practice now lives in research.ts
+  // as the "together-to-the-beyond" project.
 ]
 
 /** Light-table frames that are not bookshelf albums. */
