@@ -49,6 +49,15 @@ const LAPTOP_NUDGE = { x: -0.2, z: 0.1 }   // in front of the chair, keyboard un
 const CAMERA_SCALE = 0.6
 const CAMERA_X = -0.85    // its old spot is hidden behind her head; move it along the desk to the open end
 
+/** The desk camera flashes now and then to invite a click. */
+const FLASH_EVERY = [45, 200] as const  // seconds between flashes, random within
+const FLASH_LENGTH = 0.45
+/** When she trips, these books tumble off the shelves; they rewind back once she's gone. */
+const FALL_BOOKS = ['Book047', 'Book037', 'Book030']
+const TRIP_IMPACT = 0.65    // seconds into the trip snapshot when she hits the floor
+const BOOK_FALL = 0.75      // seconds for a book to reach the floor
+const BOOK_REWIND = 0.6
+
 /** Share of the canvas's spare width moved from the room's right side to its left (0 = centred). */
 const SCENE_ALIGN_RIGHT = 0.7
 
@@ -233,6 +242,30 @@ export function HeroScene() {
     scene.add(traceDot)
     let traceGlow = 0
 
+    // camera flash: a white burst sprite plus a short point light that brightens the desk around it
+    const flashTexture = (() => {
+      const c = document.createElement('canvas')
+      c.width = c.height = 128
+      const g = c.getContext('2d')!
+      const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64)
+      grd.addColorStop(0, 'rgba(255,255,255,1)')
+      grd.addColorStop(0.25, 'rgba(255,255,255,0.8)')
+      grd.addColorStop(1, 'rgba(255,255,255,0)')
+      g.fillStyle = grd
+      g.fillRect(0, 0, 128, 128)
+      return new THREE.CanvasTexture(c)
+    })()
+    const flashSprite = new THREE.Sprite(
+      new THREE.SpriteMaterial({ map: flashTexture, transparent: true, opacity: 0, depthTest: false, depthWrite: false }),
+    )
+    flashSprite.renderOrder = 4
+    flashSprite.visible = false
+    scene.add(flashSprite)
+    const flashLight = new THREE.PointLight(0xffffff, 0, 2.2, 2)
+    scene.add(flashLight)
+    let nextFlash = Infinity
+    let flashAt = -Infinity
+
     const controls = new OrbitControls(camera, canvas)
     controls.enableDamping = true
     controls.dampingFactor = 0.08
@@ -293,6 +326,7 @@ export function HeroScene() {
         avatar.root.position.set(AVATAR_TRIP.x, FLOOR_Y, AVATAR_TRIP.z)
         avatar.root.rotation.set(0, AVATAR_TRIP.turn, 0)
         avatar.play('Tripping', true, AVATAR_TRIP.startAt)
+        booksDropAt = time + TRIP_IMPACT
         // pinned: trip once and stay down until another state or Exit is picked
         if (!pinnedSnap) avatarUntil = time + avatar.duration('Tripping') * (1 - AVATAR_TRIP.startAt) + TRIP_LIE_STILL
       } else if (snap === 'chair') {
@@ -300,11 +334,13 @@ export function HeroScene() {
         avatar.root.position.set(0, AVATAR_SEAT.y, AVATAR_SEAT.z)
         avatar.root.rotation.set(0, Math.PI, 0)
         avatar.play('Typing', false, Math.random())
+        rewindBooks(time)
       } else {
         scene.add(avatar.root)
         avatar.root.position.set(AVATAR_BOOKCASE.x, FLOOR_Y, AVATAR_BOOKCASE.z)
         avatar.root.rotation.set(0, AVATAR_BOOKCASE.turn, 0)
         avatar.play('Browsing', false, Math.random())
+        rewindBooks(time)
       }
       avatar.fadeTo(1, 0.8)
     }
@@ -342,10 +378,85 @@ export function HeroScene() {
       if (bar && avatar) bar.style.transform = `scaleX(${Math.min(1, avatar.progress()).toFixed(3)})`
     }
 
+    // books knocked off the shelves by the trip: arc out of the open (+x) side and land flat on the
+    // floor in front of the bookcase, then rewind back into place once she has gone
+    type FallingBook = {
+      obj: THREE.Object3D
+      restPos: THREE.Vector3
+      restQuat: THREE.Quaternion
+      toPos: THREE.Vector3
+      toQuat: THREE.Quaternion
+      delay: number
+    }
+    let fallingBooks: FallingBook[] = []
+    let booksDropAt = Infinity
+    let booksFellAt = -Infinity
+    let booksRewindAt = Infinity
+    const bookBox = new THREE.Box3()
+
+    const dropBooks = (time: number) => {
+      if (!model || fallingBooks.length || reduceMotion) return
+      const lieFlat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2)
+      fallingBooks = FALL_BOOKS.flatMap((name, i) => {
+        const obj = model?.getObjectByName(name)
+        if (!obj || obj === floatBook) return []
+        const restPos = obj.position.clone()
+        const restQuat = obj.quaternion.clone()
+        const yaw = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (Math.random() - 0.5) * 1.6)
+        const toQuat = yaw.multiply(lieFlat).multiply(restQuat)
+        // try the landing pose to find the height that rests it on the floor
+        const toPos = restPos.clone()
+        toPos.x += 0.35 + Math.random() * 0.3
+        toPos.z += (Math.random() - 0.5) * 0.3
+        obj.position.copy(toPos)
+        obj.quaternion.copy(toQuat)
+        obj.updateWorldMatrix(true, false)
+        toPos.y += FLOOR_Y - bookBox.setFromObject(obj).min.y
+        obj.position.copy(restPos)
+        obj.quaternion.copy(restQuat)
+        return [{ obj, restPos, restQuat, toPos, toQuat, delay: i * 0.12 }]
+      })
+      booksFellAt = time
+      booksRewindAt = Infinity
+    }
+
+    const rewindBooks = (time: number) => {
+      if (fallingBooks.length && booksRewindAt === Infinity) booksRewindAt = Math.max(time, booksFellAt + BOOK_FALL + 0.4)
+      booksDropAt = Infinity
+    }
+
+    const updateBooks = (time: number) => {
+      if (time >= booksDropAt) {
+        booksDropAt = Infinity
+        dropBooks(time)
+      }
+      if (!fallingBooks.length) return
+      const back = Math.min(1, Math.max(0, (time - booksRewindAt) / BOOK_REWIND))
+      for (const book of fallingBooks) {
+        const fall = Math.min(1, Math.max(0, (time - booksFellAt - book.delay) / BOOK_FALL))
+        const u = fall * (1 - back * back * (3 - 2 * back))
+        book.obj.position.set(
+          THREE.MathUtils.lerp(book.restPos.x, book.toPos.x, 1 - (1 - u) ** 2),   // out fast
+          THREE.MathUtils.lerp(book.restPos.y, book.toPos.y, u * u),               // drop like gravity
+          THREE.MathUtils.lerp(book.restPos.z, book.toPos.z, u),
+        )
+        book.obj.quaternion.slerpQuaternions(book.restQuat, book.toQuat, u)
+      }
+      if (back >= 1) {
+        for (const book of fallingBooks) {
+          book.obj.position.copy(book.restPos)
+          book.obj.quaternion.copy(book.restQuat)
+        }
+        fallingBooks = []
+        booksRewindAt = Infinity
+      }
+    }
+
     const hideAvatar = (time: number, seconds: number) => {
       avatarShown = false
       avatarUntil = time + randomIn(AVATAR_AWAY)
       avatar?.fadeTo(0, seconds)
+      rewindBooks(time + seconds)
     }
 
     // she also steps out while the visitor is busy with the room, and returns no sooner than
@@ -609,7 +720,9 @@ export function HeroScene() {
         avatar.trimClip('Looking Through Files', 'Browsing', 3.2, 10.6)
         scene.add(avatar.spark)
         animatorEl?.classList.add('is-ready')
-        if (import.meta.env.DEV) (window as unknown as { kristiAvatar: KristiAvatar }).kristiAvatar = avatar
+        if (import.meta.env.DEV) {
+          Object.assign(window, { kristiAvatar: avatar, heroFlash: () => (nextFlash = clock.getElapsedTime()) })
+        }
       })
     })
 
@@ -842,6 +955,7 @@ export function HeroScene() {
         }
       }
       if (floatBook) floatBook.position.y = bookBase.y + bookOut * 0.08
+      updateBooks(time)
       if (cameraRig) {
         cameraRig.getWorldPosition(dragWorld)
         traceDot.position.copy(dragWorld)
@@ -850,6 +964,23 @@ export function HeroScene() {
         traceGlow += (traceGoal - traceGlow) * 0.16
         const dotMat = traceDot.material as THREE.MeshBasicMaterial
         dotMat.opacity = traceGlow
+
+        // now and then the camera flashes, unless the visitor is already busy with the room
+        if (nextFlash === Infinity) nextFlash = time + randomIn(FLASH_EVERY)
+        if (time >= nextFlash) {
+          if (!busy && !introLive && !reduceMotion) flashAt = time
+          nextFlash = time + randomIn(FLASH_EVERY)
+        }
+        const f = (time - flashAt) / FLASH_LENGTH
+        const burst = f >= 0 && f < 1 ? (1 - f) ** 3 : 0
+        flashSprite.visible = burst > 0
+        flashLight.intensity = burst * 6
+        if (burst > 0) {
+          flashSprite.position.set(dragWorld.x + 0.03, dragWorld.y + 0.06, dragWorld.z + 0.03)
+          flashSprite.scale.setScalar(0.12 + 0.45 * burst)
+          flashSprite.material.opacity = burst
+          flashLight.position.copy(flashSprite.position)
+        }
       }
       controls.update()
       renderer.render(scene, camera)
@@ -883,6 +1014,9 @@ export function HeroScene() {
       traceDot.geometry.dispose()
       ;(traceDot.material as THREE.MeshBasicMaterial).dispose()
       scene.remove(traceDot)
+      flashSprite.material.dispose()
+      flashTexture.dispose()
+      scene.remove(flashSprite, flashLight)
       avatar?.dispose()
       for (const button of stateButtons) button.removeEventListener('click', onStateClick)
       exitButton?.removeEventListener('click', onExitClick)
