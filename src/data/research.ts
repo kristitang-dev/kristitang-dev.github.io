@@ -55,7 +55,7 @@ export const researchItems: ResearchItem[] = [
     //linkLabel: 'Read the full weekly course logs',
     body: [
       'Funerals in many cultures come with rituals that ask a lot of the living. The closest family members circle the coffin again and again holding ritual objects, stay up all night keeping vigil, and set out meals for someone who can no longer eat. These acts carry real meaning, and for many families they are how goodbye is said. But they usually fall on the people who are grieving most, at the moment they have the least left to give. Our research asks when these rituals help people grieve together, and when they become one more thing to carry. We start with Chinese funeral customs, the ones we know best.',
-      'This page is the short version. The full weekly logs live on our course blog.',
+      'I worked on this with Nicole Zhou and Can Wang for Research Methods in Creative Practice at NYU IDM. This page is the short version. The full weekly logs live on our course blog.',
     ],
     sections: [
       {
@@ -107,7 +107,7 @@ export const researchItems: ResearchItem[] = [
           {
             type: 'image',
             src: '/images/TTTB/web/stages_progression.png',
-            caption: 'The eight stages spiral inward: Passing Away, Leaving the Body, Setting Out, Receiving Provisions, Following Familiar Sounds, The Final Crossing, Letting Go, and A New Beginning.',
+            caption: 'The eight stages of the afterlife journey, drawn from Chinese funeral customs and folk beliefs, spiral inward: Passing Away, Leaving the Body, Setting Out, Receiving Provisions, Following Familiar Sounds, The Final Crossing, Letting Go, and A New Beginning.',
           },
           { type: 'text', text: 'Time. The game runs on shichen, the traditional two-hour blocks of the Chinese day. There are 19 turns, from the morning of the death to the funeral procession at dawn on Day 3. After everyone has played, the laser-cut time tracker moves forward one shichen.' },
           { type: 'text', text: 'Funeral tasks. On your turn, you pay Energy and Money to place funeral cards, such as Write a Eulogy, Prepare a Memorial Portrait or Body Transportation. Together they build the road from one afterlife stage to the next, and ritual cards move the deceased forward along it.' },
@@ -137,7 +137,7 @@ export const researchItems: ResearchItem[] = [
       {
         heading: 'How we gathered evidence',
         blocks: [
-          { type: 'text', text: 'Reading. We searched Google Scholar, JSTOR and Web of Science. The biggest lesson was that keywords matter more than the database. “Bereaved” alone returned hundreds of thousands of clinical papers. Pairing a ritual word with a grief word (“death rituals” AND “bereavement process”) finally found the right ones.' },
+          { type: 'text', text: 'Literature Review. We searched Google Scholar, JSTOR and Web of Science. The biggest lesson was that keywords matter more than the database. “Bereaved” alone returned hundreds of thousands of clinical papers. Pairing a ritual word with a grief word (“death rituals” AND “bereavement process”) finally found the right ones.' },
           { type: 'text', text: 'Archives. At the New York Academy of Medicine, we read books on death customs and funeral costs written between 1914 and 2001. One idea stuck with me: the work of death falls on the living. Those sources also shaped the game directly, like giving each funeral task its own Energy and Money cost and timing the game by day and night.' },
           { type: 'text', text: 'Playtesting. We ran the playtest with 23 participants, including one internal player who tried the game before the official sessions. After each session, players filled in a 2–3 minute private paper survey, then joined a 5–15 minute semi-structured group chat that used leftover cards as optional prompts. An optional short debrief checked how people were feeling and reminded them they could withdraw their data.' },
           {
