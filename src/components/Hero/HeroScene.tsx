@@ -780,7 +780,18 @@ export function HeroScene() {
     const clock = new THREE.Clock()
     let raf = 0
     let lastTime = 0
+    // Only render while the hero is on screen and the tab is visible, so
+    // scrolling the rest of the page doesn't pay for the 3D scene.
+    let onScreen = true
+    const shouldRender = () => onScreen && document.visibilityState === 'visible'
+    const resume = () => {
+      if (!raf && !disposed && shouldRender()) raf = requestAnimationFrame(animate)
+    }
     const animate = () => {
+      if (!shouldRender()) {
+        raf = 0
+        return
+      }
       const time = clock.getElapsedTime()
       if (!reduceMotion) scrollUniform.value = time * 0.22
       const spatial = useSpatialStore.getState()
@@ -792,7 +803,8 @@ export function HeroScene() {
         hintPointing = pointing
         animatorEl?.classList.toggle('is-pointing', pointing)
       }
-      avatar?.update(time - lastTime)
+      // Cap the step so the avatar doesn't jump after a pause.
+      avatar?.update(Math.min(time - lastTime, 0.1))
       lastTime = time
       const chairGoal = (hovered === 'About' ? -0.72 : 0) + (reduceMotion ? 0 : Math.sin(time * 0.85) * 0.04)
       const laptopGoal = hovered === 'Work' || spatial.activeOverlay === 'laptop' ? 0.22 : 0
@@ -845,9 +857,18 @@ export function HeroScene() {
     }
     raf = requestAnimationFrame(animate)
 
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      resume()
+    })
+    visibilityObserver.observe(canvas)
+    document.addEventListener('visibilitychange', resume)
+
     return () => {
       disposed = true
       cancelAnimationFrame(raf)
+      visibilityObserver.disconnect()
+      document.removeEventListener('visibilitychange', resume)
       canvas.removeEventListener('pointerdown', onDown, true)
       canvas.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointerup', onUp)

@@ -54,7 +54,8 @@ export const researchItems: ResearchItem[] = [
     //link: 'https://wp.nyu.edu/tandonschoolofengineering-researchmethods_ykc/',
     //linkLabel: 'Read the full weekly course logs',
     body: [
-      'Funerals in many cultures come with rituals that ask a lot of the living. The closest family members circle the coffin again and again holding ritual objects, stay up all night keeping vigil, and set out meals for someone who can no longer eat. These acts carry real meaning, and for many families they are how goodbye is said. But they usually fall on the people who are grieving most, at the moment they have the least left to give. Our research asks when these rituals help people grieve together, and when they become one more thing to carry. We start with Chinese funeral customs, the ones we know best. This page is the short version. The full weekly logs live on our course blog.',
+      'Funerals in many cultures come with rituals that ask a lot of the living. The closest family members circle the coffin again and again holding ritual objects, stay up all night keeping vigil, and set out meals for someone who can no longer eat. These acts carry real meaning, and for many families they are how goodbye is said. But they usually fall on the people who are grieving most, at the moment they have the least left to give. Our research asks when these rituals help people grieve together, and when they become one more thing to carry. We start with Chinese funeral customs, the ones we know best.',
+      'This page is the short version. The full weekly logs live on our course blog.',
     ],
     sections: [
       {
