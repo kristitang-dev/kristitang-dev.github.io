@@ -73,7 +73,7 @@ export function Nav() {
   }
 
   return (
-    <header className={`nav${covered ? ' nav--scrolled' : ''}${overlay ? ' nav--overlay' : ''}`}>
+    <header className={`nav${covered ? ' nav--scrolled' : ''}${overlay ? ` nav--overlay nav--overlay-${overlay}` : ''}`}>
       <nav className="nav__inner" aria-label="Main">
         <Link
           to="/"

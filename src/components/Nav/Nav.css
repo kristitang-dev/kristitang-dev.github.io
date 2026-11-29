@@ -272,6 +272,20 @@ a.nav__link:focus-visible::after {
   .nav--overlay .nav__close:hover {
     color: var(--red-500);
   }
+
+  /* Camera room is dark: a light × on a soft disc, like the desktop close. */
+  .nav--overlay-camera .nav__close {
+    right: calc(var(--section-padding) - 0.125rem);
+    width: 2.25rem;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+  }
+
+  .nav--overlay-camera .nav__close:hover,
+  .nav--overlay-camera .nav__close:active {
+    background: rgba(214, 59, 59, 0.88);
+    color: #fff;
+  }
 }
 
 
