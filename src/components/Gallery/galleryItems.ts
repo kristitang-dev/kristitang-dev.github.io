@@ -1,6 +1,7 @@
 import { sandboxEntries } from '../../data/sandbox'
 import { workItems, type WorkCategoryId } from '../../data/work'
 import { getPost } from '../../content/loadPosts'
+import { researchItems } from '../../data/research'
 
 export type GalleryCard = {
   id: string
@@ -45,6 +46,7 @@ const previewTags: Record<string, string[]> = {
   somo: ['Wearable'],
   'time-space-clock': ['P5.js'],
   halftone: ['Material'],
+  'vision-to-physics-paper': ['Unreal Engine', 'Synthetic data'],
 }
 
 const sortFromTag: Record<string, string> = {
@@ -138,6 +140,22 @@ export const galleryCards: GalleryCard[] = [
     contain: post.slug === 'endangered-animal',
     to: `/garden/${post.series}/${post.slug}`,
   })),
+  // Research pieces that also belong with the projects.
+  ...researchItems
+    .filter((item) => item.id === 'vision-to-physics-paper')
+    .map((item) => ({
+      id: item.id,
+      title: 'ActWear',
+      description:
+        'An Unreal Engine 5 pipeline that renders digital occupants with frame-by-frame 3D coordinates, built for a paper in Energy and Buildings.',
+      tags: ['Unreal Engine', 'Python', 'Synthetic data'],
+      previewTags: previewTags[item.id],
+      // Kept under Code for the Python batch scripts behind it.
+      sorts: ['code'],
+      image: item.image,
+      motion: '/images/v2p/charactersintheroom.gif',
+      to: `/research/${item.id}`,
+    })),
 ]
 
 export function getGalleryCard(id: string) {

@@ -189,17 +189,17 @@ export const researchItems: ResearchItem[] = [
     description: 'Li, R., Tang, L., & Feng, H. (2026). Energy and Buildings, 117785.',
     doi: 'https://doi.org/10.1016/j.enbuild.2026.117785',
     contribution:
-      'Built the Unreal Engine 5 pipeline that turns SMPL-X motion data into rendered occupant videos with frame-by-frame 3D coordinates: 2,010 clips and 603,000 frames for HVAC and building performance research.',
+      'Built ActWear, the Unreal Engine 5 pipeline that turns SMPL-X motion data into rendered occupant videos with frame-by-frame 3D coordinates: 2,010 clips and 603,000 frames for HVAC and building performance research.',
     lead:
       'A Vision-to-Physics generative framework that synthesizes digital occupants with 3D spatial thermal data for indoor environments.',
-    tags: ['Energy and Buildings', 'HVAC', 'Unreal Engine'],
+    tags: ['Energy and Buildings', 'HVAC', 'Unreal Engine', 'ActWear'],
     status: 'ready',
     image: '/images/actwear.jpg',
     body: [
       'Indoor thermal comfort depends on more than air temperature. Occupant activity (Met) and clothing insulation (Clo) shape how people experience a room — yet gathering large, well-annotated datasets that jointly capture motion, clothing, and environmental conditions is expensive and hard to scale in real buildings. Typical vision pipelines also stay in 2D, while many building-energy models still lean on a well-mixed air assumption that flattens how heat actually sits in space.',
       'This paper introduces a Vision-to-Physics (V2P) generative framework built in Unreal Engine 5. Instead of only extracting 2D labels, the pipeline synthesizes digital occupants inside a virtual chamber and pairs synchronized video with explicit 3D spatial coordinates — (x, y) for position and (z₁, z₂) for vertical stratification — alongside ASHRAE Standard 55–compliant Clo and Met ground truth. The result is a 3D spatial data architecture that maps thermal parameters to specific locations in a room, linking what cameras see to the physics buildings need to model.',
       'Together, the work offers a scalable path from visual occupant cues to physics-ready indoor data for comfort research and energy-control studies — closing a gap between computer vision outputs and building simulation inputs.',
-      'I built the Unreal Engine 5 side of the project: the virtual chamber, the asset and material library, and a batch Python script that runs inside the UE editor. For each row of a dataset spreadsheet, the script assembles a scene, records where the occupant is on every frame, and queues the scene for rendering.',
+      'I built the Unreal Engine 5 side of the project, a pipeline I call ActWear: the virtual chamber, the asset and material library, and a batch Python script that runs inside the UE editor. For each row of a dataset spreadsheet, the script assembles a scene, records where the occupant is on every frame, and queues the scene for rendering.',
     ],
     sections: [
       {
