@@ -31,7 +31,7 @@
 
   <g>
     <rect x="24" y="212" width="720" height="64" rx="10" fill="none" stroke="#1f1f23" stroke-width="1.5"/>
-    <text x="384" y="240" text-anchor="middle" font-size="15" font-weight="600" fill="#1f1f23">Research question: how do ambient soundscapes define the</text>
-    <text x="384" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#1f1f23">unofficial borders between Chinatown, Little Italy and the LES?</text>
+    <text x="384" y="240" text-anchor="middle" font-size="15" font-weight="600" fill="#1f1f23">Our question: what do the streets where Chinatown, Little Italy and the LES</text>
+    <text x="384" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#1f1f23">meet sound like, and what might listening reveal that a map doesn't?</text>
   </g>
 </svg>

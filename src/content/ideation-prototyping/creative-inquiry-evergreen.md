@@ -1,7 +1,7 @@
 ---
 title: Creative Inquiry
 date: 2026-11-17
-excerpt: Listening for the unofficial borders between Chinatown, Little Italy and the Lower East Side, with Journey Brown-Saintel and Ayushmaan Hnada.
+excerpt: Listening to the streets where Chinatown, Little Italy and the Lower East Side meet, with Journey Brown-Saintel and Ayushmaan Hnada.
 cover: /images/garden/creative-inquiry-evergreen/little-italy-collage.jpg
 ---
 
@@ -65,13 +65,21 @@ The third one went deepest. The same few blocks have been home to two immigrant 
 
 The life cycle of an ethnic enclave
 
-It left me with two questions. How did Chinatown grow into Little Italy: a peaceful market process, or pressure after the mob's influence faded? People online disagree, and that disagreement is a question in itself. And is Little Italy's "Italian-ness" the community surviving, or a tourist attraction? The signs, the food and the souvenir shops may be what keeps it Italian today, even as the people who live there change.
+It left me wondering. How did Chinatown come to grow into Little Italy? People online tell very different stories, and that disagreement is interesting in itself. And what is Little Italy's "Italian-ness" today, and who is it for?
 
 ## Research Question
 
-The Chinatown thread is the one our group kept coming back to. Walking from Mulberry Street to Canal Street, there is no line on the ground, but you can still hear the neighborhood change: the language people speak, a vendor calling out, the music coming from a storefront. So we decided to listen to the border instead of looking for it.
+The Chinatown thread is the one our group kept coming back to. Walking from Mulberry Street to Canal Street, there is no line on the ground, yet something seemed to change around us: the languages, a vendor calling out, the music from a storefront. We didn't know what that change was, or whether we were imagining it, and that is what drew us in. So we decided to listen.
+
+Our first version of the question was:
 
 > How do ambient soundscapes (such as spoken languages, street vendors, and storefront music) define the shifting, (unofficial) borders between Chinatown, Little Italy, and the Lower East Side?
+
+In our critique, our teacher and classmates pointed out that it already contains its answer. It assumes there are borders, and that sound is what defines them. If we set out to prove that, we would only hear what we expected. So we rewrote it as something we are actually curious about:
+
+> What do the streets where Chinatown, Little Italy and the Lower East Side meet sound like, and what might listening reveal about these neighborhoods that a map doesn't?
+
+Borders may turn up, or they may not. We would rather let the recordings, and the people we meet, surprise us.
 
 ## Fieldwork
 
@@ -85,7 +93,7 @@ One of my teammates recorded a whole walk along Grand Street, from Chinatown up 
 
 Our first prototype is a sound map, [Blurred Frequencies](https://blurred-frequencies.lovable.app), built by one of my teammates. Every recording sits on the map where it was made, and you can click it to listen and read about the spot.
 
-The neighborhoods are drawn in different colors, but their borders blur into each other instead of stopping at a hard line. That blur is the whole idea: the edges of Chinatown, Little Italy and the Lower East Side are not where the official map puts them.
+The neighborhoods are drawn in different colors, but their edges blur into each other instead of stopping at a hard line. We don't know yet where, or whether, the edges are, so the map leaves room for the recordings to tell us.
 
 The map is also meant to keep growing. Anyone can upload a sound from their own corner of New York. Every upload comes to us first, and we approve it before it appears, so the map starts as our research but other people can add to it.
 
@@ -93,11 +101,11 @@ The map is also meant to keep growing. Anyone can upload a sound from their own 
 
 My part of the prototype was a listening pipeline that labels which languages can be heard in each recording, so every point on the map can say something like "Mandarin, Cantonese" or "English, Spanish."
 
-A soundscape has many layers, and we chose to start with spoken language. The history of these blocks is a history of migration, and language is the clearest trace of who is actually here now. Signs and storefronts can stay for decades after a community leaves, as Little Italy shows, but the language on the street changes with the people.
+A soundscape has many layers, and we chose to start with spoken language. The history of these blocks is a history of migration, and we were curious whether the languages on the street today match the names on the map. Signs and storefronts can stay for decades after a community moves, but the language you hear comes from whoever is there right now.
 
-Language also changes from corner to corner in a way music doesn't. Almost every spot has music; which languages you hear, and how many, is different everywhere, and that difference is what a border is made of. One recording can hold three languages at once, which fits our idea of blurred borders better than assigning each spot to one neighborhood. And a language can be labeled without writing down what anyone said, so strangers' conversations stay private.
+Language also seemed to vary from corner to corner in a way music didn't. Almost every spot we recorded had music, but which languages we heard, and how many, was different each time. One recording can hold three languages at once, so the labels don't force a spot into a single neighborhood. And a language can be labeled without writing down what anyone said, so strangers' conversations stay private.
 
-I did try an AI sound tagger for the other layers too, a model trained on Google's AudioSet with about 500 sound types. It mostly answered "Speech" and "Music," and it heard the erhu on Mott Street as a cat meowing. Language was the layer a machine could describe in a way that actually means something for our question.
+I did try an AI sound tagger for the other layers too, a model trained on Google's AudioSet with about 500 sound types. It mostly answered "Speech" and "Music," and it heard the erhu on Mott Street as a cat meowing. Language was the layer a machine could describe in a way that gave us something to listen for.
 
 ### The Language Pipeline
 
@@ -115,21 +123,23 @@ Two choices made the biggest difference. My first version cut recordings into 10
 
 The pipeline was useful, but not as smart as I hoped. At Sun Sai Gai, I ordered in Mandarin and then asked the owner if he could speak Cantonese, and he said a few words. Whisper missed the Cantonese completely and guessed "Vietnamese" for that part, a common mistake between tonal languages. It also missed most of Nigel's Spanish, because a few Spanish words were buried in two minutes of English.
 
-That's why the last step is a person, not the model. The machine is good at hearing the main language of a place, but the moments I care most about, when someone switches languages, still need a human ear. It's a nice parallel to our topic: the official map, like the model, sees the main category, and the blurry edges are where you have to listen closely.
+That's why the last step is a person, not the model. The machine is good at hearing the main language of a place, but the moments I care most about, when someone switches languages, still need a human ear. It's a nice parallel to our inquiry: the model, like a map, sees the main category, and the in-between moments are where you have to listen closely.
 
 ## Early Observations
 
 These are not results yet. We only have about a dozen recordings, each a few minutes long, mostly from a few days in late November, and a single afternoon on one corner can't tell us where a border is. Still, a few things caught our attention.
 
-240 Grand St had the widest mix of languages we recorded. Grand Street runs between Chinatown and the Lower East Side, so we want to know whether it is always this mixed, or whether that was just one afternoon. On Broadway in SoHo, we heard Mandarin, Korean and Spanish alongside English, which makes us wonder how far Chinatown's soundscape reaches past its official edge.
+240 Grand St had the widest mix of languages we recorded. Grand Street runs between Chinatown and the Lower East Side, and we want to know whether it is always this mixed, or whether that was just one afternoon. On Broadway in SoHo, we heard Mandarin, Korean and Spanish alongside English, which surprised us, and we don't yet know what to make of it.
 
-And we didn't hear any Italian in Little Italy. On Mulberry Street it was mostly music. That fits what I felt on the field trip, Little Italy as an idea of Italy, but we would need many more recordings, and conversations with people who live and work there, before saying it.
+And we didn't hear any Italian in Little Italy. On Mulberry Street it was mostly music. We are curious about that silence, but one recording can't explain it. Only more listening, and conversations with people who live and work there, can.
 
 ## Next Steps
 
 We're not rushing to conclusions. The next phase is about listening more. We want to record the same spots at different times, on weekday mornings, weekend nights and during events like the Feast of San Gennaro, and walk more of the streets where the neighborhoods meet, like Grand, Canal, Mott and Mulberry.
 
-We also want to talk to more locals. So far most voices on the map are passersby. Next we want to hear from shop owners, residents and people who have worked here for years, and ask them where they think Chinatown, Little Italy and the Lower East Side begin and end. Every new recording will go through the same pipeline and the same check by ear, so the labels stay consistent as the collection grows.
+We also want to be more deliberate about who we talk to. So far most voices on the map are passersby, and whose voices we gather will shape what "neighborhood" means in our project. Next we want to hear from people who have lived or worked here for a long time, and compare them with people who just moved in and with visitors. Rather than asking where the borders are, we want to ask open questions, like what the neighborhood sounds like to them and how it has changed. Every new recording will go through the same pipeline and the same check by ear, so the labels stay consistent as the collection grows.
+
+Finally, the map lives on a screen, and we are starting to wonder what this listening could become off the screen: an object or an interaction you can hold, walk through or play, made from the sounds we collect.
 
 <!-- Run command and sample output, hidden for now
 

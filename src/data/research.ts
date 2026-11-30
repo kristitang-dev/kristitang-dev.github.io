@@ -274,23 +274,25 @@ export const researchItems: ResearchItem[] = [
         timelineSteps: [
           {
             title: 'Import',
-            text: 'The script imports the body and clothing Alembic files as Geometry Cache assets. It scales them ×100, because Alembic uses meters and Unreal uses centimeters, and trims the first 100 frames of the clothing cache. Assets that were already imported are reused, so a re-run skips this step.',
+            text: 'Body and clothing Alembic files come in as Geometry Caches, scaled from meters to centimeters.',
+            image: '/images/v2p/importing.gif',
+            imagePlacement: 'below',
           },
           {
             title: 'Spawn and dress',
-            text: 'The body and clothing are spawned as two actors at the same transform. The body gets a random skin material that matches the occupant’s gender. The clothing gets a random texture from that outfit’s own folder.',
+            text: 'Body and clothing spawn together, each with a random skin or outfit texture.',
+            image: '/images/v2p/charactersintheroom.gif',
+            imagePlacement: 'below',
           },
           {
-            title: 'Give it its own sequence',
-            text: 'The script duplicates a master Level Sequence into one named Scene_{avatar}_{motion}. It sets the sequence to 30 fps and 300 frames (10 seconds), then binds both geometry caches to it.',
-          },
-          {
-            title: 'Record the coordinates',
-            text: 'For every frame, the script writes the occupant’s floor position (x, y), pelvis height, the two vertical centroids z₁ and z₂, and yaw to a JSON file next to the render.',
+            title: 'Sequence and track',
+            text: 'Each scene gets its own 10-second, 30 fps Level Sequence, and every frame’s coordinates are saved to JSON.',
           },
           {
             title: 'Queue the render',
-            text: 'A Movie Render Queue job is created from a high-quality PNG preset: 1920 × 1080 frames, each scene in its own output folder.',
+            text: 'Movie Render Queue renders the scene as 1920 × 1080 PNG frames.',
+            image: '/images/v2p/MovieRenderQueue.gif',
+            imagePlacement: 'below',
           },
         ],
       },

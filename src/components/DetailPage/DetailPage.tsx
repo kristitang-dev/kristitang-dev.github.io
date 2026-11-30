@@ -444,6 +444,7 @@ function TimelineStepRow({
             <img
               src={step.image}
               alt={step.caption ?? step.title}
+              loading="lazy"
               className="detail-timeline__image"
             />
             {step.caption && (
