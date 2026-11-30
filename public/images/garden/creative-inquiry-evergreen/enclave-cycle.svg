@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 300" font-family="'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#bdbab1"/></marker>
+  </defs>
+  <rect width="768" height="300" fill="#ffffff"/>
+  <text x="24" y="36" font-size="17" font-weight="600" fill="#1f1f23">Little Italy and Chinatown: one cycle, at different points in time</text>
+  <text x="24" y="58" font-size="13" fill="#6b6b73">The life cycle of an ethnic enclave, a classic case in urban studies</text>
+
+  <g font-size="15" font-weight="600" fill="#1f1f23" text-anchor="middle">
+    <rect x="24" y="80" width="162" height="48" rx="10" fill="none" stroke="#cfccc4" stroke-width="1.5"/>
+    <text x="105" y="109">Forming</text>
+    <rect x="210" y="80" width="162" height="48" rx="10" fill="none" stroke="#cfccc4" stroke-width="1.5"/>
+    <text x="291" y="109">Growing</text>
+    <rect x="396" y="80" width="162" height="48" rx="10" fill="none" stroke="#cfccc4" stroke-width="1.5"/>
+    <text x="477" y="109">Declining</text>
+    <rect x="582" y="80" width="162" height="48" rx="10" fill="none" stroke="#cfccc4" stroke-width="1.5"/>
+    <text x="663" y="109">Replaced</text>
+  </g>
+  <g fill="none" stroke="#bdbab1" stroke-width="1.5" marker-end="url(#a)">
+    <path d="M186 104H208"/>
+    <path d="M372 104H394"/>
+    <path d="M558 104H580"/>
+  </g>
+
+  <g>
+    <circle cx="384" cy="128" r="5" fill="#d0452f"/>
+    <path d="M384 133V164" stroke="#d0452f" stroke-width="1.5"/>
+    <rect x="276" y="164" width="216" height="92" rx="10" fill="#fbecea" stroke="#d0452f" stroke-width="1.5"/>
+    <text x="384" y="190" text-anchor="middle" font-size="15" font-weight="600" fill="#1f1f23">Chinatown</text>
+    <text x="384" y="214" text-anchor="middle" font-size="13" fill="#1f1f23">grew into Little Italy;</text>
+    <text x="384" y="232" text-anchor="middle" font-size="13" fill="#1f1f23">newer immigrants now move to</text>
+    <text x="384" y="248" text-anchor="middle" font-size="13" fill="#1f1f23">Flushing and Sunset Park</text>
+  </g>
+  <g>
+    <circle cx="663" cy="128" r="5" fill="#2f8a57"/>
+    <path d="M663 133V164" stroke="#2f8a57" stroke-width="1.5"/>
+    <rect x="516" y="164" width="228" height="92" rx="10" fill="#e9f4ee" stroke="#2f8a57" stroke-width="1.5"/>
+    <text x="630" y="190" text-anchor="middle" font-size="15" font-weight="600" fill="#1f1f23">Little Italy</text>
+    <text x="630" y="214" text-anchor="middle" font-size="13" fill="#1f1f23">few Italian Americans live here;</text>
+    <text x="630" y="232" text-anchor="middle" font-size="13" fill="#1f1f23">kept alive by a museum, a feast</text>
+    <text x="630" y="248" text-anchor="middle" font-size="13" fill="#1f1f23">and century-old restaurants</text>
+  </g>
+  <text x="24" y="284" font-size="13" fill="#6b6b73">Italian families moved out to the suburbs over about three generations.</text>
+</svg>

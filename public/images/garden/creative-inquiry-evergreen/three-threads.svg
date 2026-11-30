@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 300" font-family="'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#bdbab1"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fd6"/></marker>
+  </defs>
+  <rect width="768" height="300" fill="#ffffff"/>
+  <text x="24" y="36" font-size="17" font-weight="600" fill="#1f1f23">Three threads from the field trip; the third became our question</text>
+
+  <g>
+    <rect x="24" y="64" width="224" height="88" rx="10" fill="none" stroke="#cfccc4" stroke-width="1.5"/>
+    <text x="136" y="94" text-anchor="middle" font-size="15" font-weight="600" fill="#1f1f23">Signs and Lights</text>
+    <text x="136" y="118" text-anchor="middle" font-size="13" fill="#6b6b73">Neon, string lights, banners</text>
+    <text x="136" y="136" text-anchor="middle" font-size="13" fill="#6b6b73">that perform "Italy"</text>
+  </g>
+  <g>
+    <rect x="272" y="64" width="224" height="88" rx="10" fill="none" stroke="#cfccc4" stroke-width="1.5"/>
+    <text x="384" y="94" text-anchor="middle" font-size="15" font-weight="600" fill="#1f1f23">Food</text>
+    <text x="384" y="118" text-anchor="middle" font-size="13" fill="#6b6b73">Pizza, cannoli, espresso:</text>
+    <text x="384" y="136" text-anchor="middle" font-size="13" fill="#6b6b73">how visitors consume the place</text>
+  </g>
+  <g>
+    <rect x="520" y="64" width="224" height="88" rx="10" fill="#e8f0fb" stroke="#2f6fd6" stroke-width="2"/>
+    <text x="632" y="94" text-anchor="middle" font-size="15" font-weight="600" fill="#1f1f23">Next to Chinatown</text>
+    <text x="632" y="118" text-anchor="middle" font-size="13" fill="#1f1f23">Two immigrant communities,</text>
+    <text x="632" y="136" text-anchor="middle" font-size="13" fill="#1f1f23">one after another, same blocks</text>
+  </g>
+
+  <path d="M136 152V176H600V204" fill="none" stroke="#bdbab1" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#a)"/>
+  <path d="M384 152V176" fill="none" stroke="#bdbab1" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M632 152V204" fill="none" stroke="#2f6fd6" stroke-width="2" marker-end="url(#b)"/>
+
+  <g>
+    <rect x="24" y="212" width="720" height="64" rx="10" fill="none" stroke="#1f1f23" stroke-width="1.5"/>
+    <text x="384" y="240" text-anchor="middle" font-size="15" font-weight="600" fill="#1f1f23">Research question: how do ambient soundscapes define the</text>
+    <text x="384" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#1f1f23">unofficial borders between Chinatown, Little Italy and the LES?</text>
+  </g>
+</svg>

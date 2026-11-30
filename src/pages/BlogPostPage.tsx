@@ -150,7 +150,21 @@ export function BlogPostPage() {
                           )
                         },
                       }
-                    : undefined
+                    : post.slug === 'creative-inquiry-evergreen'
+                      ? {
+                          img: ({ src, alt }) => {
+                            const url = typeof src === 'string' ? src : ''
+                            const wide = /language-pipeline|three-threads|enclave-cycle/.test(url)
+                            return (
+                              <img
+                                src={url}
+                                alt={alt ?? ''}
+                                className={wide ? 'blog__img--wide' : undefined}
+                              />
+                            )
+                          },
+                        }
+                      : undefined
             }
           >
             {body}
