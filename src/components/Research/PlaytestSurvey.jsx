@@ -5,6 +5,9 @@
 // trace that player through all their answers.
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as d3 from "d3";
+// Side-effect import: adds .transition() to selections. Without it, the production
+// build tree-shakes d3-transition away (d3 is marked side-effect free) and the chart crashes.
+import "d3-transition";
 import "./PlaytestSurvey.css";
 
 // The sheet must stay "Anyone with the link can view".
