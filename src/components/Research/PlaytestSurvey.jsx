@@ -114,16 +114,16 @@ function findings(rows, qKeys) {
   if (has("Q9")) {
     const n = rows.filter((r) => r.Q9 != null).length, dis = rows.filter((r) => r.Q9 < 0).length;
     out.push({
-      key: "ritual", kick: "Rituals weren't the burden",
-      text: "Most players did not find the mandatory rituals exhausting.",
-      stat: `${dis} of ${n} disagreed (${Math.round((dis / n) * 100)}%)`,
+      key: "ritual", kick: "The ritual, or who does it?",
+      text: `${dis} of ${n} players disagreed that the rituals felt like exhausting obligations.`,
+      stat: "In interviews, some saw rituals as a way through sadness and a last act of care; others asked why a few people carry most of the work.",
       rows: ["Q9"], players: ids((r) => r.Q9 < 0),
     });
   }
   if (has("Q5", "Q9")) {
     const tired = rows.filter((r) => r.Q9 > 0), squeezed = tired.filter((r) => r.Q5 >= 2).length;
     if (tired.length) out.push({
-      key: "crowded", kick: "Unless life was crowded out",
+      key: "crowded", kick: "When life was crowded out",
       text: "Players who did find them exhausting also struggled to balance funeral and personal tasks.",
       stat: `${squeezed === tired.length ? "All" : squeezed + " of"} ${tired.length} rated balancing +2 or higher`,
       rows: ["Q5", "Q9"], players: ids((r) => r.Q9 > 0),
@@ -216,6 +216,7 @@ export default function PlaytestSurvey({ csvUrl = CSV_URL }) {
     // Rows: label, average tick, average number, and that question's dots.
     // Each row is its own group so rows can slide together when a finding is selected.
     const offset = qKeys.map(() => 0);
+    let visibleRows = null; // set of question keys shown while a card is selected; null = all
     const rowG = svg.append("g").selectAll("g").data(S.q).join("g").attr("class", "sv-rowg");
     rowG.append("line").attr("class", "sv-sep").attr("x1", 0).attr("x2", width)
       .attr("y1", (_, i) => top + i * rowH).attr("y2", (_, i) => top + i * rowH);
@@ -283,7 +284,7 @@ export default function PlaytestSurvey({ csvUrl = CSV_URL }) {
       tip.style.left = tx + "px"; tip.style.top = ty + "px";
     };
     const focus = (p) => {
-      const mine = nodes.filter((n) => n.p === p).sort((a, b) => a.i - b.i);
+      const mine = nodes.filter((n) => n.p === p && (!visibleRows || visibleRows.has(n.k))).sort((a, b) => a.i - b.i);
       dots.classed("is-dim", (n) => n.p !== p).classed("is-on", (n) => n.p === p);
       dots.filter((n) => n.p === p).raise();
       thread.attr("d", line(mine)).style("opacity", 1);
@@ -324,6 +325,7 @@ export default function PlaytestSurvey({ csvUrl = CSV_URL }) {
     chart.current.spotlight = (f, animate = true) => {
       const dur = animate && !reduceMotion() ? 650 : 0;
       const show = (k) => !f || f.rows.includes(k);
+      visibleRows = f ? new Set(f.rows) : null;
       let slot = 0;
       qKeys.forEach((k, i) => {
         if (show(k)) { offset[i] = (slot - i) * rowH; slot++; }

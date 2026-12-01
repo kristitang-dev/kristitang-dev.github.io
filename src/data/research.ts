@@ -228,7 +228,7 @@ export const researchItems: ResearchItem[] = [
         heading: 'Putting them together',
         blocks: [
           { type: 'text', text: 'The survey and interviews largely converged. Where they diverged, they pointed to design changes.' },
-          { type: 'text', text: 'Burden attaches to time, not to ritual. Most players disagreed that rituals were exhausting, and in the interviews they placed the burden on time and logistics. The two agree.' },
+          { type: 'text', text: 'The burden lies less in the ritual than in who carries it. Fourteen of 23 players disagreed that the rituals felt like exhausting obligations, yet the interviews kept returning to time, logistics and why a few family members take on most of the tasks in real life. Others valued the rituals themselves: as a way through sadness, a chance to give the deceased “one last thing” (Sessions 3, 6), and time to accept the death (Session 5).' },
           { type: 'text', text: 'Rituals become obligations under scarcity. The survey link between resource pressure and burden matches what players described: pressure on time and resources colours how rituals are judged.' },
           { type: 'text', text: 'One table, unequal load. In Session 1, the Mom rated resource pressure −3 and the Spouse +3, the biggest gap within one team. The Mom described her resources as abundant. Load is set partly by where each person starts.' },
           { type: 'text', text: 'Cooperation came easily at the table. Over 90% felt responsible and comfortable asking for help, while players noted that real families also negotiate money, values and schedules. A next iteration could attach a cost to sharing so that negotiation appears in play.' },
