@@ -7,8 +7,22 @@ import {
   type HistoryEra,
 } from './HistoryTimeline'
 import { PalomaFlip } from './PalomaFlip'
+import PlaytestSurvey from '../Research/PlaytestSurvey'
+import { SafeBoundary } from '../Research/SafeBoundary'
 import { ReadingRail } from '../ReadingRail/ReadingRail'
 import './DetailPage.css'
+
+/** Turn **words** inside section text into <strong>words</strong>. */
+function renderInlineBold(text: string): ReactNode {
+  if (!text.includes('**')) return text
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={i} className="detail-section__strong">{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    ),
+  )
+}
 
 export type DetailSectionBlock =
   | { type: 'text'; text: string }
@@ -44,6 +58,15 @@ export type DetailSectionBlock =
       layout?: 'text-image' | 'image-text'
     }
   | { type: 'palomaFlip' }
+  /** A simple data table. A cell can span rows: { text, rowSpan }. */
+  | {
+      type: 'table'
+      head: string[]
+      rows: (string | { text: string; rowSpan?: number })[][]
+      caption?: string
+    }
+  /** Live D3 chart of the Together to the Beyond playtest survey */
+  | { type: 'playtestSurvey' }
   /** One larger line that carries the section's main point */
   | { type: 'statement'; text: string }
   /** External link inside a section (opens in a new tab) */
@@ -156,6 +179,8 @@ interface DetailPageProps {
     icon?: string
   }
   children?: ReactNode
+  /** Rendered right after the gallery (e.g. live playtest charts) */
+  afterGallery?: ReactNode
 }
 
 type TimelineBlock =
@@ -500,7 +525,7 @@ function DetailSectionView({ section }: { section: DetailSection }) {
               key={`text-${index}-${block.text.slice(0, 24)}`}
               className="detail-section__text"
             >
-              {block.text}
+              {renderInlineBold(block.text)}
             </p>
           )
         }
@@ -562,6 +587,48 @@ function DetailSectionView({ section }: { section: DetailSection }) {
             <p key={`statement-${index}`} className="detail-section__statement">
               {block.text}
             </p>
+          )
+        }
+
+        if (block.type === 'table') {
+          return (
+            <figure key={`table-${index}`} className="detail-section__table-wrap">
+              <table className="detail-section__table">
+                <thead>
+                  <tr>
+                    {block.head.map((h) => (
+                      <th key={h} scope="col">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {block.rows.map((row, r) => (
+                    <tr key={r}>
+                      {row.map((cell, c) =>
+                        typeof cell === 'string' ? (
+                          <td key={c}>{cell}</td>
+                        ) : (
+                          <th key={c} scope="rowgroup" rowSpan={cell.rowSpan}>{cell.text}</th>
+                        ),
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {block.caption && (
+                <figcaption className="detail-section__caption">{block.caption}</figcaption>
+              )}
+            </figure>
+          )
+        }
+
+        if (block.type === 'playtestSurvey') {
+          return (
+            <SafeBoundary key={`playtest-survey-${index}`}>
+              <div className="detail-section__survey">
+                <PlaytestSurvey />
+              </div>
+            </SafeBoundary>
           )
         }
 
@@ -692,6 +759,7 @@ export function DetailPage({
   externalLink,
   tryPrompt,
   children,
+  afterGallery,
 }: DetailPageProps) {
   const articleRef = useRef<HTMLElement>(null)
   const blocks = resolveGalleryBlocks(
@@ -1005,6 +1073,7 @@ export function DetailPage({
             {pageTimeline}
             {children}
             {pageGallery}
+            {afterGallery}
             {pageEpilogue}
             {pageTags}
           </>
@@ -1041,6 +1110,7 @@ export function DetailPage({
             {pageTimeline}
             {children}
             {pageGallery}
+            {afterGallery}
             {pageEpilogue}
             {pageTags}
           </div>

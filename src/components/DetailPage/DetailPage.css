@@ -1123,3 +1123,51 @@
     height: 200px;
   }
 }
+
+/* Live playtest survey chart inside a section */
+.detail-section__survey {
+  margin: 0.5rem 0 2.5rem;
+}
+
+.detail-section__strong {
+  font-weight: 600;
+  color: var(--grey-900, #1a1a1f);
+}
+
+/* Data table inside a section */
+.detail-section__table-wrap {
+  margin: 1.25rem 0 1.75rem;
+  overflow-x: auto;
+}
+
+.detail-section__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--grey-700);
+}
+
+.detail-section__table th,
+.detail-section__table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--grey-300);
+}
+
+.detail-section__table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey-500);
+  border-bottom-color: var(--grey-700);
+}
+
+.detail-section__table tbody th {
+  font-weight: 600;
+  color: var(--grey-900);
+  min-width: 8rem;
+}
