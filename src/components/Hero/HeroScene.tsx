@@ -8,10 +8,10 @@ import type { KristiAvatar } from './KristiAvatar'
 
 /**
  * The splat avatar. hero-room.glb is ~1.2x real scale (seat 0.51 m above the floor, desk 0.93 m), so she
- * is scaled to match. She shows up like a snapshot: fades in at a random spot (typing in the chair or
- * browsing the bookcase), lingers, fades away for a while, and repeats. Now and then she trips on the
- * desk's corner instead, lies there a moment and fades. She first appears a few seconds
- * after the room has loaded, and fades away while the visitor is using the room's objects.
+ * is scaled to match. Typing at the desk is her default: she first appears there and spends most of her
+ * time there. Between long typing stretches she briefly browses the bookcase, or now and then trips on
+ * the desk's corner, lies there a moment and fades; after either she goes back to typing.
+ * She fades away while the visitor is using the room's objects.
  * A small Animator-style panel lets the visitor pin a state; Exit hands her back to the shuffle.
  * At the chair she rides on the chair pivot (seat centre, foot of the legs), facing the desk (-z).
  */
@@ -28,7 +28,7 @@ const FLOOR_Y = 0.698
  * x/z place the clip's origin, not where she appears.
  */
 const AVATAR_TRIP = { x: 2.92, z: -2.2, turn: -Math.PI / 8, startAt: 0.25 }
-const TRIP_CHANCE = 0.2
+const TRIP_CHANCE = 0.3   // share of breaks that are a trip rather than browsing
 /** Animator states a visitor can pin from the panel beside the scene. */
 const AVATAR_SNAPS = [
   { id: 'chair', label: 'Typing' },
@@ -38,8 +38,10 @@ const AVATAR_SNAPS = [
 type AvatarSnap = (typeof AVATAR_SNAPS)[number]['id']
 const ANIMATOR_ROWS = [12, 35, 58]   // centre y (px) of each state node in the panel
 const TRIP_LIE_STILL = 1.2   // seconds she stays down after the clip ends, before fading
-const AVATAR_SHOWN = [12, 22] as const   // seconds visible per snapshot, random within
-const AVATAR_AWAY = [5, 12] as const     // seconds gone between snapshots
+const AVATAR_TYPING = [40, 75] as const // seconds typing per stretch, random within (her default)
+const AVATAR_SHOWN = [10, 16] as const   // seconds for a browsing break
+const AVATAR_AWAY = [3, 6] as const      // seconds gone before she's back typing
+const AVATAR_BEFORE_BREAK = [10, 18] as const   // seconds gone after typing, before a break shows
 const AVATAR_COMEBACK = 2.5   // gone at least this long after the visitor stops interacting
 const AVATAR_FIRST_DELAY = 5  // seconds after the room loads before her first appearance
 const DESK_DROP = 0.06    // lower the desk (and what's on it) so her typing hands clear the top
@@ -310,9 +312,11 @@ export function HeroScene() {
     let exitRequested = false
     let hintPointing = false
     const randomIn = ([min, max]: readonly [number, number]) => min + Math.random() * (max - min)
+    // Typing first and after every break; from typing, a short break (browse, or sometimes a trip).
+    let lastSnap: AvatarSnap | null = null
     const randomSnap = (): AvatarSnap => {
-      const roll = Math.random()
-      return roll < TRIP_CHANCE ? 'trip' : roll < (1 + TRIP_CHANCE) / 2 ? 'chair' : 'bookcase'
+      if (lastSnap !== 'chair') return 'chair'
+      return Math.random() < TRIP_CHANCE ? 'trip' : 'bookcase'
     }
 
     // a snapshot: cut straight to a spot, mid-activity (or the whole trip, from the start)
@@ -320,7 +324,8 @@ export function HeroScene() {
       if (!avatar || !chairPivot) return
       avatarShown = true
       avatarSnap = snap
-      avatarUntil = pinnedSnap ? Infinity : time + randomIn(AVATAR_SHOWN)
+      lastSnap = snap
+      avatarUntil = pinnedSnap ? Infinity : time + randomIn(snap === 'chair' ? AVATAR_TYPING : AVATAR_SHOWN)
       if (snap === 'trip') {
         scene.add(avatar.root)
         avatar.root.position.set(AVATAR_TRIP.x, FLOOR_Y, AVATAR_TRIP.z)
@@ -454,7 +459,8 @@ export function HeroScene() {
 
     const hideAvatar = (time: number, seconds: number) => {
       avatarShown = false
-      avatarUntil = time + randomIn(AVATAR_AWAY)
+      // leaving the desk takes a while before she turns up somewhere else; coming back is quicker
+      avatarUntil = time + randomIn(lastSnap === 'chair' ? AVATAR_BEFORE_BREAK : AVATAR_AWAY)
       avatar?.fadeTo(0, seconds)
       rewindBooks(time + seconds)
     }
@@ -464,7 +470,10 @@ export function HeroScene() {
     const updateAvatar = (time: number, busy: boolean) => {
       if (!avatar) return
       if (busy) {
-        if (avatarShown) hideAvatar(time, 0.3)
+        if (avatarShown) {
+          lastSnap = null   // interrupted: come back typing, after the short gap
+          hideAvatar(time, 0.3)
+        }
         avatarUntil = Math.max(avatarUntil, time + AVATAR_COMEBACK)
       }
       if (exitRequested) {
@@ -1094,9 +1103,18 @@ export function HeroScene() {
           className="hero-animator__toggle"
           aria-expanded={animatorOpen}
           aria-controls="hero-animator-panel"
+          aria-label="Animator"
           onClick={() => setAnimatorOpen((open) => !open)}
         >
-          Animator
+          {/* a tiny state graph: one entry dot branching into the three states */}
+          <span className="hero-animator__toggle-label">animator</span>
+          <svg className="hero-animator__toggle-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="2.6" cy="8" r="1.5" />
+            <path d="M4.2 8 C6.5 8 6.5 3 8.8 3 M4.2 8 H8.8 M4.2 8 C6.5 8 6.5 13 8.8 13" />
+            <rect x="9.2" y="1.9" width="5.2" height="2.2" rx="0.6" />
+            <rect x="9.2" y="6.9" width="5.2" height="2.2" rx="0.6" />
+            <rect x="9.2" y="11.9" width="5.2" height="2.2" rx="0.6" />
+          </svg>
         </button>
       </div>
     </>

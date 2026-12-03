@@ -11,6 +11,13 @@
   animation: spatial-veil 0.45s ease;
 }
 
+/* Project gallery: a plain frosted page, so the tiles and titles read cleanly. */
+.spatial--laptop .spatial__scrim {
+  background: rgba(250, 250, 250, 0.88);
+  backdrop-filter: blur(28px) saturate(1.05);
+  -webkit-backdrop-filter: blur(28px) saturate(1.05);
+}
+
 .spatial__close {
   position: fixed;
   z-index: 8;
@@ -104,37 +111,9 @@
   pointer-events: auto;
 }
 
-.spatial-gallery > div:not(.spatial-pills),
-.disco-gallery,
-.disco-gallery > div {
+.spatial-gallery > div:not(.spatial-pills, .spatial-grid) {
   width: 100% !important;
   height: 100% !important;
-}
-
-.spatial-gallery > div.disco-gallery--behind {
-  height: auto !important;
-}
-
-.disco-gallery {
-  position: absolute;
-  inset: 0;
-}
-
-.disco-gallery__canvas {
-  cursor: grab;
-}
-
-.disco-gallery__canvas:active {
-  cursor: grabbing;
-}
-
-/* The dots fill the window below the nav, not just the gallery box, so resizing
-   never shows the canvas edge. No ancestor has a transform, so fixed means viewport. */
-.disco-gallery--behind {
-  position: fixed;
-  inset: var(--nav-height) 0 0;
-  z-index: 0;
-  pointer-events: none;
 }
 
 .disco-card {
@@ -167,84 +146,21 @@
   background: #fff;
 }
 
-.disco-gallery .disco-card {
-  border-radius: 3px;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.92),
-    0 0 18px rgba(198, 220, 255, 0.95),
-    0 0 46px rgba(132, 176, 235, 0.62),
-    0 18px 34px rgba(15, 27, 46, 0.14);
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease;
-}
-
-.disco-gallery .disco-card,
-.disco-gallery .disco-card--quiet,
-.disco-gallery .disco-card:hover:not(.is-active),
-.disco-gallery .disco-card:focus-visible:not(.is-active),
-.disco-gallery .disco-card--quiet:hover:not(.is-active),
-.disco-gallery .disco-card--quiet:focus-visible:not(.is-active),
-.disco-gallery .disco-card--quiet.is-active {
-  transform: none;
-}
-
-.disco-gallery .disco-card:hover:not(.is-active),
-.disco-gallery .disco-card:focus-visible:not(.is-active) {
-  box-shadow:
-    0 0 0 1px #fff,
-    0 0 26px rgba(226, 238, 255, 1),
-    0 0 72px rgba(150, 190, 245, 0.85),
-    0 26px 40px rgba(15, 27, 46, 0.18);
-}
-
 .disco-tile {
   position: relative;
   width: 168px;
-}
-
-.disco-gallery .disco-tile {
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
-}
-
-.disco-gallery .disco-tile:hover,
-.disco-gallery .disco-tile:focus-within {
-  transform: translateY(-12px) scale(1.07);
-}
-
-.disco-gallery .disco-tile:has(.is-active) {
-  transform: none;
-}
-
-.disco-gallery--behind .disco-tile,
-.disco-gallery--behind .disco-tile--quiet,
-.disco-gallery--behind .disco-tile:hover,
-.disco-gallery--behind .disco-tile:focus-within {
-  opacity: 0;
-  transform: scale(0.92);
-  pointer-events: none;
 }
 
 .disco-tile__meta {
   cursor: pointer;
 }
 
-.disco-gallery .disco-tile__meta {
-  position: absolute;
-  top: calc(100% + 0.45rem);
-  left: 0;
-  width: 100%;
-}
-
 .disco-tile__title {
   margin: 0.5rem 0 0;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   line-height: 1.15;
   color: var(--grey-900);
-}
-
-.disco-gallery .disco-tile__title {
-  margin: 0;
-  font-size: 0.92rem;
 }
 
 .disco-tile__tags {
@@ -258,7 +174,7 @@
 
 .disco-tile__tags li {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.64rem;
   font-style: italic;
   letter-spacing: 0.04em;
   line-height: 1.35;
@@ -350,9 +266,12 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
+  /* Run to the bottom of the window (the box stops short of it), so tiles scroll
+     out under the fade instead of being cut off above empty space. */
+  bottom: calc((min(820px, 100vh - 3rem) - 100vh) / 2);
   overflow: hidden;
   pointer-events: none;
-  padding: calc(var(--grid-start) - 0.25rem) 1.5rem 4.75rem;
+  padding: calc(var(--grid-start) - 0.25rem) 1.5rem 0;
   opacity: 0;
   transition: opacity 0.55s ease;
 }
@@ -436,8 +355,10 @@
   align-content: start;
   gap: 1.15rem 1.1rem;
   margin: 0;
-  padding: 0.25rem 0.15rem 0.35rem;
+  padding: 0.25rem 0.15rem 4rem;
   overflow: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
   scrollbar-width: none;
   list-style: none;
 }
@@ -954,7 +875,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .disco-gallery .disco-tile,
   .spatial-grid,
   .spatial-grid__list li,
   .spatial-abstract,
@@ -1014,6 +934,11 @@
     height: calc(100dvh - var(--nav-height) - 0.95rem);
   }
 
+  /* The phone box already runs almost to the bottom edge. */
+  .spatial-grid {
+    bottom: 0;
+  }
+
   .spatial-abstract {
     max-height: min(220px, 36vh);
   }
@@ -1023,7 +948,7 @@
     right: 0.7rem;
     left: 0.7rem;
     /* 3.9rem when the search bar is shown */
-    bottom: 0.9rem;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
     width: auto;
     max-height: none;
     margin: 0;
@@ -1126,8 +1051,8 @@
   }
 
   .spatial-laptop.is-tidy:has(.spatial-abstract) .spatial-grid__list {
-    /* 12.2rem when the search bar is shown */
-    padding-bottom: 9.2rem;
+    /* The card's measured height + its bottom gap + breathing room (add ~3rem if search returns). */
+    padding-bottom: calc(var(--abstract-h, 8.5rem) + 0.9rem + env(safe-area-inset-bottom, 0px) + 1.5rem);
   }
 
   .spatial-speed {

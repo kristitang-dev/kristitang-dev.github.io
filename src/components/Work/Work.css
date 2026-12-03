@@ -30,11 +30,14 @@
   display: flex;
   align-items: center;
   gap: 0.6em;
-  width: fit-content;
-  margin: 2.75rem 0 0 auto;
+  /* Full width: a hairline runs across the section and ends in the link, so it reads as
+     "the list continues" without turning into a big button. */
+  width: 100%;
+  margin: 3rem 0 0;
   padding: 0.25rem 0;
   border: none;
   background: none;
+  cursor: pointer;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-style: italic;
@@ -48,9 +51,24 @@
   transition: color 0.2s ease;
 }
 
+.work__more::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-right: 0.9em;
+  background: var(--grey-300);
+  transition: background-color 0.2s ease;
+}
+
+.work__more:hover::before,
+.work__more:focus-visible::before {
+  background: currentColor;
+}
+
 .work__more-label {
   text-decoration: underline;
-  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-underline-offset: 0.35em;
   transition: text-decoration-color 0.2s ease;
 }

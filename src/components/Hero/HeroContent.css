@@ -124,19 +124,42 @@
   opacity: 1;
 }
 
-/* quiet text link rather than a button: just a word that darkens on hover */
+/* Quiet on purpose: a small pale line icon (the animator's own graph), no box. It darkens on
+   hover, and only then does the word "animator" fade in beside it. */
 .hero-animator__toggle {
-  margin: 0;
-  padding: 2px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -6px;           /* bigger hit area without moving the icon */
+  padding: 6px;
   border: 0;
   background: transparent;
   color: var(--grey-300);
   font: inherit;
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   cursor: pointer;
   transition: color 0.2s ease;
+}
+
+.hero-animator__toggle-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+}
+
+.hero-animator__toggle-icon circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.hero-animator__toggle-label {
+  font-size: 9.5px;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transform: translateX(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .hero-animator.is-ready .hero-animator__toggle {
@@ -147,6 +170,18 @@
 .hero-animator__toggle:focus-visible,
 .hero-animator[data-open='true'] .hero-animator__toggle {
   color: var(--grey-700);
+}
+
+.hero-animator__toggle:hover .hero-animator__toggle-label,
+.hero-animator__toggle:focus-visible .hero-animator__toggle-label {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-animator__toggle:focus-visible {
+  outline: 1px solid var(--grey-500);
+  outline-offset: 0;
+  border-radius: 3px;
 }
 
 /* "↖ try clicking…"; just "click!" while the pointer is on an object; hidden while open */
@@ -180,9 +215,16 @@
 .hero-animator__panel {
   position: absolute;
   right: 0;
-  bottom: 20px;   /* just above the toggle, over the (hidden) hint */
+  bottom: 30px;   /* just above the toggle, over the (hidden) hint */
   width: 240px;
   height: 70px;
+  /* drawn at 240x70 but shown larger so the state buttons are easy to read and hit */
+  scale: 1.35;
+  transform-origin: bottom right;
+  /* a faint white ground, so the lines don't tangle with the room behind */
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.9);
   opacity: 0;
   visibility: hidden;
   transform: translateY(4px);

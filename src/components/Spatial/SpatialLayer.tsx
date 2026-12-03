@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { albums, cameraShots, notebooks } from '../../data/bookshelf'
 import { galleryCardMatches, galleryCards, gallerySorts, getGalleryCard } from '../Gallery/galleryItems'
 import { researchItems, researchKindLabels } from '../../data/research'
@@ -10,7 +10,7 @@ import {
   useSpatialStore,
   type ReturnPlace,
 } from '../../store/spatialStore'
-import { GalleryBackdrop, ProjectTile } from '../Gallery/DiscoGallery'
+import { ProjectTile } from '../Gallery/DiscoGallery'
 import './SpatialLayer.css'
 
 type FilmFrame = {
@@ -195,6 +195,21 @@ function AbstractPanel() {
     node.style.animation = ''
   }, [item?.id])
 
+  // Phones: the card floats over the grid's bottom, so the grid pads by the card's real height.
+  useEffect(() => {
+    const node = panel.current
+    const laptop = node?.closest<HTMLElement>('.spatial-laptop')
+    if (!node || !laptop) return
+    const sync = () => laptop.style.setProperty('--abstract-h', `${node.offsetHeight}px`)
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(node)
+    return () => {
+      observer.disconnect()
+      laptop.style.removeProperty('--abstract-h')
+    }
+  }, [item?.id])
+
   if (!item) return null
 
   return (
@@ -226,6 +241,14 @@ function LaptopLayer({ exiting = false }: { exiting?: boolean }) {
   })
 
   const cardIds = cards.map((card) => card.id).join('\n')
+
+  // Mouse users preview a project by hovering, so a click opens it.
+  const navigate = useNavigate()
+  const openProject = (to: string) => {
+    const { state, onClick } = overlayReturn(to)
+    onClick()
+    navigate(to, { state })
+  }
 
   useEffect(() => {
     const ids = cardIds ? cardIds.split('\n') : []
@@ -269,12 +292,11 @@ function LaptopLayer({ exiting = false }: { exiting?: boolean }) {
           />
         </form>
         */}
-        <GalleryBackdrop exiting={exiting} />
         <div className="spatial-grid is-shown">
           <ul className="spatial-grid__list">
             {cards.map((item) => (
               <li key={item.id}>
-                <ProjectTile item={item} />
+                <ProjectTile item={item} onOpen={openProject} />
               </li>
             ))}
           </ul>
@@ -720,7 +742,7 @@ export function SpatialLayer() {
   if (!visible) return null
 
   return createPortal(
-    <div className={`spatial${visible === 'camera' ? ' spatial--darkroom' : ''}${galleryExit ? ' spatial--leaving' : ''}`}>
+    <div className={`spatial spatial--${visible}${visible === 'camera' ? ' spatial--darkroom' : ''}${galleryExit ? ' spatial--leaving' : ''}`}>
       <button type="button" className="spatial__scrim" aria-label="Close" onClick={dismissGallery} />
       <div
         className={`spatial__stage spatial__stage--${visible}`}

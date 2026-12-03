@@ -1,7 +1,7 @@
 .shelf {
-  background-color: #fafaf8;
-  border-top: 1px solid var(--grey-300);
-  padding: clamp(4rem, 10vh, 8rem) var(--section-padding);
+  /* Continues the About section: same white page, no divider. */
+  background-color: white;
+  padding: clamp(1rem, 3vh, 2rem) var(--section-padding) clamp(4rem, 10vh, 8rem);
 }
 
 .shelf__inner {
@@ -133,7 +133,7 @@
   bottom: 0.6rem;
   left: 0.45rem;
   width: 8px;
-  background-image: radial-gradient(circle, #fafaf8 2.5px, transparent 3px);
+  background-image: radial-gradient(circle, white 2.5px, transparent 3px);
   background-size: 8px 14px;
   background-repeat: repeat-y;
 }

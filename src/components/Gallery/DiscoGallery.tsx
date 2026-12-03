@@ -1,17 +1,27 @@
 import { useState } from 'react'
-import { Canvas } from '@react-three/fiber'
 import type { GalleryCard } from './galleryItems'
 import { useSpatialStore } from '../../store/spatialStore'
-import { FlowField } from './FlowField'
 
-export function ProjectTile({ item }: { item: GalleryCard }) {
+/** Devices with a real hover (mouse, trackpad): hover previews, click opens. */
+const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
+
+export function ProjectTile({ item, onOpen }: { item: GalleryCard; onOpen?: (to: string) => void }) {
   const selected = useSpatialStore((state) => state.activeProjectId === item.id)
   const setActiveProject = useSpatialStore((state) => state.setActiveProject)
   const [playing, setPlaying] = useState(false)
   const showMotion = Boolean(item.motion && (playing || selected))
 
+  const preview = () => {
+    if (canHover()) setActiveProject(item.id)
+  }
+
   const choose = (event: { stopPropagation: () => void }) => {
     event.stopPropagation()
+    if (onOpen && canHover()) {
+      onOpen(item.to)
+      return
+    }
+    // Touch: the first tap shows the details card; the card's button opens the project.
     setActiveProject(selected ? null : item.id)
   }
 
@@ -23,7 +33,10 @@ export function ProjectTile({ item }: { item: GalleryCard }) {
         aria-pressed={selected}
         aria-label={item.title}
         data-project-id={item.id}
-        onPointerEnter={() => item.motion && setPlaying(true)}
+        onPointerEnter={() => {
+          preview()
+          if (item.motion) setPlaying(true)
+        }}
         onPointerLeave={() => setPlaying(false)}
         onFocus={() => item.motion && setPlaying(true)}
         onBlur={() => setPlaying(false)}
@@ -46,7 +59,7 @@ export function ProjectTile({ item }: { item: GalleryCard }) {
           </>
         )}
       </button>
-      <div className="disco-tile__meta" onClick={choose}>
+      <div className="disco-tile__meta" onClick={choose} onPointerEnter={preview}>
         <p className="disco-tile__title">{item.title}</p>
         {(item.previewTags ?? item.tags).length > 0 && (
           <ul className="disco-tile__tags">
@@ -56,22 +69,6 @@ export function ProjectTile({ item }: { item: GalleryCard }) {
           </ul>
         )}
       </div>
-    </div>
-  )
-}
-
-/** The quiet dots behind the project grid. */
-export function GalleryBackdrop({ exiting = false }: { exiting?: boolean }) {
-  return (
-    <div className="disco-gallery disco-gallery--behind" aria-hidden="true">
-      <Canvas
-        className="disco-gallery__canvas"
-        camera={{ position: [0, 0, 8.8], fov: 36 }}
-        dpr={[1, 1.6]}
-        gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
-      >
-        <FlowField exiting={exiting} calm />
-      </Canvas>
     </div>
   )
 }

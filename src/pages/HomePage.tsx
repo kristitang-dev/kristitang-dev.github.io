@@ -101,8 +101,8 @@ export function HomePage() {
       <Hero />
       <Work />
       <Research />
-      <Bookshelf />
       <About />
+      <Bookshelf />
     </>
   )
 }
