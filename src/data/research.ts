@@ -63,7 +63,7 @@ export const researchItems: ResearchItem[] = [
         blocks: [
           {
             type: 'statement',
-            text: 'How do the physical, emotional, and social demands of traditional funeral rituals shape the experience of acute grief?',
+            text: 'How do the physical and emotional demands and the social expectations of traditional funeral rituals shape grief in the days immediately after a death?',
           },
           { type: 'text', text: 'We broke it into three smaller questions.' },
           {
@@ -225,14 +225,41 @@ export const researchItems: ResearchItem[] = [
         ],
       },
       {
-        heading: 'Putting them together',
+        heading: 'Putting it together',
         blocks: [
-          { type: 'text', text: 'The survey and interviews largely converged. Where they diverged, they pointed to design changes.' },
-          { type: 'text', text: 'The burden lies less in the ritual than in who carries it. Fourteen of 23 players disagreed that the rituals felt like exhausting obligations, yet the interviews kept returning to time, logistics and why a few family members take on most of the tasks in real life. Others valued the rituals themselves: as a way through sadness, a chance to give the deceased “one last thing” (Sessions 3, 6), and time to accept the death (Session 5).' },
-          { type: 'text', text: 'Rituals become obligations under scarcity. The survey link between resource pressure and burden matches what players described: pressure on time and resources colours how rituals are judged.' },
-          { type: 'text', text: 'One table, unequal load. In Session 1, the Mom rated resource pressure −3 and the Spouse +3, the biggest gap within one team. The Mom described her resources as abundant. Load is set partly by where each person starts.' },
-          { type: 'text', text: 'Cooperation came easily at the table. Over 90% felt responsible and comfortable asking for help, while players noted that real families also negotiate money, values and schedules. A next iteration could attach a cost to sharing so that negotiation appears in play.' },
-          { type: 'text', text: 'Closeness showed up in play. Players in character matched their effort to how close their role was, as with the Colleague who still had to work. The survey did not measure this; the next version will.' },
+          { type: 'text', text: 'The survey and the interviews mostly told the same story. The same rituals were described as both comforting and draining, and what tipped the balance was less the ritual itself than the circumstances around it: how much time and money there was, whether the act felt chosen or put on for others, who did the work, and how close that person was to the one who died.' },
+          { type: 'text', text: 'The burden is in who carries it. Fourteen of 23 players disagreed that the rituals felt like exhausting obligations, yet in the interviews they kept coming back to time, logistics and why a few family members end up doing most of the work. Grief researchers describe mourning as moving back and forth between facing the loss and dealing with practical changes (Stroebe & Schut, 1999). Our players put the stress on the practical side, such as transport, money and deadlines, and the meaning on farewells, eulogies and offerings. A funeral packs both into three days, and strain appeared when the practical work left little time to mourn.' },
+          { type: 'text', text: 'Pressure changes how a ritual feels. Players who felt more squeezed for Energy and Money were more likely to see the rituals as exhausting (ρ = .53), and the interviews described the same thing. A meal offering or a night vigil can feel like care when there is room for it, and like one more chore when there is none.' },
+          { type: 'text', text: 'Rituals also give grief a shape. Players described costly acts as “one last thing” they could do for the person who died (Sessions 3, 6), and the fixed steps as time to accept that the death had happened (Session 5). This matches research on continuing bonds with the deceased (Klass, Silverman & Nickman, 1996) and on rituals restoring a sense of control after a loss (Norton & Gino, 2014). For others, the same steps reopened the loss with every task.' },
+          { type: 'text', text: 'Expectations decide who works and whose grief counts. In real funerals, players placed both the work and the mourning on the closest family, while more distant mourners carried less and were also recognised less, close to what Doka (1989) calls disenfranchised grief. Players did not simply follow these expectations. They adjusted them by place, by the kind of death and by how often a rite comes around, keeping what felt like care and questioning what was done mainly for appearances.' },
+          { type: 'text', text: 'These pressures feed into each other. The diagram traces seven ways one shaped another, with the evidence for each.' },
+          { type: 'ritualPathways' },
+          { type: 'text', text: 'Two patterns stand out. Time, money and family roles largely decide whether a ritual comforts or exhausts: the same eulogy can do either, depending on who gives it, how rushed they are and who it is for. And love can partly make up for the cost: players were willing to spend money and lose sleep when an act expressed care and was their own choice.' },
+          { type: 'text', text: 'When rituals helped and when they weighed people down. Five conditions made the difference.' },
+          {
+            type: 'table',
+            head: ['Condition', 'Tended to help when…', 'Tended to weigh down when…'],
+            rows: [
+              ['Time and money', 'There was room to do them with care', 'They had to be done short of resources and against deadlines'],
+              ['Type of work', 'The act was personal or spiritual: a eulogy, an offering, a farewell', 'The work was logistics: transport, staff, arrangements'],
+              ['Choice', 'The act was personal, story-based or voluntary', 'The act was scripted or done to avoid judgement'],
+              ['Who does the work', 'Work was shared and fell on those who valued the ritual', 'Work fell on people who neither decided on it nor believed in it'],
+              ['Knowing the customs', 'People knew what was required', 'People had to work out what to do'],
+            ],
+            caption: 'These conditions come from a small group of players. They are starting points for research with bereaved families, not settled findings.',
+          },
+          { type: 'text', text: 'What the game made visible. Once players understood the rules, some stepped out of their roles to play efficiently. In Session 6, the team gave the night vigil to the Colleague two nights in a row because that role had the least to lose. The player said, “I stayed up two nights in a row, and I’m just a colleague.” In real funerals, players said, the vigil and the rest of the work fall on the closest family, not on whoever can best afford it (Sessions 4, 5, 7). What keeps the load on the closest family is expectation, not efficiency, and the game made that gap easy to see.' },
+          { type: 'text', text: 'Where the game falls short. Sharing cost nothing in the game, so players cooperated easily (over 90% felt responsible and comfortable asking for help), while real families negotiate over money, values and schedules. What we know about closeness comes from the interviews alone, since the survey had no question on it. And the atmosphere of a real funeral, with constant crying and crowds of relatives and strangers, cannot be recreated at a table (Sessions 5, 6).' },
+        ],
+      },
+      {
+        heading: 'Conclusion',
+        blocks: [
+          { type: 'text', text: 'The three demands work together. Running short of time and money wore down the meaning of rituals, family roles decided whose physical load was heaviest, and social expectations could turn mourning into a performance.' },
+          { type: 'text', text: '**Physical: the burden sits in logistics and time, not in ritual.** Players separated practical tasks, such as arranging the body, transport and hiring staff, from spiritual acts like incense, paper money and eulogies. The load came mostly from the first. As time and money ran short, meaningful acts started to feel like exhausting obligations.' },
+          { type: 'text', text: '**Emotional: rituals cut both ways.** They gave love a concrete form and gave people time to accept the death. But the same step-by-step confirmation could deepen the pain, and scripted moments could interrupt real grief.' },
+          { type: 'text', text: '**Social: expectations decide who carries the grief and the work.** Rituals spread grief across a community, but tasks were handed out by role, closeness and expectation, not always to the people who valued the ritual most. Fear of judgement could turn ritual into performance, and where expectations are deeply absorbed, duty and care become hard to tell apart. The game showed this by contrast: when the rules allowed it, players gave the vigil to whoever could best afford it, but in real funerals it fell to the closest family.' },
+          { type: 'note', text: 'Our participants were not recruited because they were grieving, so these findings describe how people see and remember ritual demands. They suggest, rather than show, how those demands may shape acute grief.' },
         ],
       },
       /* Hidden for now; bring back once survey results are in.

@@ -8,6 +8,7 @@ import {
 } from './HistoryTimeline'
 import { PalomaFlip } from './PalomaFlip'
 import PlaytestSurvey from '../Research/PlaytestSurvey'
+import RitualPathways from '../Research/RitualPathways'
 import { SafeBoundary } from '../Research/SafeBoundary'
 import { ReadingRail } from '../ReadingRail/ReadingRail'
 import './DetailPage.css'
@@ -26,6 +27,8 @@ function renderInlineBold(text: string): ReactNode {
 
 export type DetailSectionBlock =
   | { type: 'text'; text: string }
+  /** Small, muted aside (e.g. a limitation) set off by a thin rule */
+  | { type: 'note'; text: string }
   | {
       type: 'image'
       src: string
@@ -67,6 +70,8 @@ export type DetailSectionBlock =
     }
   /** Live D3 chart of the Together to the Beyond playtest survey */
   | { type: 'playtestSurvey' }
+  /** D3 diagram of how ritual demands and expectations act on each other */
+  | { type: 'ritualPathways' }
   /** One larger line that carries the section's main point */
   | { type: 'statement'; text: string }
   /** External link inside a section (opens in a new tab) */
@@ -519,6 +524,14 @@ function DetailSectionView({ section }: { section: DetailSection }) {
     >
       <h2 className="detail-section__heading">{section.heading}</h2>
       {blocks.map((block, index) => {
+        if (block.type === 'note') {
+          return (
+            <p key={`note-${index}`} className="detail-section__note">
+              {renderInlineBold(block.text)}
+            </p>
+          )
+        }
+
         if (block.type === 'text') {
           return (
             <p
@@ -627,6 +640,16 @@ function DetailSectionView({ section }: { section: DetailSection }) {
             <SafeBoundary key={`playtest-survey-${index}`}>
               <div className="detail-section__survey">
                 <PlaytestSurvey />
+              </div>
+            </SafeBoundary>
+          )
+        }
+
+        if (block.type === 'ritualPathways') {
+          return (
+            <SafeBoundary key={`ritual-pathways-${index}`}>
+              <div className="detail-section__survey">
+                <RitualPathways />
               </div>
             </SafeBoundary>
           )

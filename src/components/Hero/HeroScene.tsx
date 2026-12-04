@@ -362,6 +362,10 @@ export function HeroScene() {
       if (!pinnedSnap) return
       pinnedSnap = null
       exitRequested = true
+      // Exit also folds the panel away; focus goes back to the toggle so it isn't lost in the hidden panel.
+      // (Handled here, not via React onClick: React ignores clicks on a button it rendered as disabled.)
+      setAnimatorOpen(false)
+      animatorEl?.querySelector<HTMLButtonElement>('.hero-animator__toggle')?.focus()
     }
     for (const button of stateButtons) button.addEventListener('click', onStateClick)
     exitButton?.addEventListener('click', onExitClick)

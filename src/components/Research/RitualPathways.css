@@ -1,0 +1,58 @@
+/* RitualPathways — scoped styles, same palette as PlaytestSurvey. */
+.rp {
+  --rp-ink: #191919; --rp-ink2: #6b6b72; --rp-rule: #ecebe7; --rp-axis: #c9c6bf; --rp-bg: #ffffff;
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px 32px; align-items: start;
+  color: var(--rp-ink); line-height: 1.5;
+}
+.rp *, .rp *::before { box-sizing: border-box; min-width: 0; }
+.rp-fig { margin: 0; position: sticky; top: 90px; }
+.rp-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.rp-bg { fill: #f6f5f1; stroke: var(--rp-rule); stroke-width: 1; }
+.rp-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: pointer; }
+.rp-line { fill: none; stroke: var(--rp-axis); stroke-width: 1.6; transition: stroke .2s, opacity .2s; pointer-events: none; }
+.rp-flow { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 2 9; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.rp-edge.is-on .rp-line { stroke: transparent; }
+.rp-edge.is-on .rp-flow { opacity: 1; animation: rp-flow 0.9s linear infinite; }
+.rp-edge.is-dim { opacity: .18; }
+@keyframes rp-flow { to { stroke-dashoffset: -11; } }
+
+.rp-badge circle { fill: var(--rp-bg); stroke: var(--rp-axis); }
+.rp-badge text { font-size: 11px; font-weight: 600; text-anchor: middle; fill: var(--rp-ink2); font-variant-numeric: tabular-nums; pointer-events: none; }
+.rp-badge { pointer-events: none; transition: opacity .2s; }
+.rp-badge.is-dim { opacity: .18; }
+.rp-badge.is-on circle { stroke: var(--rp-ink); }
+.rp-badge.is-on text { fill: var(--rp-ink); }
+
+.rp-node { cursor: pointer; outline: none; transition: opacity .2s; }
+.rp-node circle { fill: var(--rp-bg); stroke-width: 1.5; transition: stroke-width .2s, fill .2s; }
+.rp-node text { font-size: 13px; font-weight: 500; text-anchor: middle; fill: var(--rp-ink); pointer-events: none; }
+.rp-node:hover circle, .rp-node:focus-visible circle { stroke-width: 2.5; }
+.rp-node.is-pinned circle { stroke-width: 3; }
+.rp-node.is-dim { opacity: .35; }
+
+.rp-hint { font-size: 13px; color: var(--rp-ink2); margin-top: 6px; text-align: center; min-height: 20px; }
+.rp-hint b { color: var(--rp-ink); font-weight: 600; }
+.rp-hint button { all: unset; cursor: pointer; color: var(--rp-ink); text-decoration: underline; text-underline-offset: 3px; }
+.rp-hint button:focus-visible { outline: 2px solid #2d5596; outline-offset: 2px; }
+
+.rp-list { list-style: none; margin: 0; padding: 6px; display: flex; flex-direction: column; border: 1px solid var(--rp-rule); border-radius: 12px; }
+.rp-list li { display: flex; gap: 12px; padding: 12px 12px; border-top: 1px solid var(--rp-rule); border-radius: 6px; cursor: default; transition: background .2s, opacity .2s; }
+.rp-list li:first-child { border-top: 0; }
+.rp-list li.is-on { background: #f4f3ef; }
+.rp-list li.is-dim { opacity: .45; }
+.rp-num { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--rp-axis); font-size: 11px; font-weight: 600; display: grid; place-items: center; color: var(--rp-ink2); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.rp-list li.is-on .rp-num { border-color: var(--rp-ink); color: var(--rp-ink); }
+.rp-dir { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--rp-ink2); }
+.rp-dir em { font-style: normal; font-weight: 600; }
+.rp-mech { font-size: 15px; font-weight: 500; margin-top: 2px; text-wrap: pretty; }
+.rp-ev { font-size: 13px; color: var(--rp-ink2); margin-top: 2px; }
+
+@media (max-width: 760px) {
+  .rp { grid-template-columns: minmax(0, 1fr); }
+  .rp-fig { position: static; max-width: 440px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-edge.is-on .rp-flow { animation: none; stroke-dasharray: none; }
+  .rp-line, .rp-flow, .rp-node, .rp-list li { transition: none; }
+}
