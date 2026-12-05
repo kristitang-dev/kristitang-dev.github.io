@@ -29,14 +29,6 @@ export function About() {
                 {paragraph}
               </p>
             ))}
-
-            <div className="about__tags">
-              {site.about.skills.map((skill) => (
-                <span key={skill} className="about__tag">
-                  {skill}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
       </div>
