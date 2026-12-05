@@ -9,7 +9,7 @@ export function Bookshelf() {
   return (
     <section id="bookshelf" className="shelf" aria-labelledby="bookshelf-title">
       <div className="shelf__inner">
-        <h3 id="bookshelf-title" className="shelf__label">
+        <h3 id="bookshelf-title" className="visually-hidden">
           Playground
         </h3>
         <Playground />
