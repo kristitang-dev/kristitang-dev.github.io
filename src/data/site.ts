@@ -26,6 +26,7 @@ export const site = {
       'My journey started with wood. Studying Wood Products Processing at UBC, I learned how a single joint can shape a whole structure.',
       'Wood also taught me that every material carries its own texture and warmth. Over time, I realized I wanted to build things that could respond, shift, and invite people in.',
       'Now at NYU IDM, I am exploring broadly. I blend physical craft, videography, motion, and real-time engines to tell stories that live across screens and physical objects.',
+      'In my free time, I watch films, wander around with my camera, and poke at small experiments in code, prototypes and games. This is where I escape to: the desk below.',
     ],
     skills: [
       'Interaction Design',

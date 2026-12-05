@@ -295,3 +295,186 @@
     transition: none;
   }
 }
+
+/* ---------- Playground (Creative Coding as a desk of draggable things) ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.playground {
+  position: relative;
+  height: clamp(300px, 48vh, 460px);
+  /* a faint desk surface, just enough to hold the things together */
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 55%, #f3f4f8 0%, rgba(243, 244, 248, 0) 75%);
+}
+
+.playground__canvas {
+  position: absolute !important;
+  inset: 0;
+  /* vertical swipes still scroll the page on phones; drags start only on a thing */
+  touch-action: pan-y;
+}
+
+.playground__hint {
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--grey-300);
+  pointer-events: none;
+}
+
+/* Where the old PC leads: a small card that fades in; nothing opens until "Enter". */
+.playground__peek {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 220px;
+  padding: 0.7rem 0.7rem 0.8rem;
+  border: 1px solid var(--grey-100);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 24px rgba(15, 27, 46, 0.08);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.playground__peek.is-shown {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.playground__peek-image {
+  display: block;
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--grey-100);
+}
+
+.playground__peek-title {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: var(--grey-900);
+}
+
+.playground__peek-text {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--grey-500);
+}
+
+.playground__peek-actions {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.65rem;
+}
+
+.playground__peek-enter {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red-500);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.3em;
+}
+
+.playground__peek-enter:hover,
+.playground__peek-enter:focus-visible {
+  color: var(--red-700);
+  text-decoration-color: currentColor;
+}
+
+.playground__peek-close {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-style: italic;
+  color: var(--grey-300);
+  cursor: pointer;
+}
+
+.playground__peek-close:hover,
+.playground__peek-close:focus-visible {
+  color: var(--grey-700);
+}
+
+/* Keyboard users get plain links, visible only while focused. */
+.playground__skip {
+  position: absolute;
+  left: 0.25rem;
+  bottom: 0.25rem;
+  display: flex;
+  gap: 1rem;
+  opacity: 0;
+}
+
+.playground__skip:focus-within {
+  opacity: 1;
+}
+
+.playground__skip a,
+.playground__skip button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-style: italic;
+  color: var(--grey-700);
+}
+
+
+@media (max-width: 600px) {
+  .playground {
+    height: 250px;
+    margin: 0 calc(-1 * var(--section-padding));
+  }
+
+  .playground__hint {
+    right: var(--section-padding);
+  }
+
+  .playground__peek {
+    top: auto;
+    bottom: 0.5rem;
+    right: var(--section-padding);
+    width: min(220px, calc(100% - 2 * var(--section-padding)));
+  }
+
+  .playground__peek-image {
+    height: 80px;
+  }
+}
