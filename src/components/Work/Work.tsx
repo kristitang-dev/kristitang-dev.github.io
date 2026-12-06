@@ -1,18 +1,64 @@
-import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { workItems } from '../../data/work'
+import { featuredWork, type FeaturedSlot, type WorkItem } from '../../data/work'
 import { returnLinkProps, useSpatialStore } from '../../store/spatialStore'
 import './Work.css'
 
-export function Work() {
-  const visible = useMemo(
-    () =>
-      workItems
-        .filter((item) => item.featured)
-        .sort((a, b) => b.sortDate.localeCompare(a.sortDate)),
-    [],
-  )
+function WorkCard({ item, slot }: { item: WorkItem; slot: FeaturedSlot }) {
+  return (
+    <li className={`work-card work-card--${slot}`}>
+      <article>
+        <Link
+          {...returnLinkProps(`/work/${item.id}`, { kind: 'section', section: 'work' })}
+          className="work-card__media-link"
+        >
+          <div className="work-card__media">
+            <img
+              src={item.cardImage ?? item.image}
+              alt=""
+              className="work-card__image"
+              loading="lazy"
+            />
+            {item.tools.length > 0 && (
+              <span className="work-card__tools">
+                {item.tools.map((tool) => (
+                  <span key={tool} className="work-card__tool">
+                    {tool}
+                  </span>
+                ))}
+              </span>
+            )}
+          </div>
+        </Link>
 
+        <div className="work-card__body">
+          <div className="work-card__meta">
+            <span>{item.period}</span>
+            <span aria-hidden="true">·</span>
+            <span>{item.type}</span>
+          </div>
+
+          <h3 className="work-card__title">
+            <Link {...returnLinkProps(`/work/${item.id}`, { kind: 'section', section: 'work' })}>
+              {item.title}
+            </Link>
+          </h3>
+          <p className="work-card__subtitle">{item.subtitle}</p>
+          <p className="work-card__desc">{item.description}</p>
+
+          <div className="work-card__tags">
+            {item.tags.map((tag) => (
+              <span key={tag} className="work-card__tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </article>
+    </li>
+  )
+}
+
+export function Work() {
   return (
     <section id="work" className="work">
       <div className="work__inner">
@@ -26,60 +72,8 @@ export function Work() {
         </div>
 
         <ul className="work__grid">
-          {visible.map((item) => (
-            <li key={item.id} className="work-card">
-              <article>
-                <Link
-                  {...returnLinkProps(`/work/${item.id}`, { kind: 'section', section: 'work' })}
-                  className="work-card__media-link"
-                >
-                  <div className="work-card__media">
-                    <img
-                      src={item.cardImage ?? item.image}
-                      alt=""
-                      className="work-card__image"
-                      loading="lazy"
-                    />
-                    {item.tools.length > 0 && (
-                      <span className="work-card__tools">
-                        {item.tools.map((tool) => (
-                          <span key={tool} className="work-card__tool">
-                            {tool}
-                          </span>
-                        ))}
-                      </span>
-                    )}
-                  </div>
-                </Link>
-
-                <div className="work-card__body">
-                  <div className="work-card__meta">
-                    <span>{item.period}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{item.type}</span>
-                  </div>
-
-                  <h3 className="work-card__title">
-                    <Link
-                      {...returnLinkProps(`/work/${item.id}`, { kind: 'section', section: 'work' })}
-                    >
-                      {item.title}
-                    </Link>
-                  </h3>
-                  <p className="work-card__subtitle">{item.subtitle}</p>
-                  <p className="work-card__desc">{item.description}</p>
-
-                  <div className="work-card__tags">
-                    {item.tags.map((tag) => (
-                      <span key={tag} className="work-card__tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                </div>
-              </article>
-            </li>
+          {featuredWork.map(({ item, slot }) => (
+            <WorkCard key={item.id} item={item} slot={slot} />
           ))}
         </ul>
         <button

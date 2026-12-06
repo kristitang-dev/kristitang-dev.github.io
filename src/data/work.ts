@@ -1,6 +1,6 @@
 import type { HistoryEra } from '../components/DetailPage/HistoryTimeline'
 
-export type WorkCategory = 'critical' | 'vr-mr' | 'assistive' | 'all'
+export type WorkCategory = 'critical' | 'vr-mr' | 'assistive' | 'social' | 'all'
 
 export type WorkCategoryId = Exclude<WorkCategory, 'all'>
 
@@ -8,6 +8,7 @@ export const workCategoryLabels: Record<WorkCategoryId, string> = {
   critical: 'Critical & Experimental',
   'vr-mr': 'VR / MR',
   assistive: 'Assistive Tech',
+  social: 'Social Computing',
 }
 
 export type WorkSectionBlock =
@@ -82,7 +83,6 @@ export interface WorkItem {
   detailImage?: string
   link?: string
   linkLabel?: string
-  featured?: boolean
   /** Opening paragraphs on the detail page */
   body: string[]
   /** Paired text + image blocks */
@@ -104,6 +104,21 @@ export interface WorkItem {
   }
 }
 
+/**
+ * Where a featured card sits in the homepage layout: three small cards share
+ * the first row, then the two big projects share the second with larger
+ * pictures.
+ *
+ *   [tall]  [a ····]  [b ····]
+ *   [c ···········]   [d ···········]
+ */
+export type FeaturedSlot = 'tall' | 'a' | 'b' | 'c' | 'd'
+
+/** Featured Work in reading order. Each position has a slot, in this order. */
+const featuredWorkIds = ['paloma', 'graintwin', 'somo', 'lens-of-bias', 'nutrisynth']
+
+const featuredSlots: FeaturedSlot[] = ['tall', 'a', 'b', 'c', 'd']
+
 export function getCategoryLabels(item: WorkItem): string[] {
   return item.categories.map((id) => workCategoryLabels[id])
 }
@@ -113,7 +128,7 @@ export const workItems: WorkItem[] = [
     id: 'paloma',
     title: 'Paloma:l',
     subtitle: 'Make Your Commute Journey Matter',
-    categories: [],
+    categories: ['social'],
     period: 'Nov 2026',
     sortDate: '2026-11',
     type: 'Hackathon · Role: Design Concept, Videography',
@@ -130,7 +145,6 @@ export const workItems: WorkItem[] = [
     heroMotion: '/images/herogallery/paloma.gif',
     link: 'https://www.youtube.com/watch?v=sSR_Nd6q-Vc',
     linkLabel: 'Watch the film',
-    featured: true,
     body: [],
     sections: [
       {
@@ -236,7 +250,6 @@ export const workItems: WorkItem[] = [
     tools: ['Figma', 'Unity', 'Apple Vision Pro'],
     image: '/images/graintwin.jpg',
     // cardImage: GIF coming later
-    featured: true,
     body: [
       'During a co-op at a furniture company, I watched SMEs struggle with manual workflows, safety risks, and inefficient material use — often ending in costly waste. Traditional woodworking shops urgently need digital transformation.',
       'I teamed up with Yulu (Industrial Design) and Tianye (Digital Media). Our cross-disciplinary team explored how Mixed Reality and Smart PPE could empower SMEs: safer production through real-time awareness, collaborative decisions among customers, designers, and makers, and more efficient workflows through Digital Twin and AI. GrainTwin is both a design experiment and a vision for how craft-based industries may evolve in the era of Industry 4.0.',
@@ -389,7 +402,6 @@ export const workItems: WorkItem[] = [
     detailImage: '/images/ThroughLens.gif',
     link: 'https://vimeo.com/1106333943?share=copy',
     linkLabel: 'Watch Playthrough Video',
-    featured: true,
     body: [
       'This is a VR experience where players step into three roles across time — a 1950s Kodak lab worker, a 1970s studio photographer, and the grown-up daughter from Act 2, now a face-recognition software developer. As they uncover how photography was calibrated for white skin, players witness how those biases echo into today’s AI systems, shaping who is seen, and who is not.',
     ],
@@ -734,7 +746,7 @@ export const workItems: WorkItem[] = [
     id: 'somo',
     title: 'SoMo',
     subtitle: 'Assistive Device & Companion App',
-    categories: ['assistive'],
+    categories: ['assistive', 'social'],
     period: 'Mar 2025 – May 2025',
     sortDate: '2025-05',
     type: 'Independent Project',
@@ -743,7 +755,6 @@ export const workItems: WorkItem[] = [
     tags: ['Affective Computing', 'Emotional Intelligence', 'Wearable'],
     tools: ['Figma', 'Arduino', 'Fusion 360', 'Python', 'Flask'],
     image: '/images/somo.jpg',
-    // featured: true,
     darkBandFrom: 'Solution',
     body: [
       'Social + Emotion = SoMo — subtle, smart, and supportive.',
@@ -975,7 +986,6 @@ export const workItems: WorkItem[] = [
     detailImage: '/images/NutriSynthIntro.gif',
     link: 'https://youtu.be/ZiPtCssE_RU',
     linkLabel: 'Watch trailer',
-    featured: true,
     body: [
       'What if…',
       'In that future, we don’t cook. We don’t wait. We don’t need coffee to stay awake or tea to relax. Every nutrient, every flavor, every feeling is delivered instantly through a single, all-in-one product. No effort. No waste. No time lost.',
@@ -1154,3 +1164,10 @@ export const workFilters: { id: WorkCategory; label: string }[] = [
 export function getWorkById(id: string) {
   return workItems.find((item) => item.id === id)
 }
+
+export const featuredWork: { item: WorkItem; slot: FeaturedSlot }[] = featuredWorkIds.flatMap(
+  (id, index) => {
+    const item = getWorkById(id)
+    return item ? [{ item, slot: featuredSlots[index] ?? 'b' }] : []
+  },
+)

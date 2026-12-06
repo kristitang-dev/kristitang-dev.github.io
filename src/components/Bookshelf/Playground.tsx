@@ -21,8 +21,8 @@ import {
  * Coursework as a sandbox: a desk with a few low-poly things lying around (hand-built in
  * playgroundModels; the duck is a CC0 model). Everything can be
  * dragged. Three of them are ways in: the old PC (Creative Coding), the notebook (Ideation &
- * Prototyping) and the SD card (the photo gallery). Hovering or clicking one shows a small card saying where it leads, and the visitor
- * decides whether to enter.
+ * Prototyping) and the SD card (the photo gallery). Clicking one goes straight in (a drag only
+ * moves it). Hovering one shows a small card saying where it leads, with its own Enter button.
  */
 
 type DoorId = 'creative-coding' | 'ideation-prototyping' | 'photographs'
@@ -131,8 +131,13 @@ function GltfThing(props: ThingProps & { file: string }) {
 
 function BuiltThing(props: ThingProps & { build: () => THREE.Object3D }) {
   const { build } = props
-  const model = useMemo(() => fit(build(), props.thing.size), [build, props.thing.size])
-  return <Draggable {...props} model={model} />
+  const built = useMemo(() => {
+    const object = build()
+    return { object, model: fit(object, props.thing.size) }
+  }, [build, props.thing.size])
+  // Some things animate (the PC's screen): a builder can hang an `update(time)` on userData.
+  useFrame(({ clock }) => built.object.userData.update?.(clock.elapsedTime))
+  return <Draggable {...props} model={built.model} />
 }
 
 type ThingProps = {
@@ -240,13 +245,12 @@ export function Playground() {
   const host = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
   const [hovered, setHovered] = useState<string | null>(null)
-  // The preview card: shown while a door (or the card) is hovered, or pinned by a click.
-  const [pinned, setPinned] = useState<DoorId | null>(null)
+  // The preview card: shown while a door (or the card) is hovered.
   const [overCard, setOverCard] = useState(false)
   const [lingering, setLingering] = useState<DoorId | null>(null)
   const hoveredDoor = THINGS.find((t) => t.id === hovered)?.door ?? null
   const [shownDoor, setShownDoor] = useState<DoorId>('creative-coding')
-  const active = pinned ?? hoveredDoor ?? (overCard || lingering ? shownDoor : null)
+  const active = hoveredDoor ?? (overCard || lingering ? shownDoor : null)
   const peek = active !== null
 
   // Keep the last card's content while it fades out.
@@ -275,17 +279,25 @@ export function Playground() {
     return () => window.clearTimeout(timer)
   }, [hoveredDoor])
 
-  useEffect(() => {
-    if (!pinned) return
-    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setPinned(null)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [pinned])
-
   const close = () => {
-    setPinned(null)
     setOverCard(false)
     setLingering(null)
+  }
+
+  /** Go through a door: an outside site in a new tab, a page of this site, or an overlay. */
+  const enter = (id: DoorId) => {
+    const target = DOORS[id]
+    if (!target) return
+    close()
+    if (target.href) {
+      window.open(target.href, '_blank', 'noopener,noreferrer')
+    } else if (target.to) {
+      const link = returnLinkProps(target.to, { kind: 'section', section: 'bookshelf' })
+      link.onClick()
+      navigate(link.to, { state: link.state })
+    } else {
+      target.action?.()
+    }
   }
 
   const door = DOORS[shownDoor]
@@ -301,7 +313,6 @@ export function Playground() {
           dpr={[1, 1.6]}
           camera={{ position: [9, 9, 9], near: 0.1, far: 100 }}
           gl={{ alpha: true, antialias: true }}
-          onPointerMissed={() => setPinned(null)}
         >
           <Rig />
           <ambientLight intensity={1.6} />
@@ -315,7 +326,7 @@ export function Playground() {
             {THINGS.map((thing) => {
               const props: ThingProps = {
                 thing,
-                onDoor: (door) => setPinned((open) => (open === door ? null : door)),
+                onDoor: enter,
                 hovered: hovered === thing.id,
                 setHovered,
               }

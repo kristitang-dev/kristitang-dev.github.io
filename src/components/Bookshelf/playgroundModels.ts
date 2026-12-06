@@ -20,7 +20,194 @@ const BEIGE_DARK = '#b9ad8e'
 const INK = '#2b2b30'
 const OFF_WHITE = '#ecebe6'
 
-/** 90s desktop: flat case, monitor on top with a blue screen, keyboard tray slot. */
+/** Round parts (cylinders) with their axis along z, so they face the front. */
+function disc(r: number, depth: number, material: THREE.Material, x: number, y: number, z: number) {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, depth, 28), material)
+  mesh.rotation.x = Math.PI / 2
+  mesh.position.set(x, y, z)
+  return mesh
+}
+
+const smooth = (color: string, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
+  mat(color, { flatShading: false, ...extra })
+
+/**
+ * A small desktop speaker: a cabinet on a plinth with a lighter front panel, a woofer (surround,
+ * cone, dust cap), a tweeter, a volume knob, a power light and a bass-port slot.
+ */
+function buildSpeaker() {
+  const g = new THREE.Group()
+  const cabinet = mat('#26262b')
+  const panel = mat('#34343c')
+  const trim = smooth('#4a4a54', { roughness: 0.6 })
+  const cone = smooth('#141417', { roughness: 0.9 })
+
+  g.add(box(0.38, 0.05, 0.46, mat('#18181b'))) // plinth
+  g.add(box(0.34, 0.74, 0.4, cabinet, 0, 0.05, 0)) // cabinet
+  g.add(box(0.37, 0.03, 0.43, panel, 0, 0.79, 0)) // top cap
+  g.add(box(0.3, 0.66, 0.02, panel, 0, 0.1, 0.205)) // front panel
+
+  // tweeter: dome in a ring, near the top
+  g.add(disc(0.056, 0.02, trim, 0, 0.64, 0.222))
+  g.add(disc(0.038, 0.026, cone, 0, 0.64, 0.226))
+  g.add(disc(0.014, 0.03, trim, 0, 0.64, 0.23))
+
+  // woofer: surround, cone, dust cap
+  g.add(disc(0.125, 0.022, trim, 0, 0.35, 0.222))
+  g.add(disc(0.1, 0.03, cone, 0, 0.35, 0.226))
+  g.add(disc(0.062, 0.034, mat('#1d1d21', { flatShading: false }), 0, 0.35, 0.23))
+  g.add(disc(0.026, 0.04, trim, 0, 0.35, 0.234))
+
+  // bass port, volume knob and power light along the bottom
+  g.add(box(0.16, 0.025, 0.02, mat('#0d0d0f'), 0, 0.13, 0.217))
+  g.add(disc(0.03, 0.03, trim, -0.09, 0.2, 0.226))
+  g.add(box(0.016, 0.03, 0.01, mat('#d8d8d2'), -0.09, 0.2, 0.243)) // knob tick
+  g.add(disc(0.012, 0.014, new THREE.MeshBasicMaterial({ color: '#7fe08a' }), 0.09, 0.2, 0.222))
+  return g
+}
+
+/** True when the visitor asked for less motion: the screen then holds one finished frame. */
+const calm = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+/**
+ * The monitor's screen: a tiny creative-coding window. Code types itself out line by line on the
+ * left while a sketch of bobbing dots plays on the right, then it starts over. Everything is
+ * drawn big and bold, because the screen is only a few dozen pixels wide on the page.
+ */
+function makeScreen() {
+  const W = 320
+  const H = 220
+  const canvas = document.createElement('canvas')
+  canvas.width = W
+  canvas.height = H
+  const ctx = canvas.getContext('2d')!
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+
+  const PINK = '#ff8fb1'
+  const GOLD = '#ffd86b'
+  const MINT = '#7fe0a8'
+  const SKY = '#7fc8ff'
+  const PAPER = '#e9eef5'
+  // one array per line: [indent, [colour, length], ...]
+  const CODE: [number, ...[string, number][]][] = [
+    [0, [PINK, 34], [PAPER, 52]],
+    [1, [SKY, 52], [GOLD, 28]],
+    [1, [MINT, 28], [PAPER, 64]],
+    [2, [GOLD, 44], [SKY, 24]],
+    [1, [PAPER, 40], [PINK, 36]],
+    [0, [MINT, 22]],
+  ]
+  const BAR = 1.7 // px per unit of bar length
+  const TOTAL = CODE.reduce((n, [, ...segs]) => n + segs.reduce((m, [, len]) => m + len, 0), 0)
+  const DOTS = ['#ff8fb1', '#ffd86b', '#7fe0a8', '#7fc8ff']
+
+  const roundRect = (x: number, y: number, w: number, h: number, r: number) => {
+    ctx.beginPath()
+    ctx.roundRect(x, y, w, h, r)
+    ctx.fill()
+  }
+
+  function draw(t: number) {
+    // desktop
+    const sky = ctx.createLinearGradient(0, 0, 0, H)
+    sky.addColorStop(0, '#56a6d1')
+    sky.addColorStop(1, '#3f86b8')
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 0, W, H)
+
+    // window with a title bar
+    ctx.fillStyle = '#1d2230'
+    ctx.fillRect(10, 10, 300, 178)
+    ctx.fillStyle = '#2f4f9d'
+    ctx.fillRect(10, 10, 300, 24)
+    ctx.fillStyle = '#e9eef5'
+    roundRect(20, 18, 70, 8, 3) // title
+    ;[0, 1, 2].forEach((i) => {
+      ctx.fillStyle = i === 2 ? '#e8604c' : '#c9d3ea'
+      ctx.fillRect(268 + i * 14, 16, 10, 10)
+    })
+
+    // code, typed out: a cycle is typing, then a pause, then a restart
+    const cycle = 9
+    const phase = calm() ? 1 : (t % cycle) / cycle
+    const typed = Math.min(1, phase / 0.7) * TOTAL
+    let left = typed
+    let caretX = 24
+    let caretY = 48
+    typing: for (let row = 0; row < CODE.length; row++) {
+      if (left <= 0) break
+      const [indent, ...segs] = CODE[row]
+      let x = 24 + indent * 14
+      const y = 48 + row * 22
+      caretX = x
+      caretY = y
+      for (const [color, len] of segs) {
+        if (left <= 0) break typing
+        const used = Math.min(len, left)
+        ctx.fillStyle = color
+        roundRect(x, y, used * BAR, 10, 3)
+        x += used * BAR + 6
+        left -= used
+        caretX = x
+        if (used < len) break typing
+      }
+    }
+    // blinking caret
+    if (calm() || Math.floor(t * 2.4) % 2 === 0) {
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(caretX, caretY - 3, 8, 16)
+    }
+
+    // the sketch: a panel of dots riding a wave
+    ctx.fillStyle = '#0e121b'
+    ctx.fillRect(198, 44, 100, 134)
+    DOTS.forEach((color, i) => {
+      for (let k = 0; k < 5; k++) {
+        const x = 210 + k * 19
+        const y = 64 + i * 26 + Math.sin(t * 2.2 + k * 0.7 + i * 0.9) * 9
+        ctx.fillStyle = color
+        ctx.beginPath()
+        ctx.arc(x, y, 6, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    })
+
+    // taskbar: a start button and a clock
+    ctx.fillStyle = '#cfcab9'
+    ctx.fillRect(0, 196, W, 24)
+    ctx.fillStyle = '#6fbf5f'
+    roundRect(6, 199, 52, 18, 4)
+    ctx.fillStyle = '#e9eef5'
+    roundRect(14, 205, 30, 6, 2)
+    ctx.fillStyle = '#9d9887'
+    roundRect(266, 201, 46, 14, 3)
+
+    // faint scanlines and a soft vignette make it read as glass
+    ctx.fillStyle = 'rgba(0,0,0,0.07)'
+    for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 2)
+    const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, W * 0.65)
+    vig.addColorStop(0, 'rgba(0,0,0,0)')
+    vig.addColorStop(1, 'rgba(0,0,0,0.28)')
+    ctx.fillStyle = vig
+    ctx.fillRect(0, 0, W, H)
+    texture.needsUpdate = true
+  }
+
+  draw(0)
+  let last = -1
+  return {
+    texture,
+    // called every frame with the clock; redraws about 12 times a second
+    update(t: number) {
+      if (calm() || t - last < 1 / 12) return
+      last = t
+      draw(t)
+    },
+  }
+}
+
+/** 90s desktop: flat case, a monitor with a live screen on top, and a speaker either side. */
 export function buildComputer() {
   const g = new THREE.Group()
   const beige = mat(BEIGE)
@@ -40,15 +227,28 @@ export function buildComputer() {
   monitor.add(box(1.75, 1.35, 1.3, beige, 0, 0.12, -0.05)) // body
   monitor.add(box(1.25, 1.05, 0.5, beige, 0, 0.28, -0.85)) // CRT back
   monitor.add(box(1.4, 1.0, 0.03, ink, 0, 0.3, 0.61)) // bezel
-  monitor.add(box(1.25, 0.86, 0.03, mat('#5aa9cc', { roughness: 0.4 }), 0, 0.37, 0.63)) // screen
-  // a few "UI" bars on the screen
-  const ui = mat('#d9f0f7', { roughness: 0.4 })
-  ;[0.95, 0.78, 0.61].forEach((y, i) => monitor.add(box(i === 0 ? 0.8 : 0.6, 0.08, 0.02, ui, -0.1, y, 0.65)))
-  g.add(monitor)
+  monitor.add(box(1.25, 0.86, 0.03, mat('#5aa9cc', { roughness: 0.4 }), 0, 0.37, 0.63)) // screen backing
 
-  // speakers
-  g.add(box(0.32, 0.7, 0.4, ink, -1.35, 0, 0.45))
-  g.add(box(0.32, 0.7, 0.4, ink, 1.35, 0, 0.45))
+  // the live screen, just in front of the backing
+  const screen = makeScreen()
+  const glass = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.25, 0.86),
+    new THREE.MeshBasicMaterial({ map: screen.texture, toneMapped: false }),
+  )
+  glass.position.set(0, 0.8, 0.647)
+  monitor.add(glass)
+  monitor.add(box(0.07, 0.03, 0.02, new THREE.MeshBasicMaterial({ color: '#7fe08a' }), 0.5, 0.325, 0.628)) // power LED
+  g.add(monitor)
+  g.userData.update = screen.update
+
+  // speakers, turned in a little toward the screen
+  const left = buildSpeaker()
+  left.position.set(-1.38, 0, 0.45)
+  left.rotation.y = 0.22
+  const right = buildSpeaker()
+  right.position.set(1.38, 0, 0.45)
+  right.rotation.y = -0.22
+  g.add(left, right)
   return g
 }
 

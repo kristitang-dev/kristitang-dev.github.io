@@ -120,13 +120,6 @@
   outline-offset: 4px;
 }
 
-.work__grid {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem 1.5rem;
-}
-
 .work-card {
   display: flex;
   flex-direction: column;
@@ -148,7 +141,7 @@
   position: relative;
   overflow: hidden;
   background: var(--grey-300);
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
   margin-bottom: 1.25rem;
 }
 
@@ -245,8 +238,146 @@
   padding-bottom: 0.1rem;
 }
 
-@media (max-width: 768px) {
+/* ---------- Featured Work layout ---------- */
+
+/* Every card uses the same type styles; only the picture shapes and the card
+   sizes change. Cards come in reading order and nothing is moved with `order`. */
+
+/* Base (phones): one column, every card stacked the same way. */
+.work__grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem 1.5rem;
+}
+
+/* Tablet: two columns. Paloma:l is tall on the left, with GrainTwin and SoMo
+   stacked beside it. The two big projects share the row below. */
+@media (min-width: 769px) {
   .work__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .work-card--tall {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+  }
+
+  .work-card--a {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .work-card--b {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .work-card--c {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .work-card--d {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  /* The tall card's picture stretches so the card ends level with the two
+     beside it. It sits on the GIF's own grey, so the extra height reads as
+     one backdrop. */
+  .work-card--tall .work-card__media-link {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work-card--tall .work-card__media {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 20rem;
+    display: flex;
+    align-items: center;
+    container-type: inline-size;
+    background: #f1f1f1;
+  }
+
+  /* Keep the picture's height within the card's width so the phone in it
+     is never cropped at the sides. */
+  .work-card--tall .work-card__image {
+    height: min(100%, 165cqw);
+  }
+
+  .work-card--tall .work-card__desc {
+    flex: none;
+  }
+}
+
+/* Desktop: two rows. Twenty-four equal columns: the small row is 6 + 9 + 9
+ * and the big row is 12 + 12. The three small pictures have shapes that match
+ * their column widths, so they come out the same height.
+ *
+ *   [tall]  [a ····]  [b ····]
+ *   [c ···········]   [d ···········]
+ */
+@media (min-width: 1025px) {
+  .work__grid {
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    gap: 3.5rem 1.5rem;
+    align-items: start;
+  }
+
+  .work-card--tall {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .work-card--a {
+    grid-column: 7 / span 9;
+    grid-row: 1;
+  }
+
+  .work-card--b {
+    grid-column: 16 / span 9;
+    grid-row: 1;
+  }
+
+  .work-card--c {
+    grid-column: 1 / span 12;
+    grid-row: 2;
+  }
+
+  .work-card--d {
+    grid-column: 13 / span 12;
+    grid-row: 2;
+  }
+
+  .work-card--tall .work-card__media-link {
+    flex: none;
+    display: block;
+  }
+
+  .work-card--tall .work-card__media {
+    flex: none;
+    display: block;
+    min-height: 0;
+    aspect-ratio: 5 / 6;
+    container-type: normal;
+  }
+
+  .work-card--tall .work-card__image {
+    height: 100%;
+  }
+
+  .work-card--a .work-card__media,
+  .work-card--b .work-card__media {
+    aspect-ratio: 9 / 7;
+  }
+
+  .work-card--c .work-card__media,
+  .work-card--d .work-card__media {
+    aspect-ratio: 16 / 10;
   }
 }
