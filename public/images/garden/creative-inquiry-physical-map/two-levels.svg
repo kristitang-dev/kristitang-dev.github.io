@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 330" font-family="'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <rect width="768" height="330" fill="#ffffff"/>
+  <text x="24" y="36" font-size="17" font-weight="600" fill="#1f1f23">Two maps, one object (side view)</text>
+  <text x="24" y="58" font-size="13" fill="#6b6b73">Laser-cut acrylic, about Letter size, joined by standoffs</text>
+
+  <!-- upper level -->
+  <rect x="60" y="96" width="440" height="10" rx="2" fill="#e6e8ee" stroke="#b9bdc8" stroke-width="1.2"/>
+  <rect x="150" y="84" width="34" height="12" rx="3" fill="#ffffff" stroke="#1f1f23" stroke-width="1.2"/>
+  <rect x="250" y="84" width="34" height="12" rx="3" fill="#ffffff" stroke="#1f1f23" stroke-width="1.2"/>
+  <rect x="360" y="84" width="34" height="12" rx="3" fill="#ffffff" stroke="#1f1f23" stroke-width="1.2"/>
+
+  <!-- standoffs -->
+  <rect x="76" y="106" width="8" height="78" fill="#c9a24a"/>
+  <rect x="476" y="106" width="8" height="78" fill="#c9a24a"/>
+
+  <!-- reader in the gap -->
+  <rect x="200" y="126" width="140" height="26" rx="4" fill="none" stroke="#6b6b73" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="270" y="143" text-anchor="middle" font-size="12" fill="#6b6b73">NFC reader + speaker</text>
+
+  <!-- lower level stack -->
+  <rect x="160" y="172" width="230" height="8" rx="2" fill="#7a4fd0" fill-opacity="0.85"/>
+  <rect x="110" y="180" width="340" height="8" rx="2" fill="#7fb0e0"/>
+  <rect x="60" y="188" width="440" height="12" rx="2" fill="#1f3c9a"/>
+
+  <!-- labels -->
+  <g font-size="13" fill="#1f1f23">
+    <path d="M500 101H540" stroke="#bdbab1" stroke-width="1.2"/>
+    <text x="548" y="98" font-weight="600">Upper: the felt map</text>
+    <text x="548" y="116" fill="#6b6b73">frosted, what we actually heard</text>
+
+    <path d="M394 90L540 146" stroke="#bdbab1" stroke-width="1.2"/>
+    <text x="548" y="150" font-weight="600">Sound tokens</text>
+    <text x="548" y="168" fill="#6b6b73">one NFC disc per recording</text>
+
+    <path d="M500 194H540" stroke="#bdbab1" stroke-width="1.2"/>
+    <text x="548" y="198" font-weight="600">Lower: the drawn map</text>
+    <text x="548" y="216" fill="#6b6b73">ocean, island with engraved streets,</text>
+    <text x="548" y="232" fill="#6b6b73">our study area in purple</text>
+  </g>
+
+  <text x="24" y="282" font-size="13" fill="#6b6b73">Looking down through the frosted top, the clear streets below turn soft,</text>
+  <text x="24" y="300" font-size="13" fill="#6b6b73">and the two maps shift against each other as you move around it.</text>
+</svg>

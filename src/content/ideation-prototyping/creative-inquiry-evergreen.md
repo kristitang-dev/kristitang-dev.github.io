@@ -79,7 +79,11 @@ In our critique, our teacher and classmates pointed out that it already contains
 
 > What do the streets where Chinatown, Little Italy and the Lower East Side meet sound like, and what might listening reveal about these neighborhoods that a map doesn't?
 
-Borders may turn up, or they may not. We would rather let the recordings, and the people we meet, surprise us.
+After a few more recordings, what we heard didn't fit the idea that language draws the lines, so the question moved once more:
+
+> Do the sounds at the edges of Chinatown, Little Italy and the Lower East Side divide these neighborhoods, or reveal a city that is more shared and mixed than its map suggests?
+
+It leaves room for both answers, and for neither. We would rather let the recordings, and the people we meet, surprise us.
 
 ## Fieldwork
 
@@ -131,7 +135,11 @@ These are not results yet. We only have about a dozen recordings, each a few min
 
 240 Grand St had the widest mix of languages we recorded. Grand Street runs between Chinatown and the Lower East Side, and we want to know whether it is always this mixed, or whether that was just one afternoon. On Broadway in SoHo, we heard Mandarin, Korean and Spanish alongside English, which surprised us, and we don't yet know what to make of it.
 
-And we didn't hear any Italian in Little Italy. On Mulberry Street it was mostly music. We are curious about that silence, but one recording can't explain it. Only more listening, and conversations with people who live and work there, can.
+We didn't hear any Italian in Little Italy. At 176 Mulberry it was mostly music, and at 129 and 133 Mulberry a tour guide talking to a group, street chatter in English, and maybe some Portuguese or Spanish. The Italian part of Little Italy seems to live in the signs, restaurants and decorations, not in what you hear. We are curious who it sounds Italian to, if anyone.
+
+At 164 Mott, right where Chinatown and Little Italy touch, a table in a restaurant sang Happy Birthday in English. Nothing about that moment felt divided, and it made us wonder whether the edges are where people mix the most.
+
+At 189 Hester, the transcription model jumped between Hindi and Korean, which usually means a Chinese language it handles badly, like Cantonese, Fuzhounese or Taishanese. In the data, those voices become "unidentified," the same failure as Cantonese heard as Vietnamese at Sun Sai Gai. So maybe a border is not the language itself, but whether someone is understood, by another person or by a machine. Language can still be a real barrier in places like a hospital or a government office, and that tension is something we want to keep listening to.
 
 ## Next Steps
 
@@ -139,7 +147,7 @@ We're not rushing to conclusions. The next phase is about listening more. We wan
 
 We also want to be more deliberate about who we talk to. So far most voices on the map are passersby, and whose voices we gather will shape what "neighborhood" means in our project. Next we want to hear from people who have lived or worked here for a long time, and compare them with people who just moved in and with visitors. Rather than asking where the borders are, we want to ask open questions, like what the neighborhood sounds like to them and how it has changed. Every new recording will go through the same pipeline and the same check by ear, so the labels stay consistent as the collection grows.
 
-Finally, the map lives on a screen, and we are starting to wonder what this listening could become off the screen: an object or an interaction you can hold, walk through or play, made from the sounds we collect.
+Finally, the map lives on a screen, and we are starting to wonder what this listening could become off the screen. That became our next step, a [physical map](#/garden/ideation-prototyping/creative-inquiry-physical-map).
 
 <!-- Run command and sample output, hidden for now
 
