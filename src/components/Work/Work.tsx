@@ -18,15 +18,6 @@ function WorkCard({ item, slot }: { item: WorkItem; slot: FeaturedSlot }) {
               className="work-card__image"
               loading="lazy"
             />
-            {item.tools.length > 0 && (
-              <span className="work-card__tools">
-                {item.tools.map((tool) => (
-                  <span key={tool} className="work-card__tool">
-                    {tool}
-                  </span>
-                ))}
-              </span>
-            )}
           </div>
         </Link>
 
