@@ -50,11 +50,12 @@
 .hero-copy__tagline {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
   font-style: normal;
-  line-height: 1.35;
+  line-height: 1.45;
   color: var(--grey-700);
 }
+
 
 .hero-copy__tagline em {
   font-style: normal;
@@ -364,6 +365,16 @@
     min-height: 30vh;
     align-items: flex-end;
     justify-content: flex-start;
+  }
+
+  .hero-content__left {
+    padding-right: clamp(1.5rem, 6vw, 3rem);
+  }
+
+  .hero-copy {
+    flex-shrink: 1;
+    width: auto;
+    max-width: 100%;
   }
 
   .hero-content__right {

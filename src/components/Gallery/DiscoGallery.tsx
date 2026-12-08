@@ -21,8 +21,10 @@ export function ProjectTile({ item, onOpen }: { item: GalleryCard; onOpen?: (to:
       onOpen(item.to)
       return
     }
-    // Touch: the first tap shows the details card; the card's button opens the project.
-    setActiveProject(selected ? null : item.id)
+    // Touch: the first tap shows this project in the details card (which stays put); a second
+    // tap on the same tile, or the card's button, opens the project.
+    if (selected && onOpen) onOpen(item.to)
+    else setActiveProject(item.id)
   }
 
   return (

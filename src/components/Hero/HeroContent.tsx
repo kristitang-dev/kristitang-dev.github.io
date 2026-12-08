@@ -9,9 +9,8 @@ export function HeroContent() {
         <div className="hero-copy">
           <h1 className="hero-copy__name">{site.name}</h1>
           <p className="hero-copy__tagline">
-            is an <em>interaction designer</em>{' '}
-            <br />
-            studying at NYU Integrated Design &amp; Media
+            is a <em>creative technologist and interaction designer</em> who uses design,
+            computation, and play to investigate how people see, feel, and connect.
           </p>
         </div>
       </div>

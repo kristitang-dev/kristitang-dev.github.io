@@ -1,7 +1,8 @@
 export const site = {
   name: 'Kristi (Lu) Tang',
   shortName: 'KT',
-  tagline: 'is an interaction designer studying at NYU Integrated Design & Media',
+  tagline:
+    'is a creative technologist and interaction designer who uses design, computation, and play to investigate how people see, feel, and connect.',
   email: 'kristitang@outlook.com',
   linkedinUrl: 'https://www.linkedin.com/in/lu-tang-899773291',
   linkedinLabel: 'LinkedIn',
@@ -25,7 +26,7 @@ export const site = {
     body: [
       'My journey started with wood. Studying Wood Products Processing at UBC, I learned how a single joint can shape a whole structure.',
       'Wood also taught me that every material carries its own texture and warmth. Over time, I realized I wanted to build things that could respond, shift, and invite people in.',
-      'Now at NYU IDM, I am exploring broadly. I blend physical craft, videography, motion, and real-time engines to tell stories that live across screens and physical objects.',
+      'Now in New York, studying Integrated Design & Media @NYU, I am exploring broadly. I blend physical craft, videography, motion, and real-time engines to tell stories that live across screens and physical objects.',
       'In my free time, I watch films, wander around with my camera, and poke at small experiments in code, prototypes and games. This is where I escape to: the desk below.',
     ],
     skills: [

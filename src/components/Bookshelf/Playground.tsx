@@ -12,6 +12,7 @@ import {
   buildController,
   buildFloppies,
   buildKeyboard,
+  buildMetroCard,
   buildMouse,
   buildNotebook,
   buildSdCard,
@@ -23,6 +24,7 @@ import {
  * dragged. Three of them are ways in: the old PC (Creative Coding), the notebook (Ideation &
  * Prototyping) and the SD card (the photo gallery). Clicking one goes straight in (a drag only
  * moves it). Hovering one shows a small card saying where it leads, with its own Enter button.
+ * The three ways in take turns breathing a faint ripple. On phones the desk becomes a list of cards, each with its own little model.
  */
 
 type DoorId = 'creative-coding' | 'ideation-prototyping' | 'photographs'
@@ -52,6 +54,7 @@ const THINGS: Thing[] = [
   { id: 'cassette', build: buildCassette, size: 1.1, at: [3, 0.9], turn: -0.4 },
   { id: 'keyboard', build: buildKeyboard, size: 2.2, at: [0.2, 1.7], turn: 0.05 },
   { id: 'mouse', build: buildMouse, size: 0.6, at: [1.9, 1.9], turn: 0.3 },
+  { id: 'metrocard', build: buildMetroCard, size: 0.9, at: [4.5, 2.2], turn: -0.35 },
   { id: 'controller', build: buildController, size: 1.1, at: [4.8, -0.6], turn: -0.3 },
   { id: 'duck', file: 'duck', size: 0.75, at: [-5, 1.4], turn: 2.2 },
 ]
@@ -79,7 +82,7 @@ const DOORS: Partial<Record<DoorId, Door>> = {
   'ideation-prototyping': entryDoor(notebooks.find((e) => e.id === 'ideation-prototyping')),
   photographs: {
     title: 'Photographs',
-    text: 'City life, people and places, from the street and the road.',
+    text: 'Cities, people and landscapes: what I see in the streets and out in nature.',
     image: '/images/citylife.jpg',
     action: () => useSpatialStore.getState().setActiveOverlay('camera'),
   },
@@ -146,9 +149,11 @@ type ThingProps = {
   onDoor: (door: DoorId) => void
   setHovered: (id: string | null) => void
   hovered: boolean
+  /** show the "this opens" ripple */
+  cue: boolean
 }
 
-function Draggable({ thing, onDoor, setHovered, hovered, model }: ThingProps & { model: THREE.Object3D }) {
+function Draggable({ thing, onDoor, setHovered, hovered, cue, model }: ThingProps & { model: THREE.Object3D }) {
   const { gl } = useThree()
   const group = useRef<THREE.Group>(null)
   const lift = useRef(0)
@@ -222,7 +227,47 @@ function Draggable({ thing, onDoor, setHovered, hovered, model }: ThingProps & {
           if (!drag.current) gl.domElement.style.cursor = ''
         }}
       />
+      {cue && thing.door && !hovered && <Ripple radius={thing.size * 0.5} turn={DOOR_ORDER.indexOf(thing.id)} />}
     </group>
+  )
+}
+
+const reducedMotion = () =>
+  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+const DOOR_ORDER = THINGS.filter((t) => t.door).map((t) => t.id)
+const RIPPLE_SECONDS = 2.8
+
+/**
+ * A thin ring on the floor that slowly widens and fades: "this one does something". The ways in
+ * take turns, one ripple at a time.
+ */
+function Ripple({ radius, turn }: { radius: number; turn: number }) {
+  const mesh = useRef<THREE.Mesh>(null)
+  const still = useMemo(reducedMotion, [])
+  useFrame(({ clock }) => {
+    const m = mesh.current
+    if (!m) return
+    const material = m.material as THREE.MeshBasicMaterial
+    if (still) {
+      material.opacity = 0.35
+      return
+    }
+    const cycle = RIPPLE_SECONDS * DOOR_ORDER.length
+    const local = (((clock.elapsedTime - turn * RIPPLE_SECONDS) % cycle) + cycle) % cycle
+    if (local > RIPPLE_SECONDS) {
+      material.opacity = 0
+      return
+    }
+    const t = local / RIPPLE_SECONDS
+    m.scale.setScalar(0.85 + t * 0.45)
+    material.opacity = 0.5 * (1 - t) * Math.min(1, t * 6)
+  })
+  return (
+    <mesh ref={mesh} rotation-x={-Math.PI / 2} position-y={0.01}>
+      <ringGeometry args={[radius * 0.94, radius, 48]} />
+      <meshBasicMaterial color="#c8463c" transparent opacity={0} depthWrite={false} />
+    </mesh>
   )
 }
 
@@ -329,6 +374,7 @@ export function Playground() {
                 onDoor: enter,
                 hovered: hovered === thing.id,
                 setHovered,
+                cue: true,
               }
               return thing.file ? (
                 <GltfThing key={thing.id} {...props} file={thing.file} />
@@ -389,7 +435,7 @@ export function Playground() {
       )}
 
       <p className="playground__hint">
-        <span aria-hidden="true">↖</span> <i>drag things around</i>
+        <span aria-hidden="true">↖</span> <i>drag things around · click to open</i>
       </p>
       {/* Keyboard route to the same places, shown only when tabbed to */}
       <div className="playground__skip">

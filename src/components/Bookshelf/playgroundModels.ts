@@ -396,3 +396,54 @@ export function buildSdCard() {
   for (let i = 0; i < 6; i++) g.add(box(0.05, 0.006, 0.12, gold, -0.22 + i * 0.085, 0.05, -0.32))
   return g
 }
+
+/** Face art for the MetroCard: golden-yellow card, blue wordmark, the swipe arrow and fine print. */
+function metroCardFace() {
+  const canvas = document.createElement('canvas')
+  canvas.width = 512
+  canvas.height = 324
+  const c = canvas.getContext('2d')!
+  c.fillStyle = '#f5c518'
+  c.fillRect(0, 0, 512, 324)
+  // a slightly deeper band along the bottom, as on the real card
+  c.fillStyle = '#e8b40f'
+  c.fillRect(0, 238, 512, 86)
+  c.fillStyle = '#1d3f91'
+  c.font = 'italic 700 74px Helvetica, Arial, sans-serif'
+  c.textBaseline = 'alphabetic'
+  c.fillText('MetroCard', 34, 128)
+  // the swipe arrow
+  c.beginPath()
+  c.moveTo(40, 190)
+  c.lineTo(300, 190)
+  c.lineTo(300, 172)
+  c.lineTo(340, 200)
+  c.lineTo(300, 228)
+  c.lineTo(300, 210)
+  c.lineTo(40, 210)
+  c.closePath()
+  c.fill()
+  c.font = '600 22px Helvetica, Arial, sans-serif'
+  c.fillText('INSERT THIS WAY / THIS SIDE FACING YOU', 34, 288)
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.anisotropy = 4
+  return texture
+}
+
+/** A New York MetroCard lying flat: thin yellow card with the wordmark and swipe arrow. */
+export function buildMetroCard() {
+  const g = new THREE.Group()
+  const w = 0.856
+  const d = 0.54
+  const t = 0.012
+  g.add(box(w, t, d, mat('#e8b40f', { flatShading: false })))
+  const face = new THREE.Mesh(
+    new THREE.PlaneGeometry(w, d),
+    new THREE.MeshStandardMaterial({ map: metroCardFace(), roughness: 0.6 }),
+  )
+  face.rotation.x = -Math.PI / 2
+  face.position.y = t + 0.001
+  g.add(face)
+  return g
+}

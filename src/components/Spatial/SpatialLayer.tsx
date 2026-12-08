@@ -183,6 +183,7 @@ function AbstractPanel() {
   const panel = useRef<HTMLElement>(null)
   const skipIntro = useRef(true)
 
+  // The card itself only fades in once; switching projects just crossfades its text.
   useEffect(() => {
     const node = panel.current
     if (!node) return
@@ -190,9 +191,9 @@ function AbstractPanel() {
       skipIntro.current = false
       return
     }
-    node.style.animation = 'none'
+    node.classList.remove('is-swapping')
     void node.offsetWidth
-    node.style.animation = ''
+    node.classList.add('is-swapping')
   }, [item?.id])
 
   // Phones: the card floats over the grid's bottom, so the grid pads by the card's real height.
