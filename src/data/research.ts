@@ -44,7 +44,6 @@ export const researchItems: ResearchItem[] = [
     image: '/images/TTTB/web/cover.jpg',
     galleryTitle: 'More from the playtests',
     gallery: [
-      { src: '/images/TTTB/web/cooperative.jpg' },
       { src: '/images/TTTB/web/laying_the_road.jpg'},
       { src: '/images/TTTB/web/playing2.jpg' },
       { src: '/images/TTTB/web/playing3.jpg' },
@@ -102,20 +101,20 @@ export const researchItems: ResearchItem[] = [
             src: '/images/TTTB/web/playing.jpg',
             caption: 'A full table mid-game: the roadmap board, funeral cards with Energy and Money tokens, and the Shichen time tracker.',
           },
-          { type: 'text', text: 'Who you play. Each player draws an identity card at random: spouse, mom, dad, kid, sibling, relative, close friend or colleague. Each role starts with different amounts of Energy and Money, so not everyone carries the same load. Energy stands for time, physical strength and emotional capacity all at once. Money is your share of the budget.' },
+          { type: 'text', label: 'Who you play',text: 'Each player draws an identity card at random: spouse, mom, dad, kid, sibling, relative, close friend or colleague. Each role starts with different amounts of Energy and Money, so not everyone carries the same load. Energy stands for time, physical strength and emotional capacity all at once. Money is your share of the budget.' },
           {
             type: 'image',
             src: '/images/TTTB/web/identity_cards.webp',
             caption: 'The eight identity cards. The top number on each is starting Energy, the bottom is starting Money.',
           },
-          { type: 'text', text: 'Balancing the load. Each role’s starting Energy and Money reflects how much that person would usually be willing to contribute to organising a funeral, so close family starts with more than a colleague or relative. Together, the starting tokens cover about 75% of the 30 Energy and 37 Money the roadmap requires, so the family has to recover the rest through rituals. Four of the seven official teams finished.' },
-          { type: 'text', text: 'The goal. Everyone wins or loses together. Over three days, the family has to complete the essential rites and guide the deceased through eight stages of the afterlife, from Passing Away at the edge of the board to A New Beginning at the center. If the deceased reaches the center by the morning of Day 3, the family wins. If time runs out first, everyone loses.' },
+          { type: 'text', label: 'Balancing the load', text:'Each role’s starting Energy and Money reflects how much that person would usually be willing to contribute to organising a funeral, so close family starts with more than a colleague or relative. Together, the starting tokens cover about 75% of the 30 Energy and 37 Money the roadmap requires, so the family has to recover the rest through rituals. Four of the seven official teams finished.' },
+          { type: 'text', label: 'The goal', text:'Everyone wins or loses together. Over three days, the family has to complete the essential rites and guide the deceased through eight stages of the afterlife, from Passing Away at the edge of the board to A New Beginning at the center. If the deceased reaches the center by the morning of Day 3, the family wins. If time runs out first, everyone loses.' },
           {
             type: 'image',
             src: '/images/TTTB/web/stages_progression.png',
             caption: 'The eight stages of the afterlife journey, drawn from Chinese funeral customs and folk beliefs, spiral inward: Passing Away, Leaving the Body, Setting Out, Receiving Provisions, Following Familiar Sounds, The Final Crossing, Letting Go, and A New Beginning.',
           },
-          { type: 'text', text: 'Time. The game runs on shichen, the traditional two-hour blocks of the Chinese day. There are 19 turns, from the morning of the death to the funeral procession at dawn on Day 3. After everyone has played, the laser-cut time tracker moves forward one shichen.' },
+          { type: 'text', label: 'Time',text:' The game runs on shichen, the traditional two-hour blocks of the Chinese day. There are 19 turns, from the morning of the death to the funeral procession at dawn on Day 3. After everyone has played, the laser-cut time tracker moves forward one shichen.' },
           {
             type: 'table',
             head: ['Deck', 'Card category', 'Description'],
@@ -154,12 +153,16 @@ export const researchItems: ResearchItem[] = [
       {
         heading: 'How we gathered evidence',
         blocks: [
-          { type: 'text', text: 'Literature review. We searched Google Scholar, JSTOR and Web of Science. The biggest lesson was that keywords matter more than the database. “Bereaved” alone returned hundreds of thousands of clinical papers. Pairing a ritual word with a grief word (“death rituals” AND “bereavement process”) finally found the right ones.' },
-          { type: 'text', text: 'Archives. At the New York Academy of Medicine, we read books on death customs and funeral costs written between 1914 and 2001. One idea stuck with me: the work of death falls on the living. Those sources also shaped the game directly, like giving each funeral task its own Energy and Money cost and timing the game by day and night.' },
-          { type: 'text', text: 'Playtesting. Twenty-three adults played across eight sessions of three or four players. The first session was an internal pilot with one player. After each game, players filled in a 2–3 minute private paper survey of nine statements, each rated from −3 (strongly disagree) to +3 (strongly agree). Then they joined a 5–15 minute semi-structured group interview that used leftover cards as optional prompts. We also recorded each game: whether the team finished, the end round, leftover Energy and Money, yellow cards in hand, and facilitator notes. Because the topic is grief, participants were adults who gave informed consent, were identified by codes and could stop at any time. An optional short debrief checked how people were feeling and reminded them they could withdraw their data.' },
+          { type: 'text', label: 'Literature review', text: 'We searched Google Scholar, JSTOR and Web of Science. The biggest lesson was that keywords matter more than the database. “Bereaved” alone returned hundreds of thousands of clinical papers. Pairing a ritual word with a grief word (“death rituals” AND “bereavement process”) finally found the right ones. Our reading fell into four threads.' },
+          { type: 'text', text: 'Some of it looked at what rituals do for the living. Comparing death customs from Melanesia to Siberia to India, E. Bendann found that despite their differences, rituals everywhere help people respond to death and stay connected to the dead. Ralph Houlbrooke’s history of British mourning gave us a Western contrast, helping us separate burdens that seem universal from ones specific to Chinese custom. Stuart Blackburn’s study of Tamil folk cults showed how memorial stones and spoken stories turn a sudden death into something a community can live with. That idea of story as a way to restore order stayed with us.' },
+          { type: 'text', text: 'Some looked at what Chinese funerals cost today. Tong Chee Kiong’s ethnography of Chinese funerals in Singapore documents families spending heavily, even going into debt, and presenting a united front in public while arguing in private over money. It is a large part of why every task in our game costs Money as well as Energy. Lily Kong’s study of urban Asia showed families inventing new rituals as cities run out of space for the dead: watering plants at woodland sites, making offerings online. Constraints change how people mourn, but they rarely stop them.' },
+          { type: 'text', text: 'A third thread treated ritual as connection. Pamela Prickett and Stefan Timmermans found that taking part in funeral rituals can create bonds even between strangers. Their argument that a funeral “must work for all, not just for the closely bereaved” made us ask how players with no shared funeral experience might still find meaning at the same table.' },
+          { type: 'text', text: 'The last asked how games carry values. José Zagal and colleagues warned that in cooperative games one player can end up deciding for everyone, so we gave every role its own resources and choices. Jonas Heide Smith described the pull between personal interest and shared resources in multiplayer games. Mary Flanagan and Helen Nissenbaum argue that a game’s rules express values, whether designers intend it or not. That became the lens for one of our clearest playtest moments, when a team gave the all-night vigil to the colleague simply because the rules made it efficient.' },
+          { type: 'text', label: 'Archives', text: 'At the New York Academy of Medicine, we read books on death customs and funeral costs written between 1914 and 2001. One idea stuck with me: the work of death falls on the living. Those sources also shaped the game directly, like giving each funeral task its own Energy and Money cost and timing the game by day and night.' },
+          { type: 'text', label: 'Playtesting', text: 'Twenty-three adults played across eight sessions of three or four players. The first session was an internal pilot with one player. After each game, players filled in a 2–3 minute private paper survey of nine statements, each rated from −3 (strongly disagree) to +3 (strongly agree). Then they joined a 5–15 minute semi-structured group interview that used leftover cards as optional prompts. We also recorded each game: whether the team finished, the end round, leftover Energy and Money, yellow cards in hand, and facilitator notes. Because the topic is grief, participants were adults who gave informed consent, were identified by codes and could stop at any time. An optional short debrief checked how people were feeling and reminded them they could withdraw their data.' },
           {
             type:'image',
-            src: '/images/TTTB/web/playing6.jpg',
+            src: '/images/TTTB/web/cooperative.jpg',
           },
           {
             type: 'imageGrid',
@@ -168,34 +171,12 @@ export const researchItems: ResearchItem[] = [
               { src: '/images/TTTB/web/sticker_survey.jpg' },
             ],
           },
-          { type: 'text', text: 'Analysis. We used a convergent mixed-methods design. Survey answers were treated as ordinal and analysed with medians, the share agreeing, Mann–Whitney U tests and Spearman’s ρ. Interview notes were analysed with reflexive thematic analysis, and each behaviour was tagged as mechanic-, role- or experience-driven, so that findings about the game’s design stayed separate from findings about ritual. The two strands were then compared side by side. With 23 players in eight sessions, all tests are exploratory.' },
+          { type: 'text', label: 'Analysis', text: 'We used a convergent mixed-methods design. Survey answers were treated as ordinal and analysed with medians, the share agreeing, Mann–Whitney U tests and Spearman’s ρ. Interview notes were analysed with reflexive thematic analysis, and each behaviour was tagged as mechanic-, role- or experience-driven, so that findings about the game’s design stayed separate from findings about ritual. The two strands were then compared side by side. With 23 players in eight sessions, all tests are exploratory.' },
         ],
       },
-      /* Condensed into “How we gathered evidence”; kept for reference.
-      {
-        heading: 'Research approach',
-        blocks: [
-          { type: 'text', text: 'Around Week 10, we noticed we had gotten absorbed in making the game and were polishing the board more than planning the research. Our instructors reminded us to put inquiry before production, so we recentered. The game is a tool to surface people’s experiences, not the end goal. We moved recruitment, consent forms and emotional-support resources back to the front of the plan.' },
-          { type: 'text', text: 'Because the topic is grief, care is part of the method. Participants are adults, sign informed consent, are identified by codes rather than names, and can stop at any time.' },
-          { type: 'text', text: 'We used a convergent mixed-methods design. The survey and the interviews were analysed separately first, then compared side by side.' },
-          { type: 'text', text: 'Survey. We treated the answers as ordered categories, not exact numbers, and report medians and the share of players who agreed. We compared groups with Mann–Whitney U tests and looked for links between statements with Spearman’s ρ. With 23 players in eight sessions, every test is exploratory: we read results for direction and size, not as proof.' },
-          { type: 'text', text: 'Interviews. We analysed the interview notes with reflexive thematic analysis: reading them closely, coding, building themes and checking them against the notes. We also tagged where each behaviour came from. Mechanic-driven choices were made to win the game. Role-driven choices were made to stay in character. Experience-driven reflections came from people’s own lives. Only role- and experience-driven data answer the research question. Mechanic-driven data tell us about the game’s design.' },
-          { type: 'text', text: 'Bringing them together. We set each survey result next to the interview evidence for it and asked whether the two agreed, whether one explained the other, or whether they disagreed.' },
-        ],
-      },
-      */
       {
         heading: 'What the survey showed',
         blocks: [
-          /* Hidden for now
-          {
-            type: 'statement',
-            text: 'The game made the pressure real, and showed us where it comes from: time and resources, not the rituals themselves.',
-          },
-          */
-          // { type: 'text', text: 'The game worked as a shared experience. 91% understood what they were expected to do, 96% felt responsible for helping the group finish, and 61% felt pressure from their limited Energy and Money.' },
-          // { type: 'text', text: 'Yet 61% disagreed that the mandatory rituals felt like exhausting obligations. That split is the most useful thing the game showed us: players felt the weight, but they did not blame the rituals for it.' },
-          // { type: 'text', text: 'Roles were dealt at random, so a role is a game character, not a real family position. Close-family roles and other roles answered almost the same.' },
           { type: 'playtestSurvey' },
           { type: 'text', text: 'Associations below use Spearman’s rank correlation (ρ, from −1 to +1), which suits ordinal ratings. Because many answers were tied, we computed it as the Pearson correlation of the ranks. ρ indicates association, not cause.' },
           {
@@ -253,32 +234,18 @@ export const researchItems: ResearchItem[] = [
         ],
       },
       {
-        heading: 'Conclusion',
+        heading: 'What We Learnt',
         blocks: [
           { type: 'text', text: 'The three demands work together. Running short of time and money wore down the meaning of rituals, family roles decided whose physical load was heaviest, and social expectations could turn mourning into a performance.' },
           { type: 'text', text: '**Physical: the burden sits in logistics and time, not in ritual.** Players separated practical tasks, such as arranging the body, transport and hiring staff, from spiritual acts like incense, paper money and eulogies. The load came mostly from the first. As time and money ran short, meaningful acts started to feel like exhausting obligations.' },
           { type: 'text', text: '**Emotional: rituals cut both ways.** They gave love a concrete form and gave people time to accept the death. But the same step-by-step confirmation could deepen the pain, and scripted moments could interrupt real grief.' },
           { type: 'text', text: '**Social: expectations decide who carries the grief and the work.** Rituals spread grief across a community, but tasks were handed out by role, closeness and expectation, not always to the people who valued the ritual most. Fear of judgement could turn ritual into performance, and where expectations are deeply absorbed, duty and care become hard to tell apart. The game showed this by contrast: when the rules allowed it, players gave the vigil to whoever could best afford it, but in real funerals it fell to the closest family.' },
-          { type: 'note', text: 'Our participants were not recruited because they were grieving, so these findings describe how people see and remember ritual demands. They suggest, rather than show, how those demands may shape acute grief.' },
+          { type: 'text', text: '**A game as common ground.** Unlike conversation-prompt card games, which put questions about death to players directly, our game never asks players to talk about loss. Direct questions can feel cold or intrusive, and rarely create an environment in which people feel free to discuss death. Instead, the game gives players a shared fictional funeral to work through together. Our playtests suggest that this can provide common ground for discussing death and funeral rituals: participants reflected on sensitive topics through their decisions and interactions, rather than relying entirely on personal experiences of loss.' },
+          { type: 'text', text: 'In the post-game discussions, participants exchanged cultural knowledge, questioned traditional rituals, and explored the relationships between burden, responsibility, cooperation and care. Their differing perspectives show that funeral rituals are complex, and that people hold complex feelings about them. The meaning of a ritual depends not only on the effort it requires, but also on personal relationships, social expectations and the willingness to take part.' },
+          { type: 'text', text: 'The value of the project therefore lies not simply in simulating funeral rituals, but in making discussable what usually goes unsaid — what people hesitate to say, or never find time to say, in the days after a death — and in creating an open space where different experiences and perspectives can coexist.' },
+          { type: 'note', text: 'These findings come from participants who were not recruited as bereaved and should be read as hypotheses about how ritual demands are perceived and remembered, not as measurements of acute grief. They offer a framework — time and resources, type of work, authenticity and choice, distribution of labour, and knowledge of the ritual script — for future research with bereaved families across cultures, and a reminder that the question is rarely whether to keep a ritual, but who is expected to carry it, and how freely.' },
         ],
       },
-      /* Hidden for now; bring back once survey results are in.
-      {
-        heading: 'What I’m taking away',
-        paragraphs: [
-          'A good question gets smaller and sharper over time.',
-          'Making something is a legitimate way to know something.',
-          'Methods are never neutral. How you ask shapes what people are willing to tell you.',
-          'When the subject is painful, designing for the participant’s well-being is part of the research, not extra.',
-        ],
-      },
-      {
-        heading: 'What’s next',
-        paragraphs: [
-          'We have run four or five rounds of internal testing, and almost every round turned up new problems. Next, we’ll run outside playtests, write the game’s background story, add short cultural notes to the cards, and see what players tell us about burden, expectation and support. Findings will be added here.',
-        ],
-      },
-      */
     ],
   },
   {

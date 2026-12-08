@@ -355,6 +355,52 @@
     aspect-ratio: 9 / 7;
   }
 
+  /* Line up each part of the cards in a row (picture, meta, title, tagline,
+     text, tags) with subgrid, so a meta line that wraps in one card doesn't
+     push its title lower than its neighbours'. Each card spans six rows. */
+  .work__grid {
+    row-gap: 0;
+  }
+
+  .work-card--tall,
+  .work-card--a,
+  .work-card--b {
+    grid-row: 1 / span 6;
+  }
+
+  .work-card--c,
+  .work-card--d {
+    grid-row: 7 / span 6;
+    margin-top: 3.5rem;
+  }
+
+  .work-card,
+  .work-card article,
+  .work-card__body {
+    display: grid;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+  }
+
+  .work-card article {
+    grid-row: 1 / -1;
+  }
+
+  .work-card__media-link {
+    grid-row: 1;
+  }
+
+  .work-card__body {
+    grid-row: 2 / -1;
+  }
+
+  /* Rows can be taller than one card's content; keep the tags (and their
+     underlines) sitting at the top instead of stretching to fill. */
+  .work-card__tags {
+    align-self: start;
+    align-items: flex-start;
+  }
+
   .work-card--c .work-card__media,
   .work-card--d .work-card__media {
     aspect-ratio: 16 / 10;

@@ -26,7 +26,8 @@ function renderInlineBold(text: string): ReactNode {
 }
 
 export type DetailSectionBlock =
-  | { type: 'text'; text: string }
+  /** label: optional small mono heading above the paragraph (e.g. a method name) */
+  | { type: 'text'; text: string; label?: string }
   /** Small, muted aside (e.g. a limitation) set off by a thin rule */
   | { type: 'note'; text: string }
   | {
@@ -533,13 +534,20 @@ function DetailSectionView({ section }: { section: DetailSection }) {
         }
 
         if (block.type === 'text') {
-          return (
+          const paragraph = (
             <p
               key={`text-${index}-${block.text.slice(0, 24)}`}
               className="detail-section__text"
             >
               {renderInlineBold(block.text)}
             </p>
+          )
+          if (!block.label) return paragraph
+          return (
+            <div key={`label-${index}`} className="detail-section__labelled">
+              <h3 className="detail-section__label">{block.label}</h3>
+              {paragraph}
+            </div>
           )
         }
 

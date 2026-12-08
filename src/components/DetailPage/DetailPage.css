@@ -1180,3 +1180,22 @@
   line-height: 1.6;
   color: var(--grey-500);
 }
+
+/* Small mono heading above a paragraph, e.g. each evidence method */
+.detail-section__labelled {
+  margin-top: 2rem;
+}
+
+.detail-section__labelled:first-of-type {
+  margin-top: 0.5rem;
+}
+
+.detail-section__label {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-500);
+}
