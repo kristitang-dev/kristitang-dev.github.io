@@ -1,5 +1,5 @@
 ---
-title: Creative Inquiry - Beyond the Borders
+title: Creative Inquiry - Blurred Border
 date: 2026-12-13
 excerpt: A sound map of the streets where Chinatown, Little Italy and the Lower East Side meet, on the web and in acrylic. With Journey Brown-Saintel.
 cover: /images/garden/creative-inquiry-physical-map/map-hero.jpg
@@ -9,9 +9,9 @@ Group project with Journey Brown-Saintel.
 
 ![The finished map lying on a white table: a clear sheet engraved with streets and neighborhood names, with twelve numbered, colored tokens, bolted above a blue island and a glowing red study area](/images/garden/creative-inquiry-physical-map/map-hero.jpg)
 
-Beyond the Borders, laser-cut acrylic with NFC tokens
+Blurred Border, laser-cut acrylic with NFC tokens
 
-Beyond the Borders is a map you can listen to. Twelve tokens mark where we recorded the streets around Chinatown, Little Italy and the Lower East Side, and tapping one with your phone opens the sound from that spot.
+Blurred Border is a map you can listen to. Twelve tokens mark where we recorded the streets around Chinatown, Little Italy and the Lower East Side, and tapping one with your phone opens the sound from that spot.
 
 ## The Question
 
@@ -33,7 +33,7 @@ I turned my photos from that night into a collage, with tiny paper T-shirts hang
 
 ## Listening
 
-We went back with our phones. Sometimes we stood on a corner and let the street play, and sometimes we talked to people, like the owner of Sun Sai Gai on Canal Street, a visitor named Nigel on the Bowery, and someone at the Tenement Museum. The recordings went onto our first prototype, [Blurred Frequencies](https://blurred-frequencies.lovable.app), a web map built by one of my teammates.
+We went back with our phones. Sometimes we stood on a corner and let the street play, and sometimes we talked to people, like the owner of Sun Sai Gai on Canal Street, a visitor named Nigel on the Bowery, and someone at the Tenement Museum. The recordings went onto our first prototype, [Blurred Border](https://blurred-frequencies.lovable.app), a web map built by one of my teammates.
 
 My part was a pipeline that labels the languages in each recording. Signs can stay for decades after a community moves, but the language you hear comes from whoever is there right now. And a language can be labeled without writing down what anyone said, so strangers' conversations stay private.
 
@@ -79,7 +79,9 @@ We started with one question: could we hear a neighborhood's border?
 
 Along the way, our assumptions were challenged, about geography, language and cultural identity. Little Italy looks Italian, but we barely heard Italian there. And at one corner on Grand Street, we heard four languages at once.
 
-So our project became a way to explore those relationships: not to decide where one neighborhood ends and the next begins, but to let people hear where they overlap.
+Looking back, there are things we'd do differently. We were in a rush to get to a result, so we started recording and cutting before our plan was complete, and that led to some of our mistakes. If we did it again, we'd plan more at the start: be clearer about what we were going to collect, where, and at what times of day, and plan our materials before we got to the laser cutter.
+
+In the end, our project became a way to explore the relationships between geography, language and cultural identity: not to decide where one neighborhood ends and the next begins, but to let people hear where they overlap.
 
 <!-- Run command and sample output, hidden for now
 

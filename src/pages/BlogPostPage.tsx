@@ -9,7 +9,13 @@ import { getCatalogEntry } from '../data/catalog'
 import './Blog.css'
 
 // Posts where the line right after an image is styled as a caption
-const captionSlugs = new Set(['develop-by-hand', 'creative-inquiry-evergreen'])
+const captionSlugs = new Set(['develop-by-hand', 'blurred-border'])
+
+// Old post addresses that people may still have, and where they went
+const movedSlugs: Record<string, string> = {
+  'creative-inquiry-evergreen': 'blurred-border',
+  'creative-inquiry-physical-map': 'blurred-border',
+}
 
 
 /** Splits a post at the heading named in `letterFrom` (full-width ？ counts as ?). */
@@ -48,6 +54,10 @@ export function BlogPostPage() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [id, slug])
+
+  if (id && slug && !post && Object.hasOwn(movedSlugs, slug)) {
+    return <Navigate to={`/garden/${id}/${movedSlugs[slug]}`} replace />
+  }
 
   if (!series?.blog || !post) {
     return <Navigate to={id ? `/garden/${id}` : '/'} replace />
@@ -150,7 +160,7 @@ export function BlogPostPage() {
                           )
                         },
                       }
-                    : post.slug === 'creative-inquiry-evergreen'
+                    : post.slug === 'blurred-border'
                       ? {
                           img: ({ src, alt }) => {
                             const url = typeof src === 'string' ? src : ''

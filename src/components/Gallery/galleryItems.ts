@@ -39,7 +39,7 @@ const previewTags: Record<string, string[]> = {
   graintwin: ['Human–Machine Interaction', 'MR', 'Apple Vision Pro'],
   paloma: ['Figma', 'Video'],
   'endangered-animal': ['Material'],
-  'creative-inquiry-evergreen': ['Material'],
+  'blurred-border': ['Material'],
   'lens-of-bias': ['VR', 'Game', 'Unreal Engine'],
   'time-capsule': ['Three.js', 'Material'],
   bubblebright: ['Game', 'Unity'],
@@ -86,7 +86,7 @@ const heroGallery: Record<string, { still: string; motion?: string }> = {
   },
 }
 
-const studioPosts = ['creative-inquiry-evergreen', 'endangered-animal', 'time-capsule']
+const studioPosts = ['blurred-border', 'endangered-animal', 'time-capsule']
   .map((slug) => getPost('ideation-prototyping', slug))
   .filter((post) => post != null)
 
@@ -121,14 +121,14 @@ export const galleryCards: GalleryCard[] = [
   })),
   ...studioPosts.map((post) => ({
     id: post.slug,
-    title: post.slug === 'creative-inquiry-evergreen' ? 'Beyond the Borders' : post.title,
+    title: post.slug === 'blurred-border' ? 'Blurred Border' : post.title,
     description: post.excerpt ?? '',
     tags:
       post.slug === 'time-capsule'
         ? ['Form', 'Material', 'Three.js']
         : post.slug === 'endangered-animal'
           ? ['Form', 'Material']
-          : post.slug === 'creative-inquiry-evergreen'
+          : post.slug === 'blurred-border'
             ? ['Material', 'Sound', 'NFC', 'Mapping']
             : ['Ideation & Prototyping'],
     previewTags: previewTags[post.slug],
