@@ -9,7 +9,7 @@ import { getCatalogEntry } from '../data/catalog'
 import './Blog.css'
 
 // Posts where the line right after an image is styled as a caption
-const captionSlugs = new Set(['develop-by-hand', 'creative-inquiry-evergreen', 'creative-inquiry-physical-map'])
+const captionSlugs = new Set(['develop-by-hand', 'creative-inquiry-evergreen'])
 
 
 /** Splits a post at the heading named in `letterFrom` (full-width ？ counts as ?). */
@@ -150,11 +150,11 @@ export function BlogPostPage() {
                           )
                         },
                       }
-                    : post.slug === 'creative-inquiry-evergreen' || post.slug === 'creative-inquiry-physical-map'
+                    : post.slug === 'creative-inquiry-evergreen'
                       ? {
                           img: ({ src, alt }) => {
                             const url = typeof src === 'string' ? src : ''
-                            const wide = /language-pipeline|three-threads|enclave-cycle|two-levels/.test(url)
+                            const wide = /language-pipeline|layer-drawings|map-hero|map-views|tokens-light/.test(url)
                             return (
                               <img
                                 src={url}

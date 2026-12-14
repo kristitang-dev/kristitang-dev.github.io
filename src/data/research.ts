@@ -90,7 +90,6 @@ export const researchItems: ResearchItem[] = [
         heading: 'The game',
         blocks: [
           { type: 'text', text: 'Together to the Beyond is a cooperative tabletop game built on traditional Chinese three-day funeral customs. A death breaks the order of daily life and can leave the family feeling powerless. Funeral rituals are meant to help the living take back some control, but actually carrying them out is hard. The game puts players inside that tension. In testing, a full game took 30–45 minutes.' },
-          { type: 'text', text: 'We started with Chinese funeral rituals because that is the culture we know best, and the whole journey across the board is built on it. But the game is not only for people who share that background. We invited players from different cultures, and we see this as the first in a possible series of card games, each grounded in a different culture’s rituals around death.' },
           {
             type: 'link',
             href: 'https://drive.google.com/file/d/1oX1FmY2nAELf2Pfpzhg4HnxyR1b3pPpJ/view?usp=sharing',
@@ -101,77 +100,9 @@ export const researchItems: ResearchItem[] = [
             src: '/images/TTTB/web/playing.jpg',
             caption: 'A full table mid-game: the roadmap board, funeral cards with Energy and Money tokens, and the Shichen time tracker.',
           },
-          { type: 'text', label: 'Who you play',text: 'Each player draws an identity card at random: spouse, mom, dad, kid, sibling, relative, close friend or colleague. Each role starts with different amounts of Energy and Money, so not everyone carries the same load. Energy stands for time, physical strength and emotional capacity all at once. Money is your share of the budget.' },
-          {
-            type: 'image',
-            src: '/images/TTTB/web/identity_cards.webp',
-            caption: 'The eight identity cards. The top number on each is starting Energy, the bottom is starting Money.',
-          },
-          { type: 'text', label: 'Balancing the load', text:'Each role’s starting Energy and Money reflects how much that person would usually be willing to contribute to organising a funeral, so close family starts with more than a colleague or relative. Together, the starting tokens cover about 75% of the 30 Energy and 37 Money the roadmap requires, so the family has to recover the rest through rituals. Four of the seven official teams finished.' },
           { type: 'text', label: 'The goal', text:'Everyone wins or loses together. Over three days, the family has to complete the essential rites and guide the deceased through eight stages of the afterlife, from Passing Away at the edge of the board to A New Beginning at the center. If the deceased reaches the center by the morning of Day 3, the family wins. If time runs out first, everyone loses.' },
-          {
-            type: 'image',
-            src: '/images/TTTB/web/stages_progression.png',
-            caption: 'The eight stages of the afterlife journey, drawn from Chinese funeral customs and folk beliefs, spiral inward: Passing Away, Leaving the Body, Setting Out, Receiving Provisions, Following Familiar Sounds, The Final Crossing, Letting Go, and A New Beginning.',
-          },
-          { type: 'text', label: 'Time',text:' The game runs on shichen, the traditional two-hour blocks of the Chinese day. There are 19 turns, from the morning of the death to the funeral procession at dawn on Day 3. After everyone has played, the laser-cut time tracker moves forward one shichen.' },
-          {
-            type: 'table',
-            head: ['Deck', 'Card category', 'Description'],
-            rows: [
-              [{ text: 'Funeral-related (36 cards)', rowSpan: 3 }, 'Afterlife Stage Cards', 'Milestone markers for the eight afterlife stages along the board, from Passing Away to A New Beginning.'],
-              ['Essential Rite Cards', 'Core tasks placed on the map to build the road forward.'],
-              ['Ritual Amplification Cards', 'Ceremonial performances and offerings that move the Deceased miniature forward.'],
-              [{ text: 'Non-funeral-related (18 cards)', rowSpan: 2 }, 'Daily Life & Care Cards', 'Ongoing work, personal obligations and mutual emotional support during the three-day vigil.'],
-              ['Emergency Cards', 'The group must immediately negotiate and pool 3 Energy and 3 Money together.'],
-            ],
-          },
-          { type: 'text', text: 'Funeral tasks. On your turn, you pay Energy and Money to place funeral cards, such as Write a Eulogy, Prepare a Memorial Portrait or Body Transportation. Together they build the road from one afterlife stage to the next, and ritual cards move the deceased forward along it.' },
-          { type: 'text', text: 'Life doesn’t stop. Yellow daily-life cards bring in work, personal obligations and comforting each other. They are optional. Red emergency cards are not: the whole group has to pool 3 Energy and 3 Money to resolve one before the game ends.' },
-          { type: 'text', text: 'Rituals that restore. Lighting a candle recovers 1 Energy, a quiet, grounding moment of mourning. Burning paper money gains 1 Money, standing for the support families gather through offerings.' },
-          { type: 'text', text: 'Every piece is made by hand. The roadmap is the board. Funeral cards are laser-cut, engraved wood, and daily-life and emergency cards are acrylic. I modeled a memorial miniature in Fusion 360 and laser-cut it, and 3D-printed miniatures stand in for the deceased, the altar, the incense burner and the hired chef. We also designed and printed the How to Play guide.' },
-          {
-            type: 'imageGrid',
-            columns: 2,
-            images: [
-              { src: '/images/TTTB/web/sorting_cards.jpg', caption: 'Funeral cards, laser-cut and engraved in wood, build the road between stages.' },
-              { src: '/images/TTTB/web/non_funeral_related_cards.jpg', caption: 'Yellow daily-life cards, like Comforting Others and Dealing with Work, are optional.' },
-              { src: '/images/TTTB/web/buring_spirital_money.jpg', caption: 'Burning paper money, a ritual that earns the family 1 Money.' },
-              { src: '/images/TTTB/web/emergency_cards.jpg', caption: 'Red emergency cards are mandatory. The group pools 3 Energy and 3 Money to resolve one.' },
-            ],
-          },
-          { type: 'text', text: 'Day and night. At lunch and dinner on the first two days, the family has to make a meal offering to the spirit. Miss one, and the deceased cannot move forward that night. Every night, the group decides who stays up to keep the incense burning. Everyone else gets their Energy back in the morning. The vigil keeper does not.' },
-          {
-            type: 'imageGrid',
-            images: [
-              { src: '/images/TTTB/web/moving_thedead_at_night.jpg', caption: 'The deceased moves along the road at night, if the family kept up the offerings.' },
-              { src: '/images/TTTB/web/the_deceased.jpg', caption: 'The deceased miniature.' },
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'How we gathered evidence',
-        blocks: [
-          { type: 'text', label: 'Literature review', text: 'We searched Google Scholar, JSTOR and Web of Science. The biggest lesson was that keywords matter more than the database. “Bereaved” alone returned hundreds of thousands of clinical papers. Pairing a ritual word with a grief word (“death rituals” AND “bereavement process”) finally found the right ones. Our reading fell into four threads.' },
-          { type: 'text', text: 'Some of it looked at what rituals do for the living. Comparing death customs from Melanesia to Siberia to India, E. Bendann found that despite their differences, rituals everywhere help people respond to death and stay connected to the dead. Ralph Houlbrooke’s history of British mourning gave us a Western contrast, helping us separate burdens that seem universal from ones specific to Chinese custom. Stuart Blackburn’s study of Tamil folk cults showed how memorial stones and spoken stories turn a sudden death into something a community can live with. That idea of story as a way to restore order stayed with us.' },
-          { type: 'text', text: 'Some looked at what Chinese funerals cost today. Tong Chee Kiong’s ethnography of Chinese funerals in Singapore documents families spending heavily, even going into debt, and presenting a united front in public while arguing in private over money. It is a large part of why every task in our game costs Money as well as Energy. Lily Kong’s study of urban Asia showed families inventing new rituals as cities run out of space for the dead: watering plants at woodland sites, making offerings online. Constraints change how people mourn, but they rarely stop them.' },
-          { type: 'text', text: 'A third thread treated ritual as connection. Pamela Prickett and Stefan Timmermans found that taking part in funeral rituals can create bonds even between strangers. Their argument that a funeral “must work for all, not just for the closely bereaved” made us ask how players with no shared funeral experience might still find meaning at the same table.' },
-          { type: 'text', text: 'The last asked how games carry values. José Zagal and colleagues warned that in cooperative games one player can end up deciding for everyone, so we gave every role its own resources and choices. Jonas Heide Smith described the pull between personal interest and shared resources in multiplayer games. Mary Flanagan and Helen Nissenbaum argue that a game’s rules express values, whether designers intend it or not. That became the lens for one of our clearest playtest moments, when a team gave the all-night vigil to the colleague simply because the rules made it efficient.' },
-          { type: 'text', label: 'Archives', text: 'At the New York Academy of Medicine, we read books on death customs and funeral costs written between 1914 and 2001. One idea stuck with me: the work of death falls on the living. Those sources also shaped the game directly, like giving each funeral task its own Energy and Money cost and timing the game by day and night.' },
+          { type: 'text', label: 'Who you play',text: 'Each player draws an identity card at random: spouse, mom, dad, kid, sibling, relative, close friend or colleague. Each role starts with different amounts of Energy and Money, so not everyone carries the same load. Energy stands for time, physical strength and emotional capacity all at once. Money is your share of the budget.' },
           { type: 'text', label: 'Playtesting', text: 'Twenty-three adults played across eight sessions of three or four players. The first session was an internal pilot with one player. After each game, players filled in a 2–3 minute private paper survey of nine statements, each rated from −3 (strongly disagree) to +3 (strongly agree). Then they joined a 5–15 minute semi-structured group interview that used leftover cards as optional prompts. We also recorded each game: whether the team finished, the end round, leftover Energy and Money, yellow cards in hand, and facilitator notes. Because the topic is grief, participants were adults who gave informed consent, were identified by codes and could stop at any time. An optional short debrief checked how people were feeling and reminded them they could withdraw their data.' },
-          {
-            type:'image',
-            src: '/images/TTTB/web/cooperative.jpg',
-          },
-          {
-            type: 'imageGrid',
-            images: [
-              { src: '/images/TTTB/web/table_setup.jpg'},
-              { src: '/images/TTTB/web/sticker_survey.jpg' },
-            ],
-          },
-          { type: 'text', label: 'Analysis', text: 'We used a convergent mixed-methods design. Survey answers were treated as ordinal and analysed with medians, the share agreeing, Mann–Whitney U tests and Spearman’s ρ. Interview notes were analysed with reflexive thematic analysis, and each behaviour was tagged as mechanic-, role- or experience-driven, so that findings about the game’s design stayed separate from findings about ritual. The two strands were then compared side by side. With 23 players in eight sessions, all tests are exploratory.' },
         ],
       },
       {
@@ -244,6 +175,80 @@ export const researchItems: ResearchItem[] = [
           { type: 'text', text: 'In the post-game discussions, participants exchanged cultural knowledge, questioned traditional rituals, and explored the relationships between burden, responsibility, cooperation and care. Their differing perspectives show that funeral rituals are complex, and that people hold complex feelings about them. The meaning of a ritual depends not only on the effort it requires, but also on personal relationships, social expectations and the willingness to take part.' },
           { type: 'text', text: 'The value of the project therefore lies not simply in simulating funeral rituals, but in making discussable what usually goes unsaid — what people hesitate to say, or never find time to say, in the days after a death — and in creating an open space where different experiences and perspectives can coexist.' },
           { type: 'note', text: 'These findings come from participants who were not recruited as bereaved and should be read as hypotheses about how ritual demands are perceived and remembered, not as measurements of acute grief. They offer a framework — time and resources, type of work, authenticity and choice, distribution of labour, and knowledge of the ritual script — for future research with bereaved families across cultures, and a reminder that the question is rarely whether to keep a ritual, but who is expected to carry it, and how freely.' },
+        ],
+      },
+      {
+        heading: 'How the game works',
+        blocks: [
+          { type: 'text', text: 'We started with Chinese funeral rituals because that is the culture we know best, and the whole journey across the board is built on it. But the game is not only for people who share that background. We invited players from different cultures, and we see this as the first in a possible series of card games, each grounded in a different culture’s rituals around death.' },
+          {
+            type: 'image',
+            src: '/images/TTTB/web/identity_cards.webp',
+            caption: 'The eight identity cards. The top number on each is starting Energy, the bottom is starting Money.',
+          },
+          { type: 'text', label: 'Balancing the load', text:'Each role’s starting Energy and Money reflects how much that person would usually be willing to contribute to organising a funeral, so close family starts with more than a colleague or relative. Together, the starting tokens cover about 75% of the 30 Energy and 37 Money the roadmap requires, so the family has to recover the rest through rituals. Four of the seven official teams finished.' },
+          {
+            type: 'image',
+            src: '/images/TTTB/web/stages_progression.png',
+            caption: 'The eight stages of the afterlife journey, drawn from Chinese funeral customs and folk beliefs, spiral inward: Passing Away, Leaving the Body, Setting Out, Receiving Provisions, Following Familiar Sounds, The Final Crossing, Letting Go, and A New Beginning.',
+          },
+          { type: 'text', label: 'Time',text:' The game runs on shichen, the traditional two-hour blocks of the Chinese day. There are 19 turns, from the morning of the death to the funeral procession at dawn on Day 3. After everyone has played, the laser-cut time tracker moves forward one shichen.' },
+          {
+            type: 'table',
+            head: ['Deck', 'Card category', 'Description'],
+            rows: [
+              [{ text: 'Funeral-related (36 cards)', rowSpan: 3 }, 'Afterlife Stage Cards', 'Milestone markers for the eight afterlife stages along the board, from Passing Away to A New Beginning.'],
+              ['Essential Rite Cards', 'Core tasks placed on the map to build the road forward.'],
+              ['Ritual Amplification Cards', 'Ceremonial performances and offerings that move the Deceased miniature forward.'],
+              [{ text: 'Non-funeral-related (18 cards)', rowSpan: 2 }, 'Daily Life & Care Cards', 'Ongoing work, personal obligations and mutual emotional support during the three-day vigil.'],
+              ['Emergency Cards', 'The group must immediately negotiate and pool 3 Energy and 3 Money together.'],
+            ],
+          },
+          { type: 'text', text: 'Funeral tasks. On your turn, you pay Energy and Money to place funeral cards, such as Write a Eulogy, Prepare a Memorial Portrait or Body Transportation. Together they build the road from one afterlife stage to the next, and ritual cards move the deceased forward along it.' },
+          { type: 'text', text: 'Life doesn’t stop. Yellow daily-life cards bring in work, personal obligations and comforting each other. They are optional. Red emergency cards are not: the whole group has to pool 3 Energy and 3 Money to resolve one before the game ends.' },
+          { type: 'text', text: 'Rituals that restore. Lighting a candle recovers 1 Energy, a quiet, grounding moment of mourning. Burning paper money gains 1 Money, standing for the support families gather through offerings.' },
+          { type: 'text', text: 'Every piece is made by hand. The roadmap is the board. Funeral cards are laser-cut, engraved wood, and daily-life and emergency cards are acrylic. I modeled a memorial miniature in Fusion 360 and laser-cut it, and 3D-printed miniatures stand in for the deceased, the altar, the incense burner and the hired chef. We also designed and printed the How to Play guide.' },
+          {
+            type: 'imageGrid',
+            columns: 2,
+            images: [
+              { src: '/images/TTTB/web/sorting_cards.jpg', caption: 'Funeral cards, laser-cut and engraved in wood, build the road between stages.' },
+              { src: '/images/TTTB/web/non_funeral_related_cards.jpg', caption: 'Yellow daily-life cards, like Comforting Others and Dealing with Work, are optional.' },
+              { src: '/images/TTTB/web/buring_spirital_money.jpg', caption: 'Burning paper money, a ritual that earns the family 1 Money.' },
+              { src: '/images/TTTB/web/emergency_cards.jpg', caption: 'Red emergency cards are mandatory. The group pools 3 Energy and 3 Money to resolve one.' },
+            ],
+          },
+          { type: 'text', text: 'Day and night. At lunch and dinner on the first two days, the family has to make a meal offering to the spirit. Miss one, and the deceased cannot move forward that night. Every night, the group decides who stays up to keep the incense burning. Everyone else gets their Energy back in the morning. The vigil keeper does not.' },
+          {
+            type: 'imageGrid',
+            images: [
+              { src: '/images/TTTB/web/moving_thedead_at_night.jpg', caption: 'The deceased moves along the road at night, if the family kept up the offerings.' },
+              { src: '/images/TTTB/web/the_deceased.jpg', caption: 'The deceased miniature.' },
+            ],
+          },
+          {
+            type:'image',
+            src: '/images/TTTB/web/cooperative.jpg',
+          },
+          {
+            type: 'imageGrid',
+            images: [
+              { src: '/images/TTTB/web/table_setup.jpg'},
+              { src: '/images/TTTB/web/sticker_survey.jpg' },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How we gathered evidence',
+        blocks: [
+          { type: 'text', label: 'Literature review', text: 'We searched Google Scholar, JSTOR and Web of Science. The biggest lesson was that keywords matter more than the database. “Bereaved” alone returned hundreds of thousands of clinical papers. Pairing a ritual word with a grief word (“death rituals” AND “bereavement process”) finally found the right ones. Our reading fell into four threads.' },
+          { type: 'text', text: 'Some of it looked at what rituals do for the living. Comparing death customs from Melanesia to Siberia to India, E. Bendann found that despite their differences, rituals everywhere help people respond to death and stay connected to the dead. Ralph Houlbrooke’s history of British mourning gave us a Western contrast, helping us separate burdens that seem universal from ones specific to Chinese custom. Stuart Blackburn’s study of Tamil folk cults showed how memorial stones and spoken stories turn a sudden death into something a community can live with. That idea of story as a way to restore order stayed with us.' },
+          { type: 'text', text: 'Some looked at what Chinese funerals cost today. Tong Chee Kiong’s ethnography of Chinese funerals in Singapore documents families spending heavily, even going into debt, and presenting a united front in public while arguing in private over money. It is a large part of why every task in our game costs Money as well as Energy. Lily Kong’s study of urban Asia showed families inventing new rituals as cities run out of space for the dead: watering plants at woodland sites, making offerings online. Constraints change how people mourn, but they rarely stop them.' },
+          { type: 'text', text: 'A third thread treated ritual as connection. Pamela Prickett and Stefan Timmermans found that taking part in funeral rituals can create bonds even between strangers. Their argument that a funeral “must work for all, not just for the closely bereaved” made us ask how players with no shared funeral experience might still find meaning at the same table.' },
+          { type: 'text', text: 'The last asked how games carry values. José Zagal and colleagues warned that in cooperative games one player can end up deciding for everyone, so we gave every role its own resources and choices. Jonas Heide Smith described the pull between personal interest and shared resources in multiplayer games. Mary Flanagan and Helen Nissenbaum argue that a game’s rules express values, whether designers intend it or not. That became the lens for one of our clearest playtest moments, when a team gave the all-night vigil to the colleague simply because the rules made it efficient.' },
+          { type: 'text', label: 'Archives', text: 'At the New York Academy of Medicine, we read books on death customs and funeral costs written between 1914 and 2001. One idea stuck with me: the work of death falls on the living. Those sources also shaped the game directly, like giving each funeral task its own Energy and Money cost and timing the game by day and night.' },
+          { type: 'text', label: 'Analysis', text: 'We used a convergent mixed-methods design. Survey answers were treated as ordinal and analysed with medians, the share agreeing, Mann–Whitney U tests and Spearman’s ρ. Interview notes were analysed with reflexive thematic analysis, and each behaviour was tagged as mechanic-, role- or experience-driven, so that findings about the game’s design stayed separate from findings about ritual. The two strands were then compared side by side. With 23 players in eight sessions, all tests are exploratory.' },
         ],
       },
     ],
