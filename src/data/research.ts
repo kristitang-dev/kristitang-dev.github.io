@@ -64,19 +64,6 @@ export const researchItems: ResearchItem[] = [
             type: 'statement',
             text: 'How do the physical and emotional demands and the social expectations of traditional funeral rituals shape grief in the days immediately after a death?',
           },
-          { type: 'text', text: 'We broke it into three smaller questions.' },
-          {
-            type: 'text',
-            text: 'Load: How do people experience funeral tasks and limited time, money and energy: as burden, as purpose, or both?',
-          },
-          {
-            type: 'text',
-            text: 'Expectations: How do family and cultural expectations shape who does what, and how do people accept, negotiate or resist them?',
-          },
-          {
-            type: 'text',
-            text: 'Cooperation: When does sharing the work feel supportive, and when does it feel like more pressure?',
-          },
         ],
       },
       {
@@ -102,6 +89,19 @@ export const researchItems: ResearchItem[] = [
           },
           { type: 'text', label: 'The goal', text:'Everyone wins or loses together. Over three days, the family has to complete the essential rites and guide the deceased through eight stages of the afterlife, from Passing Away at the edge of the board to A New Beginning at the center. If the deceased reaches the center by the morning of Day 3, the family wins. If time runs out first, everyone loses.' },
           { type: 'text', label: 'Who you play',text: 'Each player draws an identity card at random: spouse, mom, dad, kid, sibling, relative, close friend or colleague. Each role starts with different amounts of Energy and Money, so not everyone carries the same load. Energy stands for time, physical strength and emotional capacity all at once. Money is your share of the budget.' },
+          { type: 'text', label: 'Three smaller questions', text: 'As we designed the game, the survey and the interviews, we broke our question into three smaller ones.' },
+          {
+            type: 'text',
+            text: 'Load: How do people experience funeral tasks and limited time, money and energy: as burden, as purpose, or both?',
+          },
+          {
+            type: 'text',
+            text: 'Expectations: How do family and cultural expectations shape who does what, and how do people accept, negotiate or resist them?',
+          },
+          {
+            type: 'text',
+            text: 'Cooperation: When does sharing the work feel supportive, and when does it feel like more pressure?',
+          },
           { type: 'text', label: 'Playtesting', text: 'Twenty-three adults played across eight sessions of three or four players. The first session was an internal pilot with one player. After each game, players filled in a 2–3 minute private paper survey of nine statements, each rated from −3 (strongly disagree) to +3 (strongly agree). Then they joined a 5–15 minute semi-structured group interview that used leftover cards as optional prompts. We also recorded each game: whether the team finished, the end round, leftover Energy and Money, yellow cards in hand, and facilitator notes. Because the topic is grief, participants were adults who gave informed consent, were identified by codes and could stop at any time. An optional short debrief checked how people were feeling and reminded them they could withdraw their data.' },
         ],
       },

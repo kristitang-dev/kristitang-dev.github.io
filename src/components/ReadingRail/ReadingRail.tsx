@@ -17,6 +17,7 @@ type ReadingRailProps = {
 }
 
 const NAV_OFFSET = 72 // nav height plus breathing room, in px
+const NAME_LINGER = 5000 // how long the section name stays after scrolling stops, in ms
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -34,6 +35,8 @@ export function ReadingRail({ targetRef, headingSelector, back, darkSelector }: 
   const [railDark, setRailDark] = useState(false)
   const [backDark, setBackDark] = useState(false)
   const [atFooter, setAtFooter] = useState(false)
+  const [overMedia, setOverMedia] = useState(false)
+  const [scrolling, setScrolling] = useState(false)
   const railRef = useRef<HTMLElement>(null)
   const backRef = useRef<HTMLAnchorElement>(null)
   const frame = useRef(0)
@@ -86,6 +89,22 @@ export function ReadingRail({ targetRef, headingSelector, back, darkSelector }: 
       setAtFooter(footer.getBoundingClientRect().top < rail.getBoundingClientRect().bottom + 24)
     }
 
+    // Hide the current section's name while a wide picture sits behind it.
+    const label = rail?.querySelectorAll('.reading-rail__label')[current]?.getBoundingClientRect()
+    const media = targetRef.current?.querySelectorAll('img, video, iframe, canvas') ?? []
+    setOverMedia(
+      label != null &&
+        Array.from(media).some((el) => {
+          const box = el.getBoundingClientRect()
+          return (
+            box.right > label.left - 8 &&
+            box.left < label.right &&
+            box.bottom > label.top - 8 &&
+            box.top < label.bottom + 8
+          )
+        }),
+    )
+
     if (darkSelector) {
       const darks = Array.from(document.querySelectorAll(darkSelector)).map((el) =>
         el.getBoundingClientRect(),
@@ -99,7 +118,7 @@ export function ReadingRail({ targetRef, headingSelector, back, darkSelector }: 
       setRailDark(over(railRef.current))
       setBackDark(over(backRef.current))
     }
-  }, [range, ticks, darkSelector])
+  }, [range, ticks, darkSelector, targetRef])
 
   // Re-measure when the article changes size (images loading, fonts, resize).
   useEffect(() => {
@@ -135,6 +154,21 @@ export function ReadingRail({ targetRef, headingSelector, back, darkSelector }: 
     }
   }, [update])
 
+  // The section name shows while scrolling, then fades once the reader settles.
+  useEffect(() => {
+    let timer = 0
+    const onScroll = () => {
+      setScrolling(true)
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => setScrolling(false), NAME_LINGER)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
   const jumpTo = (tick: Tick) => {
     const y = tick.el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET
     window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
@@ -162,7 +196,7 @@ export function ReadingRail({ targetRef, headingSelector, back, darkSelector }: 
 
       <nav
         ref={railRef}
-        className={`reading-rail${railDark ? ' is-dark' : ''}${atFooter ? ' is-away' : ''}`}
+        className={`reading-rail${railDark ? ' is-dark' : ''}${atFooter ? ' is-away' : ''}${scrolling ? ' is-scrolling' : ''}${overMedia ? ' is-over-media' : ''}`}
         aria-label="Sections"
       >
         <div className="reading-rail__track">

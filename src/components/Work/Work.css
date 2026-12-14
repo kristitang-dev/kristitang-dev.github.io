@@ -230,8 +230,8 @@
   gap: 2.5rem 1.5rem;
 }
 
-/* Tablet: two columns. Paloma:l is tall on the left, with GrainTwin and SoMo
-   stacked beside it. The two big projects share the row below. */
+/* Tablet: two columns. The two big projects share the first row. Below them,
+   Paloma:l is tall on the left, with GrainTwin and SoMo stacked beside it. */
 @media (min-width: 769px) {
   .work__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -239,28 +239,28 @@
 
   .work-card--tall {
     grid-column: 1;
-    grid-row: 1 / span 2;
+    grid-row: 2 / span 2;
     align-self: stretch;
   }
 
   .work-card--a {
     grid-column: 2;
-    grid-row: 1;
+    grid-row: 2;
   }
 
   .work-card--b {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: 3;
   }
 
   .work-card--c {
     grid-column: 1;
-    grid-row: 3;
+    grid-row: 1;
   }
 
   .work-card--d {
     grid-column: 2;
-    grid-row: 3;
+    grid-row: 1;
   }
 
   /* The tall card's picture stretches so the card ends level with the two
@@ -293,12 +293,12 @@
   }
 }
 
-/* Desktop: two rows. Twenty-four equal columns: the small row is 6 + 9 + 9
- * and the big row is 12 + 12. The three small pictures have shapes that match
+/* Desktop: two rows. Twenty-four equal columns: the big row is 12 + 12
+ * and the small row is 6 + 9 + 9. The three small pictures have shapes that match
  * their column widths, so they come out the same height.
  *
- *   [tall]  [a ····]  [b ····]
  *   [c ···········]   [d ···········]
+ *   [tall]  [a ····]  [b ····]
  */
 @media (min-width: 1025px) {
   .work__grid {
@@ -309,28 +309,28 @@
 
   .work-card--tall {
     grid-column: 1 / span 6;
-    grid-row: 1;
+    grid-row: 2;
     align-self: start;
   }
 
   .work-card--a {
     grid-column: 7 / span 9;
-    grid-row: 1;
+    grid-row: 2;
   }
 
   .work-card--b {
     grid-column: 16 / span 9;
-    grid-row: 1;
+    grid-row: 2;
   }
 
   .work-card--c {
     grid-column: 1 / span 12;
-    grid-row: 2;
+    grid-row: 1;
   }
 
   .work-card--d {
     grid-column: 13 / span 12;
-    grid-row: 2;
+    grid-row: 1;
   }
 
   .work-card--tall .work-card__media-link {
@@ -362,14 +362,14 @@
     row-gap: 0;
   }
 
-  .work-card--tall,
-  .work-card--a,
-  .work-card--b {
+  .work-card--c,
+  .work-card--d {
     grid-row: 1 / span 6;
   }
 
-  .work-card--c,
-  .work-card--d {
+  .work-card--tall,
+  .work-card--a,
+  .work-card--b {
     grid-row: 7 / span 6;
     margin-top: 3.5rem;
   }

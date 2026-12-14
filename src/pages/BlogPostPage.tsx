@@ -154,7 +154,7 @@ export function BlogPostPage() {
                       ? {
                           img: ({ src, alt }) => {
                             const url = typeof src === 'string' ? src : ''
-                            const wide = /language-pipeline|layer-drawings|map-hero|map-views|tokens-light/.test(url)
+                            const wide = /language-pipeline|layer-drawings|map-hero|tokens-light/.test(url)
                             return (
                               <img
                                 src={url}

@@ -83,7 +83,8 @@
   outline: none;
 }
 
-/* Section name, to the left of its tick: shown only on hover/focus. */
+/* Section name, to the left of its tick: the current section's shows while
+   scrolling and fades when the reader settles; any shows on hover/focus. */
 .reading-rail__label {
   position: absolute;
   right: calc(100% + 0.15rem);
@@ -94,13 +95,32 @@
   font-size: 0.625rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* Long names wrap to a second line instead of being cut off. */
+  width: max-content;
+  line-height: 1.4;
+  text-wrap: balance;
   color: var(--rail-mid);
   opacity: 0;
   transform: translateX(0.25rem);
   transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
   pointer-events: none;
+}
+
+.reading-rail.is-scrolling .is-active .reading-rail__label {
+  opacity: 1;
+  transform: none;
+  color: var(--red-500);
+}
+
+/* A wide picture is behind the name: leave just the tick (hover still works). */
+.reading-rail.is-over-media .reading-rail__tick.is-active:not(:hover):not(:focus-visible) .reading-rail__label {
+  opacity: 0;
+}
+
+/* While another tick is hovered, only its name shows, so names never overlap. */
+.reading-rail .reading-rail__track:has(.reading-rail__tick:hover) .is-active:not(:hover) .reading-rail__label,
+.reading-rail .reading-rail__track:has(.reading-rail__tick:focus-visible) .is-active:not(:focus-visible):not(:hover) .reading-rail__label {
+  opacity: 0;
 }
 
 .reading-rail__tick:hover .reading-rail__label,

@@ -105,19 +105,18 @@ export interface WorkItem {
 }
 
 /**
- * Where a featured card sits in the homepage layout: three small cards share
- * the first row, then the two big projects share the second with larger
- * pictures.
+ * Where a featured card sits in the homepage layout: the two big projects share
+ * the first row with larger pictures, then three small cards share the second.
  *
- *   [tall]  [a ····]  [b ····]
  *   [c ···········]   [d ···········]
+ *   [tall]  [a ····]  [b ····]
  */
 export type FeaturedSlot = 'tall' | 'a' | 'b' | 'c' | 'd'
 
 /** Featured Work in reading order. Each position has a slot, in this order. */
-const featuredWorkIds = ['paloma', 'graintwin', 'somo', 'lens-of-bias', 'nutrisynth']
+const featuredWorkIds = ['lens-of-bias', 'nutrisynth', 'paloma', 'graintwin', 'somo']
 
-const featuredSlots: FeaturedSlot[] = ['tall', 'a', 'b', 'c', 'd']
+const featuredSlots: FeaturedSlot[] = ['c', 'd', 'tall', 'a', 'b']
 
 export function getCategoryLabels(item: WorkItem): string[] {
   return item.categories.map((id) => workCategoryLabels[id])

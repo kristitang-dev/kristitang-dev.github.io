@@ -69,9 +69,17 @@ Light Experiments
 
 The color of a token stands for a language. We chose acrylic because it lets light through, so the colors reach past the edges of the discs and mix with the layers below. Where they overlap, it gets harder to say where one ends and the next begins.
 
-![Two views of the finished map: upright in red light, and lying flat in blue light](/images/garden/creative-inquiry-physical-map/map-views.jpg)
+![The finished map, upright in red light](/images/garden/creative-inquiry-physical-map/map-finished.jpg)
 
 The finished map
+
+## Where It Led
+
+We started with one question: could we hear a neighborhood's border?
+
+Along the way, our assumptions were challenged, about geography, language and cultural identity. Little Italy looks Italian, but we barely heard Italian there. And at one corner on Grand Street, we heard four languages at once.
+
+So our project became a way to explore those relationships: not to decide where one neighborhood ends and the next begins, but to let people hear where they overlap.
 
 <!-- Run command and sample output, hidden for now
 
