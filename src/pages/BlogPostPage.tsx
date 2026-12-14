@@ -12,10 +12,10 @@ import './Blog.css'
 const captionSlugs = new Set(['develop-by-hand', 'blurred-border'])
 
 // Old post addresses that people may still have, and where they went
-const movedSlugs: Record<string, string> = {
-  'creative-inquiry-evergreen': 'blurred-border',
-  'creative-inquiry-physical-map': 'blurred-border',
-}
+const movedSlugs = new Map([
+  ['creative-inquiry-evergreen', 'blurred-border'],
+  ['creative-inquiry-physical-map', 'blurred-border'],
+])
 
 
 /** Splits a post at the heading named in `letterFrom` (full-width ？ counts as ?). */
@@ -55,8 +55,9 @@ export function BlogPostPage() {
     window.scrollTo(0, 0)
   }, [id, slug])
 
-  if (id && slug && !post && Object.hasOwn(movedSlugs, slug)) {
-    return <Navigate to={`/garden/${id}/${movedSlugs[slug]}`} replace />
+  const movedTo = slug && !post ? movedSlugs.get(slug) : undefined
+  if (id && movedTo) {
+    return <Navigate to={`/garden/${id}/${movedTo}`} replace />
   }
 
   if (!series?.blog || !post) {
