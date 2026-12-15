@@ -33,14 +33,14 @@ export const researchItems: ResearchItem[] = [
     id: 'together-to-the-beyond',
     title: 'Together to the Beyond: Researching Grief Through a Game',
     kind: 'design-research',
-    period: 'Sep 2026 – present',
-    sortDate: '2026-11',
+    period: 'Sep 2026 – Dec 2026',
+    sortDate: '2026-12',
     description:
       'A cooperative board game used as a research tool to ask how the work of traditional funeral rituals shapes acute grief.',
     lead:
       'Funerals are supposed to help us grieve. But what if all the work of a funeral makes grief harder?',
     tags: ['Research through Design', 'Game Design', 'Grief & Ritual'],
-    status: 'in-progress',
+    status: 'ready',
     image: '/images/TTTB/web/cover.jpg',
     galleryTitle: 'More from the playtests',
     gallery: [
@@ -88,6 +88,12 @@ export const researchItems: ResearchItem[] = [
             caption: 'A full table mid-game: the roadmap board, funeral cards with Energy and Money tokens, and the Shichen time tracker.',
           },
           { type: 'text', label: 'The goal', text:'Everyone wins or loses together. Over three days, the family has to complete the essential rites and guide the deceased through eight stages of the afterlife, from Passing Away at the edge of the board to A New Beginning at the center. If the deceased reaches the center by the morning of Day 3, the family wins. If time runs out first, everyone loses.' },
+          {
+            type: 'image',
+            src: '/images/TTTB/web/Successful.mp4',
+            scale: 0.8,
+            caption: 'Reaching the center by the morning of Day 3 means the family wins.',
+          },
           { type: 'text', label: 'Who you play',text: 'Each player draws an identity card at random: spouse, mom, dad, kid, sibling, relative, close friend or colleague. Each role starts with different amounts of Energy and Money, so not everyone carries the same load. Energy stands for time, physical strength and emotional capacity all at once. Money is your share of the budget.' },
           { type: 'text', label: 'Three smaller questions', text: 'As we designed the game, the survey and the interviews, we broke our question into three smaller ones.' },
           {
@@ -194,6 +200,12 @@ export const researchItems: ResearchItem[] = [
           },
           { type: 'text', label: 'Time',text:' The game runs on shichen, the traditional two-hour blocks of the Chinese day. There are 19 turns, from the morning of the death to the funeral procession at dawn on Day 3. After everyone has played, the laser-cut time tracker moves forward one shichen.' },
           {
+            type: 'image',
+            src: '/images/TTTB/web/RollingDial.mp4',
+            scale: 0.8,
+            caption: 'After everyone has played, the laser-cut time tracker moves forward one shichen.',
+          },
+          {
             type: 'table',
             head: ['Deck', 'Card category', 'Description'],
             rows: [
@@ -205,6 +217,15 @@ export const researchItems: ResearchItem[] = [
             ],
           },
           { type: 'text', text: 'Funeral tasks. On your turn, you pay Energy and Money to place funeral cards, such as Write a Eulogy, Prepare a Memorial Portrait or Body Transportation. Together they build the road from one afterlife stage to the next, and ritual cards move the deceased forward along it.' },
+          {
+            type: 'imageGrid',
+            columns: 2,
+            fit: 'width',
+            images: [
+              { src: '/images/TTTB/web/TogetherFinish.mp4', caption: 'Players place funeral cards together to build the road between stages.' },
+              { src: '/images/TTTB/web/DeceasedMove.mp4', caption: 'Ritual cards move the deceased miniature forward along the road.' },
+            ],
+          },
           { type: 'text', text: 'Life doesn’t stop. Yellow daily-life cards bring in work, personal obligations and comforting each other. They are optional. Red emergency cards are not: the whole group has to pool 3 Energy and 3 Money to resolve one before the game ends.' },
           { type: 'text', text: 'Rituals that restore. Lighting a candle recovers 1 Energy, a quiet, grounding moment of mourning. Burning paper money gains 1 Money, standing for the support families gather through offerings.' },
           { type: 'text', text: 'Every piece is made by hand. The roadmap is the board. Funeral cards are laser-cut, engraved wood, and daily-life and emergency cards are acrylic. I modeled a memorial miniature in Fusion 360 and laser-cut it, and 3D-printed miniatures stand in for the deceased, the altar, the incense burner and the hired chef. We also designed and printed the How to Play guide.' },

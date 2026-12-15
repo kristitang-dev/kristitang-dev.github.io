@@ -11,12 +11,14 @@ import type { KristiAvatar } from './KristiAvatar'
  * is scaled to match. Typing at the desk is her default: she first appears there and spends most of her
  * time there. Between long typing stretches she briefly browses the bookcase, or now and then trips on
  * the desk's corner, lies there a moment and fades; after either she goes back to typing.
- * She fades away while the visitor is using the room's objects.
+ * She stays wherever she is (and swivels with the chair) while the visitor points at the room.
  * A small Animator-style panel lets the visitor pin a state; Exit hands her back to the shuffle.
  * At the chair she rides on the chair pivot (seat centre, foot of the legs), facing the desk (-z).
  */
 const AVATAR_SCALE = 1.2
 const AVATAR_SEAT = { y: -0.03, z: -0.01 }
+const CHAIR_SWING = -0.72         // how far the empty chair swings towards the visitor (radians)
+const CHAIR_SWING_SEATED = -0.3   // and with her sitting in it
 const CHAIR_TUCK = 0.72   // chair pulled in so her hands reach the laptop
 /** In front of the bookcase's open (+x) side, facing it; her hands stay ~0.25 m off the shelves. */
 const AVATAR_BOOKCASE = { x: 0.17, z: 0.34, turn: -Math.PI / 2 }
@@ -38,12 +40,11 @@ const AVATAR_SNAPS = [
 type AvatarSnap = (typeof AVATAR_SNAPS)[number]['id']
 const ANIMATOR_ROWS = [12, 35, 58]   // centre y (px) of each state node in the panel
 const TRIP_LIE_STILL = 1.2   // seconds she stays down after the clip ends, before fading
-const AVATAR_TYPING = [40, 75] as const // seconds typing per stretch, random within (her default)
+const AVATAR_TYPING = [60, 100] as const // seconds typing per stretch, random within (her default)
 const AVATAR_SHOWN = [10, 16] as const   // seconds for a browsing break
-const AVATAR_AWAY = [3, 6] as const      // seconds gone before she's back typing
-const AVATAR_BEFORE_BREAK = [10, 18] as const   // seconds gone after typing, before a break shows
-const AVATAR_COMEBACK = 2.5   // gone at least this long after the visitor stops interacting
-const AVATAR_FIRST_DELAY = 5  // seconds after the room loads before her first appearance
+const AVATAR_AWAY = [1.2, 2] as const    // seconds gone before she's back typing
+const AVATAR_BEFORE_BREAK = [1.2, 2] as const   // seconds gone after typing, before a break shows
+const AVATAR_FIRST_DELAY = 1  // seconds after the room loads before her first appearance
 const DESK_DROP = 0.06    // lower the desk (and what's on it) so her typing hands clear the top
 /** Props shrunk to the same 1.2x scale (they were modelled about twice too big next to her). */
 const LAPTOP_SCALE = 0.55
@@ -193,6 +194,24 @@ function pivotParts(root: THREE.Object3D, test: (name: string) => boolean) {
   root.parent.add(pivot)
   for (const part of parts) pivot.attach(part)
   return pivot
+}
+
+/** A small mouse (a flattened dome with a button split and a wheel), its base sitting at y = 0. */
+function buildMouse() {
+  const group = new THREE.Group()
+  const shell = new THREE.MeshStandardMaterial({ color: 0xeef0f4, roughness: 0.55, metalness: 0.05 })
+  const dark = new THREE.MeshStandardMaterial({ color: 0x4a4a52, roughness: 0.6 })
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), shell)
+  body.scale.set(0.042, 0.03, 0.07)
+  group.add(body)
+  // the split between the two buttons, and the wheel, both on the dome's top towards the front (-z)
+  const split = new THREE.Mesh(new THREE.BoxGeometry(0.0026, 0.002, 0.04), dark)
+  split.position.set(0, 0.0295, -0.03)
+  group.add(split)
+  const wheel = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.005, 0.014), dark)
+  wheel.position.set(0, 0.0295, -0.026)
+  group.add(wheel)
+  return group
 }
 
 export function HeroScene() {
@@ -469,32 +488,29 @@ export function HeroScene() {
       rewindBooks(time + seconds)
     }
 
-    // she also steps out while the visitor is busy with the room, and returns no sooner than
-    // AVATAR_COMEBACK after (to her pinned state, if there is one)
+    // She never vanishes because the visitor is pointing at the room (that read as a bug): wherever she is,
+    // she stays until her own stretch ends. Busy only holds back her trips away from the chair, so the
+    // bookcase and the fallen books aren't playing while the visitor is mid-click.
     const updateAvatar = (time: number, busy: boolean) => {
       if (!avatar) return
-      if (busy) {
-        if (avatarShown) {
-          lastSnap = null   // interrupted: come back typing, after the short gap
-          hideAvatar(time, 0.3)
-        }
-        avatarUntil = Math.max(avatarUntil, time + AVATAR_COMEBACK)
-      }
+      // her next stop is the chair (typing is always what follows a break), which is safe to show while busy
+      const returningToChair = pinnedSnap ? pinnedSnap === 'chair' : lastSnap !== 'chair'
       if (exitRequested) {
         exitRequested = false
         if (avatarShown) hideAvatar(time, 0.6)
-      } else if (requestedSnap && !busy) {
+      } else if (requestedSnap) {
         showAvatar(time, requestedSnap)
         requestedSnap = null
       } else if (avatarShown && time > avatarUntil) {
         hideAvatar(time, 0.9)
-      } else if (!avatarShown && !busy && time > avatarUntil && avatar.opacity() === 0) {
+      } else if (!avatarShown && time > avatarUntil && avatar.opacity() === 0 && (!busy || returningToChair)) {
         showAvatar(time, pinnedSnap ?? randomSnap())
       }
       markAnimator(avatarShown ? avatarSnap : null)
     }
     let chairPivot: THREE.Group | null = null
     let laptopPivot: THREE.Group | null = null
+    let mouse: THREE.Group | null = null
     let chairSpin = 0
     let laptopLift = 0
     let cameraLift = 0
@@ -689,6 +705,17 @@ export function HeroScene() {
       pushDrop(chairPivot, 0.26, 1.15)
       pushDrop(laptopPivot, 0.16, 1.7, 'y', 1.05)
       pushDrop(cameraRig, 0.22, 1.6, 'y', 1)
+
+      // a mouse just past the laptop's right edge (+x), where her right hand strays off the keys
+      if (laptopPivot?.parent) {
+        const laptopBox = new THREE.Box3().setFromObject(laptopPivot)
+        mouse = buildMouse()
+        mouse.position.set(laptopBox.max.x + 0.12, laptopBox.min.y, (laptopBox.min.z + laptopBox.max.z) / 2 - 0.04)
+        mouse.scale.setScalar(0.75)
+        mouse.rotation.y = -0.18
+        laptopPivot.parent.add(mouse)
+        pushDrop(mouse, 0.2, 1.5, 'y', 1)
+      }
 
       const box = new THREE.Box3().setFromObject(model)
       const center = box.getCenter(new THREE.Vector3())
@@ -932,7 +959,10 @@ export function HeroScene() {
       // Cap the step so the avatar doesn't jump after a pause.
       avatar?.update(Math.min(time - lastTime, 0.1))
       lastTime = time
-      const chairGoal = (hovered === 'About' ? -0.72 : 0) + (reduceMotion ? 0 : Math.sin(time * 0.85) * 0.04)
+      // The chair swings towards the visitor when About is pointed at. With her in it the swing is gentler:
+      // she turns with the chair, and a half turn would take her hands off the laptop and her knees into the desk.
+      const seated = avatarShown && avatarSnap === 'chair'
+      const chairGoal = (hovered === 'About' ? (seated ? CHAIR_SWING_SEATED : CHAIR_SWING) : 0) + (reduceMotion ? 0 : Math.sin(time * 0.85) * 0.04)
       const laptopGoal = hovered === 'Work' || spatial.activeOverlay === 'laptop' ? 0.22 : 0
       const cameraGoal = cameraHover || spatial.activeOverlay === 'camera' ? 0.22 : 0
       const bookGoal = hovered === 'Bookshelf' || spatial.activeOverlay === 'bookshelf' ? 1 : 0

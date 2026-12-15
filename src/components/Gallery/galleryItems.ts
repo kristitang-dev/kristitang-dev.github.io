@@ -23,6 +23,8 @@ export type GalleryCard = {
   categories?: WorkCategoryId[]
   /** Smaller, and drifts a little more loosely than the main orbit. */
   quiet?: boolean
+  /** YYYY-MM[-DD]. Not shown; the gallery lists newest first by it. */
+  sortDate?: string
 }
 
 const kindLabel: Record<string, string> = {
@@ -34,6 +36,12 @@ const kindLabel: Record<string, string> = {
 }
 
 const quiet = new Set(['somo', 'bubblebright'])
+
+/** Sandbox pieces carry no date of their own; these are when the coursework was made. */
+const sandboxDates: Record<string, string> = {
+  'time-space-clock': '2026-10-18',
+  halftone: '2026-10-08',
+}
 
 const previewTags: Record<string, string[]> = {
   graintwin: ['Human–Machine Interaction', 'MR', 'Apple Vision Pro'],
@@ -48,6 +56,7 @@ const previewTags: Record<string, string[]> = {
   'time-space-clock': ['P5.js'],
   halftone: ['Material'],
   'vision-to-physics-paper': ['Unreal Engine', 'Synthetic data'],
+  'together-to-the-beyond': ['Game', 'Research'],
 }
 
 const sortFromTag: Record<string, string> = {
@@ -84,13 +93,17 @@ const heroGallery: Record<string, { still: string; motion?: string }> = {
   'lens-of-bias': {
     still: '/images/herogallery/Trimmed_Through.gif',
   },
+  // The laser-cut time dial turning, small enough for a card (the case study has the full clips).
+  'together-to-the-beyond': {
+    still: '/images/TTTB/web/card-preview.gif',
+  },
 }
 
 const studioPosts = ['blurred-border', 'endangered-animal', 'time-capsule']
   .map((slug) => getPost('ideation-prototyping', slug))
   .filter((post) => post != null)
 
-export const galleryCards: GalleryCard[] = [
+const unsortedCards: GalleryCard[] = [
   ...workItems.map((item) => ({
     id: item.id,
     title: item.title,
@@ -103,6 +116,7 @@ export const galleryCards: GalleryCard[] = [
     categories: item.categories,
     to: `/work/${item.id}`,
     quiet: quiet.has(item.id),
+    sortDate: item.sortDate,
   })),
   ...sandboxEntries.map((entry) => ({
     id: entry.id,
@@ -118,6 +132,7 @@ export const galleryCards: GalleryCard[] = [
     preview: entry.image ? undefined : entry.preview,
     to: `/garden/${entry.id}`,
     quiet: quiet.has(entry.id),
+    sortDate: sandboxDates[entry.id],
   })),
   ...studioPosts.map((post) => ({
     id: post.slug,
@@ -141,6 +156,7 @@ export const galleryCards: GalleryCard[] = [
           : post.cover,
     contain: post.slug === 'endangered-animal',
     to: `/garden/${post.series}/${post.slug}`,
+    sortDate: post.sortDate,
   })),
   // Research pieces that also belong with the projects.
   ...researchItems
@@ -157,8 +173,27 @@ export const galleryCards: GalleryCard[] = [
       image: item.image,
       motion: '/images/v2p/charactersintheroom.gif',
       to: `/research/${item.id}`,
+      sortDate: item.sortDate,
+    })),
+  ...researchItems
+    .filter((item) => item.id === 'together-to-the-beyond')
+    .map((item) => ({
+      id: item.id,
+      title: 'Together to the Beyond',
+      description: item.description,
+      tags: item.tags,
+      previewTags: previewTags[item.id],
+      sorts: sortsFor(item.id),
+      image: heroGallery[item.id]?.still ?? item.image,
+      to: `/research/${item.id}`,
+      sortDate: item.sortDate,
     })),
 ]
+
+/** Newest first. Array#sort is stable, so equal dates keep the order they were listed in above. */
+export const galleryCards: GalleryCard[] = [...unsortedCards].sort((a, b) =>
+  (b.sortDate ?? '').localeCompare(a.sortDate ?? ''),
+)
 
 export function getGalleryCard(id: string) {
   return galleryCards.find((card) => card.id === id)

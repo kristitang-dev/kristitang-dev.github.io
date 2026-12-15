@@ -25,6 +25,56 @@ function renderInlineBold(text: string): ReactNode {
   )
 }
 
+/**
+ * A short looping clip that stands in for a GIF: silent, inline, and only fetched once it is
+ * near the screen. With reduced motion it shows the first frame with play controls instead.
+ */
+function LoopVideo({ src, alt, className }: { src: string; alt: string; className?: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [near, setNear] = useState(false)
+  const still =
+    typeof window !== 'undefined' &&
+    !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io: IntersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        // Re-check after the layout settles: images above load in late and push this down.
+        if (entry.isIntersecting)
+          window.setTimeout(() => {
+            if (el.getBoundingClientRect().top < window.innerHeight + 300) setNear(true)
+            else io.observe(el)
+          }, 600)
+      },
+      { rootMargin: '300px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <video
+      ref={ref}
+      className={className}
+      // reserves the frame's height before the clip loads, so the page doesn't collapse and
+      // trigger every clip at once (all the clips are 16:9)
+      style={{ aspectRatio: '16 / 9' }}
+      src={near ? src : undefined}
+      aria-label={alt}
+      muted
+      loop
+      playsInline
+      autoPlay={!still}
+      controls={still}
+      preload="metadata"
+    />
+  )
+}
+
+const isVideo = (src: string) => /\.(mp4|webm)$/i.test(src)
+
 export type DetailSectionBlock =
   /** label: optional small mono heading above the paragraph (e.g. a method name) */
   | { type: 'text'; text: string; label?: string }
@@ -577,11 +627,20 @@ function DetailSectionView({ section }: { section: DetailSection }) {
             >
               {block.images.map((figure) => (
                 <figure key={figure.src} className="detail-section__grid-item">
-                  <img
-                    src={figure.src}
-                    alt={figure.caption ?? ''}
-                    className="detail-section__grid-image"
-                  />
+                  {isVideo(figure.src) ? (
+                    <LoopVideo
+                      src={figure.src}
+                      alt={figure.caption ?? ''}
+                      className="detail-section__grid-image"
+                    />
+                  ) : (
+                    <img
+                      loading="lazy"
+                      src={figure.src}
+                      alt={figure.caption ?? ''}
+                      className="detail-section__grid-image"
+                    />
+                  )}
                   {figure.caption && (
                     <figcaption className="detail-section__caption">
                       {figure.caption}
@@ -730,11 +789,20 @@ function DetailSectionView({ section }: { section: DetailSection }) {
             {block.zoom ? (
               <ZoomableImage src={block.src} alt={block.caption ?? ''} />
             ) : (
-              <img
-                src={block.src}
-                alt={block.caption ?? ''}
-                className="detail-section__image"
-              />
+              isVideo(block.src) ? (
+                <LoopVideo
+                  src={block.src}
+                  alt={block.caption ?? ''}
+                  className="detail-section__image"
+                />
+              ) : (
+                <img
+                  loading="lazy"
+                  src={block.src}
+                  alt={block.caption ?? ''}
+                  className="detail-section__image"
+                />
+              )
             )}
             {block.caption && (
               <figcaption className="detail-section__caption">
