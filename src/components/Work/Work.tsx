@@ -12,12 +12,24 @@ function WorkCard({ item, slot }: { item: WorkItem; slot: FeaturedSlot }) {
           className="work-card__media-link"
         >
           <div className="work-card__media">
-            <img
-              src={item.cardImage ?? item.image}
-              alt=""
-              className="work-card__image"
-              loading="lazy"
-            />
+            {/\.(mp4|webm)$/i.test(item.cardImage ?? item.image) ? (
+              <video
+                src={item.cardImage ?? item.image}
+                className="work-card__image"
+                muted
+                loop
+                autoPlay
+                playsInline
+                aria-hidden="true"
+              />
+            ) : (
+              <img
+                src={item.cardImage ?? item.image}
+                alt=""
+                className="work-card__image"
+                loading="lazy"
+              />
+            )}
           </div>
         </Link>
 

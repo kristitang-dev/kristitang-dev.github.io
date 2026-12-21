@@ -1134,6 +1134,11 @@
   color: var(--grey-900, #1a1a1f);
 }
 
+/* On the dark band the bold words must be light, not ink. */
+.detail-section--dark .detail-section__strong {
+  color: #fff;
+}
+
 /* Data table inside a section */
 .detail-section__table-wrap {
   margin: 1.25rem 0 1.75rem;
@@ -1198,4 +1203,17 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--grey-500);
+}
+
+.detail-section__sketch {
+  container-type: inline-size;
+  margin: 1.25rem 0;
+}
+
+.detail-section__sketch iframe {
+  display: block;
+  width: 100%;
+  /* 16:9 drawing plus the 56px strip with the chairs */
+  height: calc(56.25cqw + 56px);
+  border: 0;
 }

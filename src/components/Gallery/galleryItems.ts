@@ -46,6 +46,7 @@ const sandboxDates: Record<string, string> = {
 const previewTags: Record<string, string[]> = {
   graintwin: ['Human–Machine Interaction', 'MR', 'Apple Vision Pro'],
   paloma: ['Figma', 'Video'],
+  'pull-up-a-chair': ['P5.js', 'OpenCV'],
   'endangered-animal': ['Material'],
   'blurred-border': ['Material'],
   'lens-of-bias': ['VR', 'Game', 'Unreal Engine'],
@@ -85,6 +86,9 @@ const heroGallery: Record<string, { still: string; motion?: string }> = {
   paloma: {
     still: '/images/paloma/paloma-cover.jpg',
     motion: '/images/herogallery/paloma-reply.gif',
+  },
+  'pull-up-a-chair': {
+    still: '/images/pullachair/scene7.mp4',
   },
   // No static cover: the GIF is the card image, so it plays by default.
   nutrisynth: {

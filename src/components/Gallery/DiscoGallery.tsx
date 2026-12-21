@@ -54,7 +54,11 @@ export function ProjectTile({ item, onOpen }: { item: GalleryCard; onOpen?: (to:
           />
         ) : (
           <>
-            <img className={item.contain ? 'is-contain' : undefined} src={item.image} alt="" draggable={false} />
+            {/\.(mp4|webm)$/i.test(item.image ?? '') ? (
+              <video src={item.image} muted loop autoPlay playsInline aria-hidden="true" />
+            ) : (
+              <img className={item.contain ? 'is-contain' : undefined} src={item.image} alt="" draggable={false} />
+            )}
             {item.motion && showMotion && (
               <img className="disco-card__motion" src={item.motion} alt="" draggable={false} />
             )}

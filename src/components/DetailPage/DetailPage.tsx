@@ -90,6 +90,8 @@ export type DetailSectionBlock =
       zoom?: boolean
     }
   | { type: 'code'; code: string; label?: string }
+  /** A live page (e.g. a p5 sketch) in a 16:9 frame with a control strip under it */
+  | { type: 'sketch'; src: string; title: string; caption?: string }
   | {
       type: 'imageGrid'
       images: { src: string; caption?: string }[]
@@ -522,12 +524,20 @@ function TimelineStepRow({
         </div>
         {step.image && (
           <figure className="detail-timeline__figure">
-            <img
-              src={step.image}
-              alt={step.caption ?? step.title}
-              loading="lazy"
-              className="detail-timeline__image"
-            />
+            {isVideo(step.image) ? (
+              <LoopVideo
+                src={step.image}
+                alt={step.caption ?? step.title}
+                className="detail-timeline__image"
+              />
+            ) : (
+              <img
+                src={step.image}
+                alt={step.caption ?? step.title}
+                loading="lazy"
+                className="detail-timeline__image"
+              />
+            )}
             {step.caption && (
               <figcaption className="detail-timeline__caption">
                 {step.caption}
@@ -612,6 +622,17 @@ function DetailSectionView({ section }: { section: DetailSection }) {
               <pre className="detail-section__pre">
                 <code>{highlightCodePlaceholders(block.code)}</code>
               </pre>
+            </figure>
+          )
+        }
+
+        if (block.type === 'sketch') {
+          return (
+            <figure key={`sketch-${index}`} className="detail-section__sketch">
+              <iframe src={block.src} title={block.title} loading="lazy" />
+              {block.caption && (
+                <figcaption className="detail-section__caption">{block.caption}</figcaption>
+              )}
             </figure>
           )
         }
@@ -1043,6 +1064,8 @@ export function DetailPage({
                 image={image}
                 motion={imageMotion}
               />
+            ) : isVideo(image) ? (
+              <LoopVideo src={image} alt={imageAlt} className="detail__hero-image" />
             ) : (
               <img src={image} alt={imageAlt} className="detail__hero-image" />
             )}

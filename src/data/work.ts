@@ -1,20 +1,22 @@
 import type { HistoryEra } from '../components/DetailPage/HistoryTimeline'
 
-export type WorkCategory = 'critical' | 'vr-mr' | 'assistive' | 'social' | 'all'
+export type WorkCategory = 'critical' | 'experimental' | 'vr-mr' | 'assistive' | 'social' | 'all'
 
 export type WorkCategoryId = Exclude<WorkCategory, 'all'>
 
 export const workCategoryLabels: Record<WorkCategoryId, string> = {
   critical: 'Critical & Experimental',
+  experimental: 'Experimental',
   'vr-mr': 'VR / MR',
   assistive: 'Assistive Tech',
   social: 'Social Computing',
 }
 
 export type WorkSectionBlock =
-  | { type: 'text'; text: string }
-  | { type: 'image'; src: string; caption?: string; fullBleed?: boolean; scale?: number }
+  | { type: 'text'; text: string; label?: string }
+  | { type: 'image'; src: string; caption?: string; fullBleed?: boolean; scale?: number; zoom?: boolean }
   | { type: 'code'; code: string; label?: string }
+  | { type: 'sketch'; src: string; title: string; caption?: string }
   | {
       type: 'imageGrid'
       images: { src: string; caption?: string }[]
@@ -114,7 +116,7 @@ export interface WorkItem {
 export type FeaturedSlot = 'tall' | 'a' | 'b' | 'c' | 'd'
 
 /** Featured Work in reading order. Each position has a slot, in this order. */
-const featuredWorkIds = ['lens-of-bias', 'nutrisynth', 'paloma', 'graintwin', 'somo']
+const featuredWorkIds = ['lens-of-bias', 'nutrisynth', 'paloma', 'pull-up-a-chair', 'graintwin']
 
 const featuredSlots: FeaturedSlot[] = ['c', 'd', 'tall', 'a', 'b']
 
@@ -1150,6 +1152,232 @@ $"You may need {need} from the retailer's blend, but you won't state it directly
         'In the end, the game simply asks: when a new, more efficient option emerges, will you embrace it, resist it, or stand somewhere in between?',
       ],
     },
+  },
+  {
+    id: 'pull-up-a-chair',
+    title: 'Pull Up a Chair',
+    subtitle: 'The distance between two chairs, drawn on the walls of a small room',
+    categories: ['experimental'],
+    period: 'Dec 2026',
+    sortDate: '2026-12',
+    type: 'Projection-mapped installation',
+    description:
+      'A p5.js sketch projection-mapped into a miniature room. A camera tracks two red laser-cut acrylic chairs by their color, and the distance between them changes the drawings on the walls.',
+    tags: ['Creative Coding', 'Projection Mapping'],
+    tools: ['p5.js', 'OpenCV.js', 'p5.mapper'],
+    image: '/images/pullachair/scene7.mp4',
+    body: [],
+    darkBandFrom: 'Lights down',
+    sections: [
+      {
+        heading: 'Idea',
+        blocks: [
+          {
+            type: 'text',
+            text: 'I made two tiny chairs using some leftover acrylic materials.',
+          },
+          {
+            type: 'text',
+            text: 'Moving them around, every arrangement felt like a different relationship. So the distance between two chairs became the distance between two people.',
+          },
+          {
+            type: 'image',
+            src: '/images/pullachair/room-photo.jpg',
+            scale: 0.55,
+          },
+        ],
+      },
+      {
+        heading: 'Tracking',
+        blocks: [
+          {
+            type: 'text',
+            text: 'The camera only looks for red. I convert each frame to HSV and keep only red. Red sits at both ends of the hue scale, so I check both ends and combine them. Then findContours finds each chair, and the distance between the two maps to a number from 0 (far) to 1 (close). That one number drives the whole animation.',
+          },
+          {
+            type: 'image',
+            src: '/images/pullachair/red-diagram.png',
+            caption: 'The camera sees the room, inRange() keeps only the red, findContours() finds each chair.',
+          },
+          {
+            type: 'code',
+            label: 'sketch.js',
+            code: `cv.cvtColor(rgb, hsv, cv.COLOR_RGB2HSV);
+
+// red sits at both ends of the hue scale: check both, then combine
+inHueRange(hsv, 0, sliders.orangeSide.value(), low);
+inHueRange(hsv, sliders.purpleSide.value(), 179, high);
+cv.bitwise_or(low, high, mask);
+
+cv.findContours(mask, contours, hierarchy,
+  cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
+
+// 0 = far apart, 1 = close
+target = constrain(map(gapBetween(a, b), far, near, 0, 1), 0, 1);`,
+          },
+          {
+            type: 'image',
+            src: '/images/pullachair/tracking-ui.png',
+            caption: 'The tracking monitor: the camera view, the red mask, and the hue sliders.',
+            zoom: true,
+          },
+        ],
+      },
+      {
+        heading: 'Two characters',
+        blocks: [
+          {
+            type: 'text',
+            text: '**A** is blue and square, and walks in straight lines. **B** is yellow and round, and loops around.',
+          },
+          { type: 'image', src: '/images/pullachair/a-and-b.svg' },
+        ],
+      },
+      {
+        heading: 'How a connection forms',
+        blocks: [
+          {
+            type: 'text',
+            text: 'The distance between the chairs is the parameter that plays the animation. As they move closer, the drawings grow.',
+          },
+          {
+            type: 'image',
+            src: '/images/pullachair/stages.png',
+            caption: 'Four stages, from far apart to close.',
+          },
+          {
+            type: 'sketch',
+            src: '/sketches/pull-up-a-chair/index.html',
+            title: 'Pull Up a Chair, live sketch',
+            caption: 'The sketch from the walls, live. Drag the red chair closer.',
+          },
+        ],
+      },
+      {
+        heading: 'In the room',
+        timelineSteps: [
+          {
+            title: 'A',
+            text: 'Only one chair in the room.',
+            image: '/images/pullachair/scene1.mp4',
+            loop: true,
+          },
+          {
+            title: 'B arrives',
+            text: 'Two different shapes.',
+            image: '/images/pullachair/scene2.mp4',
+            loop: true,
+          },
+          {
+            title: 'Wave',
+            text: 'Finding a rhythm.',
+            image: '/images/pullachair/scene3.mp4',
+            loop: true,
+          },
+          {
+            title: 'Flower',
+            text: 'Something grows.',
+            image: '/images/pullachair/scene4.mp4',
+            loop: true,
+          },
+          {
+            title: 'Fireworks',
+            text: 'Sparks, then burning.',
+            image: '/images/pullachair/scene5.mp4',
+            loop: true,
+          },
+        ],
+      },
+      {
+        heading: 'Leaving',
+        blocks: [
+          {
+            type: 'text',
+            text: 'When they move apart, the lines break up.',
+          },
+          { type: 'image', src: '/images/pullachair/away.svg' },
+          {
+            type: 'image',
+            src: '/images/pullachair/scene6.mp4',
+            caption: 'The lines break up as the chairs move apart.',
+          },
+        ],
+      },
+      {
+        heading: 'Lights down',
+        blocks: [
+          {
+            type: 'text',
+            text: 'The lights go down, but some of B’s yellow stays with A, and one of A’s squares has become a little round. A connection doesn’t just disappear; part of it stays and can keep growing.',
+          },
+          { type: 'image', src: '/images/pullachair/lights-down.svg' },
+          {
+            type: 'image',
+            src: '/images/pullachair/scene7.mp4',
+            caption: 'B leaves after they met.',
+          },
+        ],
+      },
+      {
+        heading: 'How it works',
+        blocks: [
+          {
+            type: 'text',
+            label: 'Structure',
+            text: 'The camera side finds the chairs and works out how close they are. **sketch.js** finds the red chairs, **steady.js** ignores hands and glints, **floor.js** places them on the floor, and **messenger.js** sends the closeness. That goes to **preview.js** (the 3D room view) and **projection.js**, and both run **story.js**, which holds the 5 scenes.',
+          },
+          {
+            type: 'image',
+            src: '/images/pullachair/structure-diagram.png',
+            zoom: true,
+          },
+          {
+            type: 'image',
+            src: '/images/pullachair/scene-ranges.png',
+            caption: 'Closeness against the distance between the chairs, in camera pixels, and which scene plays.',
+            zoom: true,
+          },
+          {
+            type: 'text',
+            label: 'Morph',
+            text: 'Every scene has exactly the same number of dots, so every dot always has a partner: 2 lines, each with N = 360 dots, and 2 families of M = 9 shapes. Each dot travels to its partner.',
+          },
+          {
+            type: 'text',
+            text: '**ease()** softens the progress from 0 to 1, so it starts and ends gently. **lerp()** uses it to slide a number (position, size, rotation) from old to new. **mix()** uses the same value to slide a color.',
+          },
+          {
+            type: 'code',
+            label: 'story.js',
+            code: `const progress = ease(since / CHANGE);  // 0 = old scene, 1 = new
+
+x: lerp(oldDot.x, newDot.x, progress),
+y: lerp(oldDot.y, newDot.y, progress),
+c: mix(oldDot.c, newDot.c, progress),`,
+          },
+          {
+            type: 'text',
+            label: 'Hand-drawn texture',
+            text: 'Every dot shakes slightly, 7 times a second, using noise. The noise is offset for each dot so they don’t all move together, and it changes smoothly over time.',
+          },
+          {
+            type: 'code',
+            label: 'story.js',
+            code: `const WOBBLE = 1.8;  // how far the dots can shake
+
+// move every dot a little, and pick new positions 7 times a second
+function shaken(x, y, i, amount = 1) {
+  let t = floor(time * 7);
+  let shake = WOBBLE * 2 * amount;
+  let dx = map(noise(i * 0.3, t), 0, 1, -shake, shake);
+  let dy = map(noise(i * 0.3 + 90, t), 0, 1, -shake, shake);
+  return [x + dx, y + dy];
+}`,
+          },
+          { type: 'image', src: '/images/pullachair/texture.svg' },
+        ],
+      },
+    ],
   },
 ]
 

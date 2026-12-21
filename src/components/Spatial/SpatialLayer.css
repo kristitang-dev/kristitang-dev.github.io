@@ -131,6 +131,7 @@
 }
 
 .disco-card img,
+.disco-card video,
 .disco-card__preview {
   display: block;
   width: 100%;
@@ -376,6 +377,7 @@
 }
 
 .spatial-grid .disco-card img,
+.spatial-grid .disco-card video,
 .spatial-grid .disco-card__preview {
   height: auto;
   aspect-ratio: 3 / 2;
@@ -1013,6 +1015,7 @@
   }
 
   .disco-card img,
+  .disco-card video,
   .disco-card__preview {
     height: 88px;
   }

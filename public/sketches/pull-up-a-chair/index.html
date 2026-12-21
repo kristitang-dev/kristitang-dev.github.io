@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pull Up a Chair: live sketch</title>
+  <style>
+    html, body { margin: 0; background: #fff; overflow: hidden; }
+    body { font: 11px ui-monospace, 'JetBrains Mono', monospace; color: #7a7a85; }
+    #wall { aspect-ratio: 16 / 9; width: 100%; background: #fff; }
+    #wall canvas { display: block; }
+    #floor { display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 4px; }
+    input { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 44px; margin: 0;
+            background: linear-gradient(#c8c8ce, #c8c8ce) center / 100% 1px no-repeat; touch-action: none; }
+    input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 2px; background: #d92b26; cursor: grab; }
+    input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 2px; background: #d92b26; cursor: grab; }
+    input.gone::-webkit-slider-thumb { opacity: 0.2; }
+    input.gone::-moz-range-thumb { opacity: 0.2; }
+    #chairA { width: 22px; height: 22px; border-radius: 2px; background: #d92b26; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 8px 0 8px 10px; width: 8.5em; text-align: right; cursor: pointer; }
+    button:hover { color: #1d1b1a; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.min.js"></script>
+</head>
+<body>
+  <div id="wall"></div>
+  <div id="floor">
+    <input id="near" type="range" min="0" max="1" step="0.001" value="0" aria-label="Move chair B closer to chair A">
+    <div id="chairA" aria-hidden="true"></div>
+    <button id="leave" type="button">B leaves</button>
+  </div>
+  <script src="story.js"></script>
+  <script>
+    // The same drawing as the installation. A slider stands in for the camera.
+    const near = document.getElementById('near');
+    const leave = document.getElementById('leave');
+    const wall = document.getElementById('wall');
+    let bIn = true;
+
+    function takeOver() { Story.key('0'); }   // stop auto play, follow the chairs
+    near.addEventListener('input', () => { bIn = true; near.classList.remove('gone'); leave.textContent = 'B leaves'; takeOver(); });
+    leave.addEventListener('click', () => {
+      bIn = !bIn;
+      near.classList.toggle('gone', !bIn);
+      leave.textContent = bIn ? 'B leaves' : 'B comes back';
+      takeOver();
+    });
+
+    function setup() {
+      createCanvas(wall.clientWidth, wall.clientHeight).parent(wall);
+      Story.init();
+      Story.setThickness(2);
+      Story.key('a');                          // plays by itself until you touch it
+      new IntersectionObserver(([e]) => (e.isIntersecting ? loop() : noLoop())).observe(wall);
+    }
+
+    function draw() {
+      Story.update({ presence: [1, bIn ? 1 : 0], near: Number(near.value) });
+      image(Story.back(), 0, 0, width, height);
+    }
+
+    function windowResized() { resizeCanvas(wall.clientWidth, wall.clientHeight); }
+  </script>
+</body>
+</html>
