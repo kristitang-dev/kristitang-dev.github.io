@@ -16,6 +16,7 @@ function WorkCard({ item, slot }: { item: WorkItem; slot: FeaturedSlot }) {
               <video
                 src={item.cardImage ?? item.image}
                 className="work-card__image"
+                style={{ objectPosition: item.cardPosition }}
                 muted
                 loop
                 autoPlay

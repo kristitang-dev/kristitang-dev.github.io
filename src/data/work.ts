@@ -79,6 +79,8 @@ export interface WorkItem {
   image: string
   /** Featured Work card preview (usually a GIF). Falls back to `image`. */
   cardImage?: string
+  /** CSS object-position for the homepage card crop; centred when omitted. */
+  cardPosition?: string
   /** GIF that plays over the case-study cover while it's hovered. */
   heroMotion?: string
   /** Motion hero on the case study. Homepage cards keep the still. */
@@ -1156,15 +1158,16 @@ $"You may need {need} from the retailer's blend, but you won't state it directly
   {
     id: 'pull-up-a-chair',
     title: 'Pull Up a Chair',
-    subtitle: 'The distance between two chairs, drawn on the walls of a small room',
+    subtitle: 'How a connection forms between two people, and what stays after one leaves',
     categories: ['experimental'],
     period: 'Dec 2026',
     sortDate: '2026-12',
     type: 'Projection-mapped installation',
     description:
-      'A p5.js sketch projection-mapped into a miniature room. A camera tracks two red laser-cut acrylic chairs by their color, and the distance between them changes the drawings on the walls.',
+      'Two tiny chairs stand in for two people. As they come closer, something grows between them that neither could draw alone. When one leaves, part of it stays.',
     tags: ['Creative Coding', 'Projection Mapping'],
     tools: ['p5.js', 'OpenCV.js', 'p5.mapper'],
+    cardPosition: '10% center',
     image: '/images/pullachair/scene7.mp4',
     body: [],
     darkBandFrom: 'Lights down',
@@ -1238,7 +1241,7 @@ target = constrain(map(gapBetween(a, b), far, near, 0, 1), 0, 1);`,
         blocks: [
           {
             type: 'text',
-            text: 'The distance between the chairs is the parameter that plays the animation. As they move closer, the drawings grow.',
+            text: 'Next I asked myself, how does a connection actually form? So I imagined a few moments, and I used the distance between the chairs as the parameter that plays the animation.',
           },
           {
             type: 'image',
@@ -1258,31 +1261,31 @@ target = constrain(map(gapBetween(a, b), far, near, 0, 1), 0, 1);`,
         timelineSteps: [
           {
             title: 'A',
-            text: 'Only one chair in the room.',
+            text: 'At first there\'s only A, alone in the room, drawing squares and straight lines.',
             image: '/images/pullachair/scene1.mp4',
             loop: true,
           },
           {
             title: 'B arrives',
-            text: 'Two different shapes.',
+            text: 'Far apart, they\'ve just met. Two different shapes, each doing their own thing.',
             image: '/images/pullachair/scene2.mp4',
             loop: true,
           },
           {
             title: 'Wave',
-            text: 'Finding a rhythm.',
+            text: 'A bit closer, and they start to find a rhythm.',
             image: '/images/pullachair/scene3.mp4',
             loop: true,
           },
           {
             title: 'Flower',
-            text: 'Something grows.',
+            text: 'Closer, and something grows that neither of them could draw alone.',
             image: '/images/pullachair/scene4.mp4',
             loop: true,
           },
           {
             title: 'Fireworks',
-            text: 'Sparks, then burning.',
+            text: 'And then, really close, fireworks! The sparks, the brightest moment. But fireworks are also burning. Maybe it lasts, maybe it doesn\'t.',
             image: '/images/pullachair/scene5.mp4',
             loop: true,
           },
