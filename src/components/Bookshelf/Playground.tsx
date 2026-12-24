@@ -10,24 +10,24 @@ import {
   buildCassette,
   buildComputer,
   buildController,
-  buildFloppies,
   buildKeyboard,
   buildMetroCard,
   buildMouse,
   buildNotebook,
   buildSdCard,
+  buildSketchbook,
 } from './playgroundModels'
 
 /**
  * Coursework as a sandbox: a desk with a few low-poly things lying around (hand-built in
  * playgroundModels; the duck is a CC0 model). Everything can be
- * dragged. Three of them are ways in: the old PC (Creative Coding), the notebook (Ideation &
- * Prototyping) and the SD card (the photo gallery). Clicking one goes straight in (a drag only
+ * dragged. Four of them are ways in: the old PC (Creative Coding), the notebook (Ideation &
+ * Prototyping), the SD card (the photo gallery) and the sketchbook (50 Days of Sketches). Clicking one goes straight in (a drag only
  * moves it). Hovering one shows a small card saying where it leads, with its own Enter button.
- * The three ways in take turns breathing a faint ripple. On phones the desk becomes a list of cards, each with its own little model.
+ * The four ways in take turns breathing a faint ripple. On phones the desk becomes a list of cards, each with its own little model.
  */
 
-type DoorId = 'creative-coding' | 'ideation-prototyping' | 'photographs'
+type DoorId = 'creative-coding' | 'ideation-prototyping' | 'photographs' | 'daily-sketches'
 
 type Thing = {
   id: string
@@ -50,7 +50,7 @@ const THINGS: Thing[] = [
   { id: 'computer', build: buildComputer, size: 3.1, at: [0, -0.6], turn: 0.1, door: 'creative-coding' },
   { id: 'notebook', build: buildNotebook, size: 1.7, at: [-3.9, -0.6], turn: 3.6, door: 'ideation-prototyping' },
   { id: 'sd-card', build: buildSdCard, size: 0.75, at: [1.7, 0.5], turn: 0.5, door: 'photographs' },
-  { id: 'floppies', build: buildFloppies, size: 1.1, at: [-2.6, 1.2], turn: 0.5 },
+  { id: 'sketchbook', build: buildSketchbook, size: 1.5, at: [-2.6, 1.2], turn: 0.5, door: 'daily-sketches' },
   { id: 'cassette', build: buildCassette, size: 1.1, at: [3, 0.9], turn: -0.4 },
   { id: 'keyboard', build: buildKeyboard, size: 2.2, at: [0.2, 1.7], turn: 0.05 },
   { id: 'mouse', build: buildMouse, size: 0.6, at: [1.9, 1.9], turn: 0.3 },
@@ -85,6 +85,12 @@ const DOORS: Partial<Record<DoorId, Door>> = {
     text: 'Cities, people and landscapes: what I see in the streets and out in nature.',
     image: '/images/citylife.jpg',
     action: () => useSpatialStore.getState().setActiveOverlay('camera'),
+  },
+  'daily-sketches': {
+    title: '50 Days of Sketches',
+    text: 'A small daily p5.js practice: one sketch a day, started December 2026.',
+    image: '/images/50days.jpg',
+    href: 'https://kristitang.com/50days_of_sketches/',
   },
 }
 
@@ -427,9 +433,6 @@ export function Playground() {
                 Enter <span aria-hidden="true">→</span>
               </button>
             )}
-            <button type="button" className="playground__peek-close" onClick={close}>
-              not now
-            </button>
           </div>
         </aside>
       )}
@@ -445,6 +448,9 @@ export function Playground() {
           </a>
         )}
         <a href="#/garden/ideation-prototyping">Ideation &amp; Prototyping →</a>
+        <a href="https://kristitang.com/50days_of_sketches/" target="_blank" rel="noopener noreferrer">
+          50 Days of Sketches ↗
+        </a>
         <button type="button" onClick={() => useSpatialStore.getState().setActiveOverlay('camera')}>
           Photographs →
         </button>

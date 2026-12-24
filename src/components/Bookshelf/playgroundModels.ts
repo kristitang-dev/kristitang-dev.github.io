@@ -447,3 +447,37 @@ export function buildMetroCard() {
   g.add(face)
   return g
 }
+
+/** Sketchbook: red cover with a paper label, a few pages, and a pencil lying across it. */
+export function buildSketchbook() {
+  const g = new THREE.Group()
+  const w = 1.2
+  const d = 0.9
+  const cover = mat('#c23a32', { roughness: 0.85, flatShading: false })
+  g.add(box(w, 0.025, d, cover))
+  g.add(box(w - 0.05, 0.08, d - 0.05, mat('#f7f5ef'), 0.015, 0.025))
+  g.add(box(w, 0.025, d, cover, 0, 0.105))
+  g.add(box(0.072, 0.136, d + 0.008, mat('#8f2620'), -w / 2 + 0.03, -0.003)) // spine, a touch bigger so no faces share a plane
+  g.add(box(w * 0.5, 0.005, d * 0.26, mat('#f4efe2'), 0.1, 0.131, -d * 0.18)) // label
+  g.add(box(w * 0.3, 0.006, 0.015, mat('#9a948a'), 0.1, 0.136, -d * 0.18)) // a ruled line
+
+  // pencil: hexagonal body, sharpened wood, graphite tip, pink eraser
+  const pencil = new THREE.Group()
+  const len = 1.0
+  const r = 0.028
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 6), mat('#e7b52f'))
+  const wood = new THREE.Mesh(new THREE.ConeGeometry(r, 0.12, 6), mat('#e6c9a0'))
+  wood.position.y = len / 2 + 0.06
+  const lead = new THREE.Mesh(new THREE.ConeGeometry(0.011, 0.04, 6), mat(INK))
+  lead.position.y = len / 2 + 0.14
+  const ferrule = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.002, r + 0.002, 0.06, 12), mat('#b9bcc4', { metalness: 0.6 }))
+  ferrule.position.y = -len / 2 - 0.03
+  const eraser = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.05, 12), mat('#e58f9a'))
+  eraser.position.y = -len / 2 - 0.085
+  pencil.add(body, wood, lead, ferrule, eraser)
+  pencil.rotation.z = Math.PI / 2
+  pencil.rotation.y = 0.5
+  pencil.position.set(0.05, 0.16, 0.14)
+  g.add(pencil)
+  return g
+}
