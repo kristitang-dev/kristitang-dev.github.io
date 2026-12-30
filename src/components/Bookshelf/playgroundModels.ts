@@ -481,3 +481,33 @@ export function buildSketchbook() {
   g.add(pencil)
   return g
 }
+
+/** Stationery box: an open slate-blue tray holding a few pens, a pencil and a ruler. */
+export function buildStationeryBox() {
+  const g = new THREE.Group()
+  const w = 1.0
+  const d = 0.5
+  const h = 0.2
+  const t = 0.03
+  const shell = mat('#3f6f86', { flatShading: false })
+  g.add(box(w, t, d, shell)) // floor
+  g.add(box(w, h, t, shell, 0, 0, d / 2 - t / 2)) // front
+  g.add(box(w, h, t, shell, 0, 0, -d / 2 + t / 2)) // back
+  g.add(box(t, h, d - 2 * t, shell, -w / 2 + t / 2, 0, 0)) // left
+  g.add(box(t, h, d - 2 * t, shell, w / 2 - t / 2, 0, 0)) // right
+  g.add(box(w * 0.3, 0.004, 0.012, mat('#ecebe6'), 0, h * 0.6, d / 2 + 0.001)) // a label stripe on the front
+
+  // things lying inside: pens and a pencil in different colours, a short ruler
+  const stick = (len: number, r: number, color: string, x: number, y: number, z: number, ry: number) => {
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 8), mat(color))
+    s.rotation.z = Math.PI / 2
+    s.rotation.y = ry
+    s.position.set(x, y, z)
+    return s
+  }
+  g.add(box(w * 0.82, 0.012, 0.07, mat('#e9dfb8'), 0, t, 0.02)) // ruler
+  g.add(stick(0.7, 0.022, '#c23a32', -0.02, t + 0.05, -0.08, 0.06))
+  g.add(stick(0.64, 0.02, '#e7b52f', 0.06, t + 0.055, 0.12, -0.08))
+  g.add(stick(0.58, 0.02, '#2b2b30', -0.1, t + 0.1, 0.0, 0.14))
+  return g
+}
